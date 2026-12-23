@@ -32,4 +32,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageHindi => 'हिंदी';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navQueue => 'My Queue';
+
+  @override
+  String get navAppointments => 'Appointments';
+
+  @override
+  String get navRecords => 'Records';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get queueTitle => 'My Queue';
+
+  @override
+  String get queuePlaceholder =>
+      'Your queue number and status will appear here.';
+
+  @override
+  String get appointmentsTitle => 'Appointments';
+
+  @override
+  String get appointmentsPlaceholder => 'Your appointments will appear here.';
+
+  @override
+  String get recordsTitle => 'Records';
+
+  @override
+  String get recordsPlaceholder => 'Your medical records will appear here.';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profilePlaceholder => 'Your profile details will appear here.';
 }

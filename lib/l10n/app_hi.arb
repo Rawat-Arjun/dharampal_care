@@ -7,5 +7,18 @@
   "homeContinueButton": "आगे बढ़ें",
   "languageSelectorLabel": "भाषा चुनें",
   "languageEnglish": "English",
-  "languageHindi": "हिंदी"
+  "languageHindi": "हिंदी",
+  "navHome": "होम",
+  "navQueue": "मेरी कतार",
+  "navAppointments": "अपॉइंटमेंट",
+  "navRecords": "रिकॉर्ड",
+  "navProfile": "प्रोफ़ाइल",
+  "queueTitle": "मेरी कतार",
+  "queuePlaceholder": "आपकी कतार की जानकारी यहाँ दिखाई देगी।",
+  "appointmentsTitle": "अपॉइंटमेंट",
+  "appointmentsPlaceholder": "आपके अपॉइंटमेंट यहाँ दिखाई देंगे।",
+  "recordsTitle": "रिकॉर्ड",
+  "recordsPlaceholder": "आपके रिकॉर्ड यहाँ दिखाई देंगे।",
+  "profileTitle": "प्रोफ़ाइल",
+  "profilePlaceholder": "आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।"
 }

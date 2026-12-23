@@ -31,5 +31,57 @@
   "languageHindi": "हिंदी",
   "@languageHindi": {
     "description": "Name of the Hindi language, shown in its own script."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom navigation label for the Home destination."
+  },
+  "navQueue": "My Queue",
+  "@navQueue": {
+    "description": "Bottom navigation label for the patient queue destination. Keep it short so five tabs fit on small screens."
+  },
+  "navAppointments": "Appointments",
+  "@navAppointments": {
+    "description": "Bottom navigation label for the appointments destination. Keep it short so five tabs fit on small screens."
+  },
+  "navRecords": "Records",
+  "@navRecords": {
+    "description": "Bottom navigation label for the medical records destination."
+  },
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Bottom navigation label for the patient profile destination."
+  },
+  "queueTitle": "My Queue",
+  "@queueTitle": {
+    "description": "Title shown in the app bar and placeholder content for the My Queue screen."
+  },
+  "queuePlaceholder": "Your queue number and status will appear here.",
+  "@queuePlaceholder": {
+    "description": "Temporary message on the My Queue screen explaining what will appear there."
+  },
+  "appointmentsTitle": "Appointments",
+  "@appointmentsTitle": {
+    "description": "Title shown in the app bar and placeholder content for the Appointments screen."
+  },
+  "appointmentsPlaceholder": "Your appointments will appear here.",
+  "@appointmentsPlaceholder": {
+    "description": "Temporary message on the Appointments screen explaining what will appear there."
+  },
+  "recordsTitle": "Records",
+  "@recordsTitle": {
+    "description": "Title shown in the app bar and placeholder content for the Records screen."
+  },
+  "recordsPlaceholder": "Your medical records will appear here.",
+  "@recordsPlaceholder": {
+    "description": "Temporary message on the Records screen explaining what will appear there."
+  },
+  "profileTitle": "Profile",
+  "@profileTitle": {
+    "description": "Title shown in the app bar and placeholder content for the Profile screen."
+  },
+  "profilePlaceholder": "Your profile details will appear here.",
+  "@profilePlaceholder": {
+    "description": "Temporary message on the Profile screen explaining what will appear there."
   }
 }

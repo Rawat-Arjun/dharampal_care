@@ -1,7 +1,7 @@
 import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
+import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
-import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
 /// Root widget of the Dharampal Care application.
@@ -28,7 +28,7 @@ class DharampalCareApp extends StatelessWidget {
           locale: localeController.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: HomeScreen(localeController: localeController),
+          home: MainShell(localeController: localeController),
         );
       },
     );

@@ -145,6 +145,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'हिंदी'**
   String get languageHindi;
+
+  /// Bottom navigation label for the Home destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Bottom navigation label for the patient queue destination. Keep it short so five tabs fit on small screens.
+  ///
+  /// In en, this message translates to:
+  /// **'My Queue'**
+  String get navQueue;
+
+  /// Bottom navigation label for the appointments destination. Keep it short so five tabs fit on small screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get navAppointments;
+
+  /// Bottom navigation label for the medical records destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get navRecords;
+
+  /// Bottom navigation label for the patient profile destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// Title shown in the app bar and placeholder content for the My Queue screen.
+  ///
+  /// In en, this message translates to:
+  /// **'My Queue'**
+  String get queueTitle;
+
+  /// Temporary message on the My Queue screen explaining what will appear there.
+  ///
+  /// In en, this message translates to:
+  /// **'Your queue number and status will appear here.'**
+  String get queuePlaceholder;
+
+  /// Title shown in the app bar and placeholder content for the Appointments screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get appointmentsTitle;
+
+  /// Temporary message on the Appointments screen explaining what will appear there.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointments will appear here.'**
+  String get appointmentsPlaceholder;
+
+  /// Title shown in the app bar and placeholder content for the Records screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get recordsTitle;
+
+  /// Temporary message on the Records screen explaining what will appear there.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medical records will appear here.'**
+  String get recordsPlaceholder;
+
+  /// Title shown in the app bar and placeholder content for the Profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// Temporary message on the Profile screen explaining what will appear there.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile details will appear here.'**
+  String get profilePlaceholder;
 }
 
 class _AppLocalizationsDelegate

@@ -32,6 +32,22 @@ void main() {
       expect(en.languageSelectorLabel, 'Choose language');
       expect(en.languageEnglish, 'English');
       expect(en.languageHindi, 'हिंदी');
+      expect(en.navHome, 'Home');
+      expect(en.navQueue, 'My Queue');
+      expect(en.navAppointments, 'Appointments');
+      expect(en.navRecords, 'Records');
+      expect(en.navProfile, 'Profile');
+      expect(en.queueTitle, 'My Queue');
+      expect(
+        en.queuePlaceholder,
+        'Your queue number and status will appear here.',
+      );
+      expect(en.appointmentsTitle, 'Appointments');
+      expect(en.appointmentsPlaceholder, 'Your appointments will appear here.');
+      expect(en.recordsTitle, 'Records');
+      expect(en.recordsPlaceholder, 'Your medical records will appear here.');
+      expect(en.profileTitle, 'Profile');
+      expect(en.profilePlaceholder, 'Your profile details will appear here.');
     });
 
     test('Hindi translations load correctly', () async {
@@ -51,6 +67,22 @@ void main() {
       expect(hi.languageSelectorLabel, 'भाषा चुनें');
       expect(hi.languageEnglish, 'English');
       expect(hi.languageHindi, 'हिंदी');
+      expect(hi.navHome, 'होम');
+      expect(hi.navQueue, 'मेरी कतार');
+      expect(hi.navAppointments, 'अपॉइंटमेंट');
+      expect(hi.navRecords, 'रिकॉर्ड');
+      expect(hi.navProfile, 'प्रोफ़ाइल');
+      expect(hi.queueTitle, 'मेरी कतार');
+      expect(hi.queuePlaceholder, 'आपकी कतार की जानकारी यहाँ दिखाई देगी।');
+      expect(hi.appointmentsTitle, 'अपॉइंटमेंट');
+      expect(hi.appointmentsPlaceholder, 'आपके अपॉइंटमेंट यहाँ दिखाई देंगे।');
+      expect(hi.recordsTitle, 'रिकॉर्ड');
+      expect(hi.recordsPlaceholder, 'आपके रिकॉर्ड यहाँ दिखाई देंगे।');
+      expect(hi.profileTitle, 'प्रोफ़ाइल');
+      expect(
+        hi.profilePlaceholder,
+        'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।',
+      );
     });
 
     test('delegate supports only English and Hindi', () {

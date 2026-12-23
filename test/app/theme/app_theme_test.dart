@@ -75,6 +75,35 @@ void main() {
       expect(outlinedMin?.height, greaterThanOrEqualTo(48));
     });
 
+    test('configures a clearly differentiated NavigationBar', () {
+      final NavigationBarThemeData nav = theme.navigationBarTheme;
+      expect(nav.backgroundColor, AppColors.surface);
+      expect(nav.indicatorColor, AppColors.primaryContainer);
+      expect(nav.labelBehavior, NavigationDestinationLabelBehavior.alwaysShow);
+      expect(nav.height, greaterThanOrEqualTo(64));
+
+      final TextStyle? selectedLabel = nav.labelTextStyle?.resolve(
+        <WidgetState>{WidgetState.selected},
+      );
+      final TextStyle? unselectedLabel = nav.labelTextStyle?.resolve(
+        <WidgetState>{},
+      );
+      expect(selectedLabel?.color, AppColors.primary);
+      expect(selectedLabel?.fontWeight, FontWeight.w700);
+      expect(unselectedLabel?.color, AppColors.textSecondary);
+      expect(unselectedLabel?.fontWeight, FontWeight.w500);
+      expect(selectedLabel?.fontSize, greaterThanOrEqualTo(12));
+
+      final IconThemeData? selectedIcon = nav.iconTheme?.resolve(<WidgetState>{
+        WidgetState.selected,
+      });
+      final IconThemeData? unselectedIcon = nav.iconTheme?.resolve(
+        <WidgetState>{},
+      );
+      expect(selectedIcon?.color, AppColors.primary);
+      expect(unselectedIcon?.color, AppColors.textSecondary);
+    });
+
     test('configures input borders from the shared design tokens', () {
       final InputDecorationThemeData input = theme.inputDecorationTheme;
       expect(input.filled, isTrue);

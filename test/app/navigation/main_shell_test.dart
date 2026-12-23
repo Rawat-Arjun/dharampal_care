@@ -1,0 +1,331 @@
+import 'package:dharampal_care/app/app.dart';
+import 'package:dharampal_care/app/localization/locale_controller.dart';
+import 'package:dharampal_care/app/navigation/app_destination.dart';
+import 'package:dharampal_care/app/navigation/main_shell.dart';
+import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
+import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
+import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
+import 'package:dharampal_care/features/queue/presentation/screens/queue_screen.dart';
+import 'package:dharampal_care/features/records/presentation/screens/records_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void _useViewport(WidgetTester tester, Size logicalSize) {
+  tester.view.physicalSize = logicalSize * 3;
+  tester.view.devicePixelRatio = 3.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+Future<LocaleController> _loadController() async {
+  final SharedPreferences preferences = await SharedPreferences.getInstance();
+  return LocaleController.load(preferences: preferences);
+}
+
+Finder _navLabel(String label) {
+  return find.descendant(
+    of: find.byType(NavigationBar),
+    matching: find.text(label),
+  );
+}
+
+Finder _navIcon(IconData icon) {
+  return find.descendant(
+    of: find.byType(NavigationBar),
+    matching: find.byIcon(icon),
+  );
+}
+
+void _expectSelected(WidgetTester tester, int index) {
+  expect(
+    tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+    index,
+  );
+  expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, index);
+}
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+  });
+
+  group('MainShell navigation', () {
+    testWidgets('renders five destinations with English labels', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        DharampalCareApp(localeController: await _loadController()),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MainShell), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byType(NavigationDestination), findsNWidgets(5));
+      expect(AppDestination.values, hasLength(5));
+
+      for (final String label in <String>[
+        'Home',
+        'My Queue',
+        'Appointments',
+        'Records',
+        'Profile',
+      ]) {
+        expect(_navLabel(label), findsOneWidget, reason: label);
+      }
+
+      _expectSelected(tester, 0);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(QueueScreen), findsNothing);
+      expect(find.byType(QueueScreen, skipOffstage: false), findsOneWidget);
+      expect(
+        find.byType(AppointmentsScreen, skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(find.byType(RecordsScreen, skipOffstage: false), findsOneWidget);
+      expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
+
+      // Selected destination uses its filled icon, others use outlined icons.
+      expect(_navIcon(Icons.home), findsOneWidget);
+      expect(_navIcon(Icons.home_outlined), findsNothing);
+      expect(_navIcon(Icons.people_outline), findsOneWidget);
+      expect(_navIcon(Icons.calendar_month_outlined), findsOneWidget);
+      expect(_navIcon(Icons.description_outlined), findsOneWidget);
+      expect(_navIcon(Icons.person_outline), findsOneWidget);
+    });
+
+    testWidgets('switches between all destinations and keeps the shell alive', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        DharampalCareApp(localeController: await _loadController()),
+      );
+      await tester.pumpAndSettle();
+
+      final Element shellElement = tester.element(find.byType(MainShell));
+      final Element homeElement = tester.element(
+        find.byType(HomeScreen, skipOffstage: false),
+      );
+
+      Future<void> select(
+        int index,
+        String navLabel,
+        String title,
+        String placeholder,
+        Type screenType,
+      ) async {
+        await tester.tap(_navLabel(navLabel));
+        await tester.pumpAndSettle();
+
+        _expectSelected(tester, index);
+        expect(find.byType(screenType), findsOneWidget);
+        expect(find.widgetWithText(AppBar, title), findsOneWidget);
+        expect(find.text(placeholder), findsOneWidget);
+
+        // The shell and the home screen element are never recreated.
+        expect(
+          identical(tester.element(find.byType(MainShell)), shellElement),
+          isTrue,
+        );
+        expect(
+          identical(
+            tester.element(find.byType(HomeScreen, skipOffstage: false)),
+            homeElement,
+          ),
+          isTrue,
+        );
+      }
+
+      await select(
+        1,
+        'My Queue',
+        'My Queue',
+        'Your queue number and status will appear here.',
+        QueueScreen,
+      );
+      expect(_navIcon(Icons.people), findsOneWidget);
+      expect(_navIcon(Icons.people_outline), findsNothing);
+      expect(_navIcon(Icons.home_outlined), findsOneWidget);
+
+      await select(
+        2,
+        'Appointments',
+        'Appointments',
+        'Your appointments will appear here.',
+        AppointmentsScreen,
+      );
+      await select(
+        3,
+        'Records',
+        'Records',
+        'Your medical records will appear here.',
+        RecordsScreen,
+      );
+      await select(
+        4,
+        'Profile',
+        'Profile',
+        'Your profile details will appear here.',
+        ProfileScreen,
+      );
+      await select(
+        0,
+        'Home',
+        'Dharampal Care',
+        'Patient services are coming soon.',
+        HomeScreen,
+      );
+    });
+
+    testWidgets('tapping the already selected destination keeps it selected', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        DharampalCareApp(localeController: await _loadController()),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(_navLabel('Records'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 3);
+
+      await tester.tap(_navLabel('Records'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 3);
+      expect(find.byType(RecordsScreen), findsOneWidget);
+    });
+
+    testWidgets('selected destination is maintained across a language change', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      final LocaleController controller = await _loadController();
+      await tester.pumpWidget(DharampalCareApp(localeController: controller));
+      await tester.pumpAndSettle();
+
+      await tester.tap(_navLabel('Appointments'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 2);
+      expect(find.text('Appointments'), findsWidgets);
+
+      await controller.setLocale(LocaleController.hindi);
+      await tester.pumpAndSettle();
+
+      // Still on Appointments, now in Hindi.
+      _expectSelected(tester, 2);
+      expect(find.byType(AppointmentsScreen), findsOneWidget);
+      expect(find.text('अपॉइंटमेंट'), findsWidgets);
+      expect(find.text('आपके अपॉइंटमेंट यहाँ दिखाई देंगे।'), findsOneWidget);
+      expect(_navLabel('होम'), findsOneWidget);
+      expect(_navLabel('Appointments'), findsNothing);
+
+      await controller.setLocale(LocaleController.english);
+      await tester.pumpAndSettle();
+
+      _expectSelected(tester, 2);
+      expect(find.byType(AppointmentsScreen), findsOneWidget);
+      expect(find.text('Your appointments will appear here.'), findsOneWidget);
+    });
+
+    testWidgets('shows Hindi navigation labels and screens', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        LocaleController.preferenceKey: 'hi',
+      });
+      await tester.pumpWidget(
+        DharampalCareApp(localeController: await _loadController()),
+      );
+      await tester.pumpAndSettle();
+
+      for (final String label in <String>[
+        'होम',
+        'मेरी कतार',
+        'अपॉइंटमेंट',
+        'रिकॉर्ड',
+        'प्रोफ़ाइल',
+      ]) {
+        expect(_navLabel(label), findsOneWidget, reason: label);
+      }
+
+      expect(_navLabel('Home'), findsNothing);
+      expect(_navLabel('Profile'), findsNothing);
+      expect(find.widgetWithText(AppBar, 'धरमपाल केयर'), findsOneWidget);
+
+      final List<(String, String, String, Type)> destinations =
+          <(String, String, String, Type)>[
+            (
+              'मेरी कतार',
+              'मेरी कतार',
+              'आपकी कतार की जानकारी यहाँ दिखाई देगी।',
+              QueueScreen,
+            ),
+            (
+              'अपॉइंटमेंट',
+              'अपॉइंटमेंट',
+              'आपके अपॉइंटमेंट यहाँ दिखाई देंगे।',
+              AppointmentsScreen,
+            ),
+            (
+              'रिकॉर्ड',
+              'रिकॉर्ड',
+              'आपके रिकॉर्ड यहाँ दिखाई देंगे।',
+              RecordsScreen,
+            ),
+            (
+              'प्रोफ़ाइल',
+              'प्रोफ़ाइल',
+              'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।',
+              ProfileScreen,
+            ),
+          ];
+
+      int index = 1;
+      for (final (
+            String navLabel,
+            String title,
+            String placeholder,
+            Type screenType,
+          )
+          in destinations) {
+        await tester.tap(_navLabel(navLabel));
+        await tester.pumpAndSettle();
+
+        _expectSelected(tester, index);
+        expect(find.byType(screenType), findsOneWidget);
+        expect(find.widgetWithText(AppBar, title), findsOneWidget);
+        expect(find.text(placeholder), findsOneWidget);
+        index++;
+      }
+
+      await tester.tap(_navLabel('होम'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 0);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.text('आपका अस्पताल, हमेशा आपके साथ।'), findsOneWidget);
+    });
+
+    testWidgets(
+      'five destinations fit on a narrow 320dp phone in both languages',
+      (WidgetTester tester) async {
+        _useViewport(tester, const Size(320, 640));
+        final LocaleController controller = await _loadController();
+        await tester.pumpWidget(DharampalCareApp(localeController: controller));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(NavigationDestination), findsNWidgets(5));
+        expect(tester.takeException(), isNull);
+
+        await controller.setLocale(LocaleController.hindi);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(NavigationDestination), findsNWidgets(5));
+        expect(tester.takeException(), isNull);
+      },
+    );
+  });
+}

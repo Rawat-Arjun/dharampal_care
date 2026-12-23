@@ -5,12 +5,12 @@ import 'package:dharampal_care/app/theme/app_spacing.dart';
 import 'package:dharampal_care/core/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 
-/// Temporary landing screen for Dharampal Care.
+/// Temporary landing page for Dharampal Care.
 ///
-/// This placeholder uses the shared theme and components and is fully
-/// localized. It also hosts a simple language selector to demonstrate live
-/// language switching. It will be replaced as patient-facing features are
-/// implemented.
+/// Shown as the first destination of the main navigation shell. It previews
+/// the shared theme and hosts the temporary language selector until a proper
+/// settings screen exists. It will be replaced by the patient dashboard in a
+/// later milestone.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.localeController});
 
@@ -30,82 +30,79 @@ class HomeScreen extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Align(
-                    child: Container(
-                      width: 96,
-                      height: 96,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primaryContainer,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.local_hospital_outlined,
-                        size: 48,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  Text(
-                    l10n.appTitle,
-                    style: textTheme.headlineMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    l10n.homeTagline,
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.xxl),
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
+    return SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Align(
+                  child: Container(
+                    width: 96,
+                    height: 96,
                     decoration: const BoxDecoration(
-                      color: AppColors.secondaryContainer,
-                      borderRadius: AppRadius.lgAll,
+                      color: AppColors.primaryContainer,
+                      shape: BoxShape.circle,
                     ),
-                    child: Row(
-                      children: <Widget>[
-                        const Icon(
-                          Icons.schedule_outlined,
-                          color: AppColors.onSecondaryContainer,
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: Text(
-                            l10n.homeComingSoonMessage,
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: AppColors.onSecondaryContainer,
-                              fontWeight: FontWeight.w500,
-                            ),
+                    child: const Icon(
+                      Icons.local_hospital_outlined,
+                      size: 48,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                Text(
+                  l10n.appTitle,
+                  style: textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  l10n.homeTagline,
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.xxl),
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  decoration: const BoxDecoration(
+                    color: AppColors.secondaryContainer,
+                    borderRadius: AppRadius.lgAll,
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      const Icon(
+                        Icons.schedule_outlined,
+                        color: AppColors.onSecondaryContainer,
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Text(
+                          l10n.homeComingSoonMessage,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: AppColors.onSecondaryContainer,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: AppSpacing.lg),
-                  _LanguageSelector(localeController: localeController),
-                  const SizedBox(height: AppSpacing.xl),
-                  AppButton(
-                    label: l10n.homeContinueButton,
-                    onPressed: () => _showComingSoon(context),
-                    expand: true,
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                _LanguageSelector(localeController: localeController),
+                const SizedBox(height: AppSpacing.xl),
+                AppButton(
+                  label: l10n.homeContinueButton,
+                  onPressed: () => _showComingSoon(context),
+                  expand: true,
+                ),
+              ],
             ),
           ),
         ),
