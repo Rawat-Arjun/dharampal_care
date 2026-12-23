@@ -1,0 +1,35 @@
+{
+  "@@locale": "en",
+  "appTitle": "Dharampal Care",
+  "@appTitle": {
+    "description": "Application name shown in the app bar, home screen and task switcher."
+  },
+  "homeTagline": "Your hospital, here for you.",
+  "@homeTagline": {
+    "description": "Short welcoming line shown under the app name on the home screen."
+  },
+  "homeComingSoonMessage": "Patient services are coming soon.",
+  "@homeComingSoonMessage": {
+    "description": "Informational banner on the home screen explaining that services are not live yet."
+  },
+  "homeServiceUnavailableMessage": "This service will be available soon.",
+  "@homeServiceUnavailableMessage": {
+    "description": "Snack bar message shown when a patient taps Continue on the placeholder home screen."
+  },
+  "homeContinueButton": "Continue",
+  "@homeContinueButton": {
+    "description": "Label of the primary button on the placeholder home screen."
+  },
+  "languageSelectorLabel": "Choose language",
+  "@languageSelectorLabel": {
+    "description": "Label above the language selector on the home screen."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, shown in its own script."
+  },
+  "languageHindi": "हिंदी",
+  "@languageHindi": {
+    "description": "Name of the Hindi language, shown in its own script."
+  }
+}

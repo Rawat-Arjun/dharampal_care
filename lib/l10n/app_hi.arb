@@ -1,0 +1,11 @@
+{
+  "@@locale": "hi",
+  "appTitle": "धरमपाल केयर",
+  "homeTagline": "आपका अस्पताल, हमेशा आपके साथ।",
+  "homeComingSoonMessage": "मरीज़ों के लिए सेवाएँ जल्द शुरू होंगी।",
+  "homeServiceUnavailableMessage": "यह सेवा जल्द उपलब्ध होगी।",
+  "homeContinueButton": "आगे बढ़ें",
+  "languageSelectorLabel": "भाषा चुनें",
+  "languageEnglish": "English",
+  "languageHindi": "हिंदी"
+}
