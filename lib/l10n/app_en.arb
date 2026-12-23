@@ -6,31 +6,31 @@
   },
   "homeTagline": "Your hospital, here for you.",
   "@homeTagline": {
-    "description": "Short welcoming line shown under the app name on the home screen."
+    "description": "Short reassuring tagline shown on the home screen."
   },
   "homeComingSoonMessage": "Patient services are coming soon.",
   "@homeComingSoonMessage": {
-    "description": "Informational banner on the home screen explaining that services are not live yet."
+    "description": "Banner on the placeholder home screen explaining that services are not ready yet."
   },
   "homeServiceUnavailableMessage": "This service will be available soon.",
   "@homeServiceUnavailableMessage": {
-    "description": "Snack bar message shown when a patient taps Continue on the placeholder home screen."
+    "description": "Snackbar message shown when a placeholder action is used."
   },
   "homeContinueButton": "Continue",
   "@homeContinueButton": {
-    "description": "Label of the primary button on the placeholder home screen."
+    "description": "Label of the temporary continue button on the placeholder home screen."
   },
   "languageSelectorLabel": "Choose language",
   "@languageSelectorLabel": {
-    "description": "Label above the language selector on the home screen."
+    "description": "Label above the English and Hindi language selector."
   },
   "languageEnglish": "English",
   "@languageEnglish": {
-    "description": "Name of the English language, shown in its own script."
+    "description": "Label of the English option in the language selector."
   },
   "languageHindi": "हिंदी",
   "@languageHindi": {
-    "description": "Name of the Hindi language, shown in its own script."
+    "description": "Label of the Hindi option in the language selector, written in Hindi."
   },
   "navHome": "Home",
   "@navHome": {
@@ -38,11 +38,11 @@
   },
   "navQueue": "My Queue",
   "@navQueue": {
-    "description": "Bottom navigation label for the patient queue destination. Keep it short so five tabs fit on small screens."
+    "description": "Bottom navigation label for the patient queue destination."
   },
   "navAppointments": "Appointments",
   "@navAppointments": {
-    "description": "Bottom navigation label for the appointments destination. Keep it short so five tabs fit on small screens."
+    "description": "Bottom navigation label for the appointments destination."
   },
   "navRecords": "Records",
   "@navRecords": {
@@ -50,38 +50,284 @@
   },
   "navProfile": "Profile",
   "@navProfile": {
-    "description": "Bottom navigation label for the patient profile destination."
+    "description": "Bottom navigation label for the profile destination."
   },
   "queueTitle": "My Queue",
   "@queueTitle": {
-    "description": "Title shown in the app bar and placeholder content for the My Queue screen."
+    "description": "Title shown in the app bar and placeholder content for the queue screen."
   },
   "queuePlaceholder": "Your queue number and status will appear here.",
   "@queuePlaceholder": {
-    "description": "Temporary message on the My Queue screen explaining what will appear there."
+    "description": "Temporary message on the queue screen explaining what will appear there."
   },
   "appointmentsTitle": "Appointments",
   "@appointmentsTitle": {
-    "description": "Title shown in the app bar and placeholder content for the Appointments screen."
+    "description": "Title shown in the app bar and placeholder content for the appointments screen."
   },
   "appointmentsPlaceholder": "Your appointments will appear here.",
   "@appointmentsPlaceholder": {
-    "description": "Temporary message on the Appointments screen explaining what will appear there."
+    "description": "Temporary message on the appointments screen explaining what will appear there."
   },
   "recordsTitle": "Records",
   "@recordsTitle": {
-    "description": "Title shown in the app bar and placeholder content for the Records screen."
+    "description": "Title shown in the app bar and placeholder content for the records screen."
   },
   "recordsPlaceholder": "Your medical records will appear here.",
   "@recordsPlaceholder": {
-    "description": "Temporary message on the Records screen explaining what will appear there."
+    "description": "Temporary message on the records screen explaining what will appear there."
   },
   "profileTitle": "Profile",
   "@profileTitle": {
-    "description": "Title shown in the app bar and placeholder content for the Profile screen."
+    "description": "Title shown in the app bar and placeholder content for the profile screen."
   },
   "profilePlaceholder": "Your profile details will appear here.",
   "@profilePlaceholder": {
-    "description": "Temporary message on the Profile screen explaining what will appear there."
+    "description": "Temporary message on the profile screen explaining what will appear there."
+  },
+  "welcomeTitle": "Welcome to Dharampal Care",
+  "@welcomeTitle": {
+    "description": "Friendly welcome heading on the onboarding welcome screen."
+  },
+  "welcomeDescription": "Book appointments, check your place in the queue and keep your hospital records safe — all in one app.",
+  "@welcomeDescription": {
+    "description": "Short explanation on the welcome screen of how the app helps patients manage hospital visits."
+  },
+  "loginAction": "Login",
+  "@loginAction": {
+    "description": "Label of the primary action that starts the login flow."
+  },
+  "createAccountAction": "Create Account",
+  "@createAccountAction": {
+    "description": "Label of the action that starts patient registration."
+  },
+  "continueAction": "Continue",
+  "@continueAction": {
+    "description": "Generic continue button label used in authentication forms."
+  },
+  "showPasswordTooltip": "Show password",
+  "@showPasswordTooltip": {
+    "description": "Accessibility tooltip and semantics label for the button that reveals a hidden password."
+  },
+  "hidePasswordTooltip": "Hide password",
+  "@hidePasswordTooltip": {
+    "description": "Accessibility tooltip and semantics label for the button that hides a visible password."
+  },
+  "authPreviewNotice": "Login and account creation are not connected yet. You can preview these screens now.",
+  "@authPreviewNotice": {
+    "description": "Informational notice on authentication method selection explaining that real authentication is not connected yet."
+  },
+  "authNotConnectedMessage": "This is only a preview. Login and account creation will be connected in a later milestone.",
+  "@authNotConnectedMessage": {
+    "description": "Feedback shown after submitting a login or registration form, explaining that no real authentication has happened."
+  },
+  "authMethodLoginHeading": "How would you like to log in?",
+  "@authMethodLoginHeading": {
+    "description": "Heading on the login method selection screen."
+  },
+  "authMethodRegisterHeading": "How would you like to create your account?",
+  "@authMethodRegisterHeading": {
+    "description": "Heading on the registration method selection screen."
+  },
+  "continueWithMobile": "Continue with Mobile Number",
+  "@continueWithMobile": {
+    "description": "Option on the method selection screen that starts mobile number authentication."
+  },
+  "continueWithEmail": "Continue with Email",
+  "@continueWithEmail": {
+    "description": "Option on the method selection screen that starts email authentication."
+  },
+  "authMethodMobileDescription": "Use your mobile number and OTP",
+  "@authMethodMobileDescription": {
+    "description": "Supporting text under the mobile number option on the method selection screen."
+  },
+  "authMethodEmailDescription": "Use your email address and password",
+  "@authMethodEmailDescription": {
+    "description": "Supporting text under the email option on the method selection screen."
+  },
+  "newPatientPrompt": "New to Dharampal Care?",
+  "@newPatientPrompt": {
+    "description": "Prompt shown next to the Create Account link on login screens."
+  },
+  "alreadyHaveAccount": "Already have an account?",
+  "@alreadyHaveAccount": {
+    "description": "Prompt shown next to the Login link on registration screens."
+  },
+  "fullNameLabel": "Full name",
+  "@fullNameLabel": {
+    "description": "Label for the patient's full name input field."
+  },
+  "fullNameHint": "Enter your full name",
+  "@fullNameHint": {
+    "description": "Hint text inside the patient's full name input field."
+  },
+  "fullNameRequired": "Please enter your full name.",
+  "@fullNameRequired": {
+    "description": "Validation error shown when the full name field is empty or too short."
+  },
+  "mobileNumberLabel": "Mobile number",
+  "@mobileNumberLabel": {
+    "description": "Label for the mobile number input field, shown alongside the +91 country code."
+  },
+  "mobileNumberHint": "10-digit mobile number",
+  "@mobileNumberHint": {
+    "description": "Hint text inside the mobile number input field."
+  },
+  "mobileNumberRequired": "Please enter your mobile number.",
+  "@mobileNumberRequired": {
+    "description": "Validation error shown when the mobile number field is empty."
+  },
+  "mobileNumberInvalid": "Enter a valid 10-digit mobile number.",
+  "@mobileNumberInvalid": {
+    "description": "Validation error shown when the mobile number is not a valid Indian mobile number."
+  },
+  "emailLabel": "Email address",
+  "@emailLabel": {
+    "description": "Label for the email address input field."
+  },
+  "emailHint": "you@example.com",
+  "@emailHint": {
+    "description": "Placeholder example inside the email address input field."
+  },
+  "emailRequired": "Please enter your email address.",
+  "@emailRequired": {
+    "description": "Validation error shown when the email address field is empty."
+  },
+  "emailInvalid": "Enter a valid email address.",
+  "@emailInvalid": {
+    "description": "Validation error shown when the email address format is invalid."
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Label for the password input field."
+  },
+  "passwordHint": "Enter your password",
+  "@passwordHint": {
+    "description": "Hint text inside the password input field."
+  },
+  "passwordHelper": "At least 8 characters",
+  "@passwordHelper": {
+    "description": "Helper text under the password input field explaining the minimum length."
+  },
+  "passwordRequired": "Please enter your password.",
+  "@passwordRequired": {
+    "description": "Validation error shown when the password field is empty."
+  },
+  "passwordTooShort": "Password must be at least 8 characters.",
+  "@passwordTooShort": {
+    "description": "Validation error shown when the password is shorter than 8 characters."
+  },
+  "confirmPasswordLabel": "Confirm password",
+  "@confirmPasswordLabel": {
+    "description": "Label for the field where the patient re-enters their password."
+  },
+  "confirmPasswordHint": "Re-enter your password",
+  "@confirmPasswordHint": {
+    "description": "Hint text inside the confirm password input field."
+  },
+  "confirmPasswordRequired": "Please re-enter your password.",
+  "@confirmPasswordRequired": {
+    "description": "Validation error shown when the confirm password field is empty."
+  },
+  "passwordMismatch": "Passwords do not match.",
+  "@passwordMismatch": {
+    "description": "Validation error shown when the password and confirm password fields differ."
+  },
+  "mobileLoginHeading": "Log in with your mobile number",
+  "@mobileLoginHeading": {
+    "description": "Heading on the mobile number entry screen when logging in."
+  },
+  "mobileLoginSubtitle": "Enter your mobile number to continue.",
+  "@mobileLoginSubtitle": {
+    "description": "Supporting text on the mobile number entry screen when logging in."
+  },
+  "mobileRegistrationHeading": "Register with your mobile number",
+  "@mobileRegistrationHeading": {
+    "description": "Heading on the mobile number entry screen when creating an account."
+  },
+  "mobileRegistrationSubtitle": "Enter your name and mobile number to create your account.",
+  "@mobileRegistrationSubtitle": {
+    "description": "Supporting text on the mobile number entry screen when creating an account."
+  },
+  "otpTitle": "Verify number",
+  "@otpTitle": {
+    "description": "App bar title on the OTP verification screen."
+  },
+  "otpHeading": "Verify your mobile number",
+  "@otpHeading": {
+    "description": "Heading on the OTP verification screen."
+  },
+  "otpSubtitle": "Enter the 6-digit code for +91 {mobileNumber}.",
+  "@otpSubtitle": {
+    "description": "Supporting text on the OTP verification screen showing the mobile number being verified.",
+    "placeholders": {
+      "mobileNumber": {
+        "type": "String",
+        "example": "98765 43210"
+      }
+    }
+  },
+  "otpEditMobile": "Edit mobile number",
+  "@otpEditMobile": {
+    "description": "Action on the OTP screen that returns to the mobile number entry screen."
+  },
+  "otpInputLabel": "6-digit OTP",
+  "@otpInputLabel": {
+    "description": "Accessibility label for the six-box OTP input."
+  },
+  "otpRequired": "Enter the 6-digit OTP.",
+  "@otpRequired": {
+    "description": "Validation error shown when the OTP is not six digits."
+  },
+  "otpResend": "Resend OTP",
+  "@otpResend": {
+    "description": "Action on the OTP screen to request a new OTP."
+  },
+  "otpResendUnavailable": "Sending OTP is not available yet. No OTP has been sent.",
+  "@otpResendUnavailable": {
+    "description": "Feedback shown when the patient taps Resend OTP, explaining that no SMS is sent."
+  },
+  "otpVerifyAction": "Verify",
+  "@otpVerifyAction": {
+    "description": "Primary button label on the OTP verification screen."
+  },
+  "otpNotConnectedNotice": "OTP verification is not available yet. No OTP has been sent. Mobile login will be connected in a later milestone.",
+  "@otpNotConnectedNotice": {
+    "description": "Informational notice and submit feedback on the OTP screen explaining that OTP verification is not connected."
+  },
+  "emailLoginHeading": "Log in with your email",
+  "@emailLoginHeading": {
+    "description": "Heading on the email login screen."
+  },
+  "emailLoginSubtitle": "Enter your email and password to log in.",
+  "@emailLoginSubtitle": {
+    "description": "Supporting text on the email login screen."
+  },
+  "forgotPasswordLink": "Forgot password?",
+  "@forgotPasswordLink": {
+    "description": "Link on the email login screen that opens the forgot password screen."
+  },
+  "emailRegistrationHeading": "Register with your email",
+  "@emailRegistrationHeading": {
+    "description": "Heading on the email registration screen."
+  },
+  "emailRegistrationSubtitle": "Create your patient account with your email.",
+  "@emailRegistrationSubtitle": {
+    "description": "Supporting text on the email registration screen."
+  },
+  "forgotPasswordTitle": "Forgot password?",
+  "@forgotPasswordTitle": {
+    "description": "App bar title and heading on the forgot password screen."
+  },
+  "forgotPasswordSubtitle": "Enter your email address to request a password reset link.",
+  "@forgotPasswordSubtitle": {
+    "description": "Supporting text on the forgot password screen."
+  },
+  "sendResetLinkAction": "Send reset link",
+  "@sendResetLinkAction": {
+    "description": "Primary button label on the forgot password screen."
+  },
+  "passwordResetNotConnectedMessage": "Password reset is not available yet. No email has been sent.",
+  "@passwordResetNotConnectedMessage": {
+    "description": "Informational notice and submit feedback on the forgot password screen explaining that no reset email is sent."
   }
 }

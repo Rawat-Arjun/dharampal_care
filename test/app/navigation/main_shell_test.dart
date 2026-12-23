@@ -1,7 +1,8 @@
-import 'package:dharampal_care/app/app.dart';
+import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/app_destination.dart';
 import 'package:dharampal_care/app/navigation/main_shell.dart';
+import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
@@ -45,6 +46,30 @@ void _expectSelected(WidgetTester tester, int index) {
   expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, index);
 }
 
+/// Hosts [MainShell] exactly like the real app does, but without the welcome
+/// screen that now sits in front of it until authentication is connected.
+class _ShellHarness extends StatelessWidget {
+  const _ShellHarness({required this.controller});
+
+  final LocaleController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (BuildContext context, Widget? child) {
+        return MaterialApp(
+          theme: AppTheme.light,
+          locale: controller.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: MainShell(localeController: controller),
+        );
+      },
+    );
+  }
+}
+
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -56,7 +81,7 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       await tester.pumpWidget(
-        DharampalCareApp(localeController: await _loadController()),
+        _ShellHarness(controller: await _loadController()),
       );
       await tester.pumpAndSettle();
 
@@ -100,7 +125,7 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       await tester.pumpWidget(
-        DharampalCareApp(localeController: await _loadController()),
+        _ShellHarness(controller: await _loadController()),
       );
       await tester.pumpAndSettle();
 
@@ -184,7 +209,7 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       await tester.pumpWidget(
-        DharampalCareApp(localeController: await _loadController()),
+        _ShellHarness(controller: await _loadController()),
       );
       await tester.pumpAndSettle();
 
@@ -203,7 +228,7 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       final LocaleController controller = await _loadController();
-      await tester.pumpWidget(DharampalCareApp(localeController: controller));
+      await tester.pumpWidget(_ShellHarness(controller: controller));
       await tester.pumpAndSettle();
 
       await tester.tap(_navLabel('Appointments'));
@@ -238,7 +263,7 @@ void main() {
         LocaleController.preferenceKey: 'hi',
       });
       await tester.pumpWidget(
-        DharampalCareApp(localeController: await _loadController()),
+        _ShellHarness(controller: await _loadController()),
       );
       await tester.pumpAndSettle();
 
@@ -314,7 +339,7 @@ void main() {
       (WidgetTester tester) async {
         _useViewport(tester, const Size(320, 640));
         final LocaleController controller = await _loadController();
-        await tester.pumpWidget(DharampalCareApp(localeController: controller));
+        await tester.pumpWidget(_ShellHarness(controller: controller));
         await tester.pumpAndSettle();
 
         expect(find.byType(NavigationDestination), findsNWidgets(5));

@@ -1,6 +1,7 @@
 import 'package:dharampal_care/app/theme/app_colors.dart';
 import 'package:dharampal_care/app/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Reusable, themed text field for Dharampal Care.
 ///
@@ -30,10 +31,15 @@ class AppTextField extends StatefulWidget {
     this.suffixIcon,
     this.onSuffixIconPressed,
     this.errorText,
+    this.helperText,
     this.obscureText = false,
     this.enabled = true,
     this.keyboardType,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.inputFormatters,
+    this.showPasswordTooltip = 'Show password',
+    this.hidePasswordTooltip = 'Hide password',
     this.onChanged,
     this.validator,
   });
@@ -61,6 +67,9 @@ class AppTextField extends StatefulWidget {
   /// styled as an error.
   final String? errorText;
 
+  /// Optional helper message shown below the field when there is no error.
+  final String? helperText;
+
   /// Hides the entered text, for passwords and other sensitive input.
   final bool obscureText;
 
@@ -73,6 +82,18 @@ class AppTextField extends StatefulWidget {
   /// Action button shown on the keyboard, for example
   /// [TextInputAction.next].
   final TextInputAction? textInputAction;
+
+  /// Controls how the keyboard capitalizes entered text.
+  final TextCapitalization textCapitalization;
+
+  /// Optional formatters that restrict or format the entered text.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Tooltip and semantics label for the button that shows a hidden password.
+  final String showPasswordTooltip;
+
+  /// Tooltip and semantics label for the button that hides a visible password.
+  final String hidePasswordTooltip;
 
   /// Called whenever the text in the field changes.
   final ValueChanged<String>? onChanged;
@@ -129,7 +150,9 @@ class _AppTextFieldState extends State<AppTextField> {
         _isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
       ),
       color: AppColors.textSecondary,
-      tooltip: _isObscured ? 'Show password' : 'Hide password',
+      tooltip: _isObscured
+          ? widget.showPasswordTooltip
+          : widget.hidePasswordTooltip,
     );
   }
 
@@ -141,6 +164,8 @@ class _AppTextFieldState extends State<AppTextField> {
       obscureText: widget.obscureText && _isObscured,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
+      textCapitalization: widget.textCapitalization,
+      inputFormatters: widget.inputFormatters,
       onChanged: widget.onChanged,
       validator: widget.validator,
       style: AppTextStyles.bodyLarge.copyWith(
@@ -153,7 +178,9 @@ class _AppTextFieldState extends State<AppTextField> {
         prefixIcon: widget.prefixIcon,
         suffixIcon: _buildSuffixIcon(),
         errorText: widget.errorText,
-        errorMaxLines: 2,
+        errorMaxLines: 3,
+        helperText: widget.helperText,
+        helperMaxLines: 2,
       ),
     );
   }

@@ -1,8 +1,9 @@
 import 'package:dharampal_care/app/app.dart';
 import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
+import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_colors.dart';
-import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
+import 'package:dharampal_care/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,8 +13,8 @@ Future<LocaleController> _loadController() async {
   return LocaleController.load(preferences: preferences);
 }
 
-/// Uses a typical phone portrait viewport so the home content and bottom
-/// navigation bar are laid out like they are on a device.
+/// Uses a typical phone portrait viewport so onboarding content is laid out
+/// like it is on a device.
 void _usePhoneViewport(WidgetTester tester) {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
@@ -26,7 +27,7 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
-  testWidgets('shows the themed HomeScreen in English by default', (
+  testWidgets('shows the themed WelcomeScreen in English by default', (
     WidgetTester tester,
   ) async {
     _usePhoneViewport(tester);
@@ -35,12 +36,24 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.text('Dharampal Care'), findsNWidgets(2));
-    expect(find.text('Your hospital, here for you.'), findsOneWidget);
-    expect(find.text('Patient services are coming soon.'), findsOneWidget);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.byType(MainShell), findsNothing);
+    expect(find.text('Welcome to Dharampal Care'), findsOneWidget);
+    expect(
+      find.text(
+        'Book appointments, check your place in the queue and keep your '
+        'hospital records safe — all in one app.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(FilledButton, 'Login'), findsOneWidget);
+    expect(
+      find.widgetWithText(OutlinedButton, 'Create Account'),
+      findsOneWidget,
+    );
     expect(find.text('Choose language'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'Continue'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('हिंदी'), findsOneWidget);
 
     final MaterialApp app = tester.widget<MaterialApp>(
       find.byType(MaterialApp),
@@ -67,31 +80,25 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('धरमपाल केयर'), findsNWidgets(2));
-    expect(find.text('आपका अस्पताल, हमेशा आपके साथ।'), findsOneWidget);
-    expect(find.text('मरीज़ों के लिए सेवाएँ जल्द शुरू होंगी।'), findsOneWidget);
+    expect(find.text('धरमपाल केयर में आपका स्वागत है'), findsOneWidget);
+    expect(
+      find.text(
+        'अपॉइंटमेंट बुक करें, कतार में अपनी बारी देखें और अस्पताल के रिकॉर्ड '
+        'एक ही ऐप में सुरक्षित रखें।',
+      ),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(FilledButton, 'लॉगिन'), findsOneWidget);
+    expect(find.widgetWithText(OutlinedButton, 'खाता बनाएं'), findsOneWidget);
     expect(find.text('भाषा चुनें'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'आगे बढ़ें'), findsOneWidget);
 
-    expect(find.text('Dharampal Care'), findsNothing);
-    expect(find.text('Your hospital, here for you.'), findsNothing);
-    expect(find.text('Continue'), findsNothing);
+    expect(find.text('Welcome to Dharampal Care'), findsNothing);
+    expect(find.text('Login'), findsNothing);
+    expect(find.text('Create Account'), findsNothing);
 
     final SegmentedButton<Locale> selector = tester
         .widget<SegmentedButton<Locale>>(find.byType(SegmentedButton<Locale>));
     expect(selector.selected, <Locale>{LocaleController.hindi});
-
-    final Finder continueButton = find.widgetWithText(
-      FilledButton,
-      'आगे बढ़ें',
-    );
-    await tester.ensureVisible(continueButton);
-    await tester.pumpAndSettle();
-    await tester.tap(continueButton);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-
-    expect(find.text('यह सेवा जल्द उपलब्ध होगी।'), findsOneWidget);
   });
 
   testWidgets('switching language updates the UI without a restart', (
@@ -102,17 +109,17 @@ void main() {
     await tester.pumpWidget(DharampalCareApp(localeController: controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your hospital, here for you.'), findsOneWidget);
+    expect(find.text('Welcome to Dharampal Care'), findsOneWidget);
 
     await tester.ensureVisible(find.text('हिंदी'));
     await tester.tap(find.text('हिंदी'));
     await tester.pumpAndSettle();
 
     expect(controller.locale, LocaleController.hindi);
-    expect(find.text('आपका अस्पताल, हमेशा आपके साथ।'), findsOneWidget);
-    expect(find.text('आगे बढ़ें'), findsOneWidget);
-    expect(find.text('Your hospital, here for you.'), findsNothing);
-    expect(find.text('Continue'), findsNothing);
+    expect(find.text('धरमपाल केयर में आपका स्वागत है'), findsOneWidget);
+    expect(find.text('लॉगिन'), findsOneWidget);
+    expect(find.text('Welcome to Dharampal Care'), findsNothing);
+    expect(find.text('Login'), findsNothing);
     expect(
       tester.widget<MaterialApp>(find.byType(MaterialApp)).locale,
       LocaleController.hindi,
@@ -129,9 +136,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(controller.locale, LocaleController.english);
-    expect(find.text('Your hospital, here for you.'), findsOneWidget);
-    expect(find.text('Continue'), findsOneWidget);
-    expect(find.text('आपका अस्पताल, हमेशा आपके साथ।'), findsNothing);
+    expect(find.text('Welcome to Dharampal Care'), findsOneWidget);
+    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('धरमपाल केयर में आपका स्वागत है'), findsNothing);
     expect(
       preferences.getString(LocaleController.preferenceKey),
       LocaleController.english.languageCode,
@@ -149,7 +156,7 @@ void main() {
     await tester.ensureVisible(find.text('हिंदी'));
     await tester.tap(find.text('हिंदी'));
     await tester.pumpAndSettle();
-    expect(find.text('आगे बढ़ें'), findsOneWidget);
+    expect(find.text('लॉगिन'), findsOneWidget);
 
     // Simulate a fresh launch: a new controller reads the saved preference.
     final LocaleController secondLaunch = await _loadController();
@@ -158,9 +165,9 @@ void main() {
     await tester.pumpWidget(DharampalCareApp(localeController: secondLaunch));
     await tester.pumpAndSettle();
 
-    expect(find.text('आगे बढ़ें'), findsOneWidget);
-    expect(find.text('भाषा चुनें'), findsOneWidget);
-    expect(find.text('Continue'), findsNothing);
+    expect(find.text('धरमपाल केयर में आपका स्वागत है'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'लॉगिन'), findsOneWidget);
+    expect(find.text('Login'), findsNothing);
   });
 
   testWidgets('unsupported language falls back to English', (
@@ -184,24 +191,5 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('en|Continue'), findsOneWidget);
-  });
-
-  testWidgets('Continue button shows the localized coming soon message', (
-    WidgetTester tester,
-  ) async {
-    _usePhoneViewport(tester);
-    await tester.pumpWidget(
-      DharampalCareApp(localeController: await _loadController()),
-    );
-    await tester.pumpAndSettle();
-
-    final Finder continueButton = find.widgetWithText(FilledButton, 'Continue');
-    await tester.ensureVisible(continueButton);
-    await tester.pumpAndSettle();
-    await tester.tap(continueButton);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-
-    expect(find.text('This service will be available soon.'), findsOneWidget);
   });
 }

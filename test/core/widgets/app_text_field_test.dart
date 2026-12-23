@@ -129,6 +129,41 @@ void main() {
       expect(editable.obscureText, isTrue);
     });
 
+    testWidgets('uses custom visibility tooltips when provided', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          const AppTextField(
+            label: 'Password',
+            obscureText: true,
+            showPasswordTooltip: 'Show password localized',
+            hidePasswordTooltip: 'Hide password localized',
+          ),
+        ),
+      );
+
+      expect(find.byTooltip('Show password localized'), findsOne);
+      await tester.tap(find.byTooltip('Show password localized'));
+      await tester.pump();
+      expect(find.byTooltip('Hide password localized'), findsOne);
+    });
+
+    testWidgets('shows helper text below the field', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          const AppTextField(
+            label: 'Password',
+            helperText: 'At least 8 characters',
+          ),
+        ),
+      );
+
+      expect(find.text('At least 8 characters'), findsOne);
+    });
+
     testWidgets('does not add a visibility toggle for non-password fields', (
       WidgetTester tester,
     ) async {

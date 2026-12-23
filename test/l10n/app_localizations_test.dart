@@ -48,6 +48,54 @@ void main() {
       expect(en.recordsPlaceholder, 'Your medical records will appear here.');
       expect(en.profileTitle, 'Profile');
       expect(en.profilePlaceholder, 'Your profile details will appear here.');
+      expect(en.welcomeTitle, 'Welcome to Dharampal Care');
+      expect(
+        en.welcomeDescription,
+        'Book appointments, check your place in the queue and keep your '
+        'hospital records safe — all in one app.',
+      );
+      expect(en.loginAction, 'Login');
+      expect(en.createAccountAction, 'Create Account');
+      expect(en.showPasswordTooltip, 'Show password');
+      expect(en.hidePasswordTooltip, 'Hide password');
+      expect(
+        en.authNotConnectedMessage,
+        'This is only a preview. Login and account creation will be connected '
+        'in a later milestone.',
+      );
+      expect(en.continueWithMobile, 'Continue with Mobile Number');
+      expect(en.continueWithEmail, 'Continue with Email');
+      expect(en.fullNameRequired, 'Please enter your full name.');
+      expect(en.mobileNumberRequired, 'Please enter your mobile number.');
+      expect(en.mobileNumberInvalid, 'Enter a valid 10-digit mobile number.');
+      expect(en.emailRequired, 'Please enter your email address.');
+      expect(en.emailInvalid, 'Enter a valid email address.');
+      expect(en.passwordRequired, 'Please enter your password.');
+      expect(en.passwordTooShort, 'Password must be at least 8 characters.');
+      expect(en.confirmPasswordRequired, 'Please re-enter your password.');
+      expect(en.passwordMismatch, 'Passwords do not match.');
+      expect(
+        en.otpSubtitle('98765 43210'),
+        'Enter the 6-digit code for +91 98765 43210.',
+      );
+      expect(en.otpRequired, 'Enter the 6-digit OTP.');
+      expect(en.otpResend, 'Resend OTP');
+      expect(
+        en.otpResendUnavailable,
+        'Sending OTP is not available yet. No OTP has been sent.',
+      );
+      expect(en.otpVerifyAction, 'Verify');
+      expect(
+        en.otpNotConnectedNotice,
+        'OTP verification is not available yet. No OTP has been sent. Mobile '
+        'login will be connected in a later milestone.',
+      );
+      expect(en.forgotPasswordTitle, 'Forgot password?');
+      expect(en.sendResetLinkAction, 'Send reset link');
+      expect(
+        en.passwordResetNotConnectedMessage,
+        'Password reset is not available yet. No email has been sent.',
+      );
     });
 
     test('Hindi translations load correctly', () async {
@@ -82,6 +130,29 @@ void main() {
       expect(
         hi.profilePlaceholder,
         'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।',
+      );
+      expect(hi.welcomeTitle, 'धरमपाल केयर में आपका स्वागत है');
+      expect(hi.loginAction, 'लॉगिन');
+      expect(hi.createAccountAction, 'खाता बनाएं');
+      expect(hi.showPasswordTooltip, 'पासवर्ड दिखाएं');
+      expect(hi.hidePasswordTooltip, 'पासवर्ड छिपाएं');
+      expect(
+        hi.authNotConnectedMessage,
+        'यह केवल एक पूर्वावलोकन है। लॉगिन और खाता बनाना अगले चरण में जोड़ा जाएगा।',
+      );
+      expect(hi.continueWithMobile, 'मोबाइल नंबर के साथ आगे बढ़ें');
+      expect(hi.continueWithEmail, 'ईमेल के साथ आगे बढ़ें');
+      expect(hi.mobileNumberInvalid, 'सही 10 अंकों का मोबाइल नंबर दर्ज करें।');
+      expect(hi.passwordTooShort, 'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।');
+      expect(hi.passwordMismatch, 'दोनों पासवर्ड एक जैसे नहीं हैं।');
+      expect(
+        hi.otpSubtitle('98765 43210'),
+        '+91 98765 43210 के लिए 6 अंकों का कोड दर्ज करें।',
+      );
+      expect(hi.otpResend, 'OTP दोबारा भेजें');
+      expect(
+        hi.passwordResetNotConnectedMessage,
+        'पासवर्ड रीसेट अभी उपलब्ध नहीं है। कोई ईमेल नहीं भेजा गया है।',
       );
     });
 

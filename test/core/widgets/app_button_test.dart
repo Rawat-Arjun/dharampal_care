@@ -130,6 +130,30 @@ void main() {
       expect(size.height, greaterThanOrEqualTo(48));
     });
 
+    testWidgets('long labels wrap instead of overflowing on narrow widths', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          SizedBox(
+            width: 200,
+            child: AppButton(
+              label: 'Send reset link',
+              onPressed: () {},
+              expand: true,
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Send reset link'), findsOne);
+      expect(
+        tester.getSize(find.byType(FilledButton)).height,
+        greaterThanOrEqualTo(48),
+      );
+    });
+
     testWidgets('default button height meets the 48dp touch target', (
       WidgetTester tester,
     ) async {
