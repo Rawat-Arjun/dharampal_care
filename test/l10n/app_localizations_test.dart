@@ -58,10 +58,10 @@ void main() {
       expect(en.createAccountAction, 'Create Account');
       expect(en.showPasswordTooltip, 'Show password');
       expect(en.hidePasswordTooltip, 'Hide password');
+      expect(en.sessionLoadingMessage, 'Checking your session...');
       expect(
-        en.authNotConnectedMessage,
-        'This is only a preview. Login and account creation will be connected '
-        'in a later milestone.',
+        en.sessionExpiredNotice,
+        'Your session has expired or is no longer valid. Please log in again.',
       );
       expect(en.continueWithMobile, 'Continue with Mobile Number');
       expect(en.continueWithEmail, 'Continue with Email');
@@ -80,21 +80,62 @@ void main() {
       );
       expect(en.otpRequired, 'Enter the 6-digit OTP.');
       expect(en.otpResend, 'Resend OTP');
+      expect(en.otpResendCooldown(30), 'Resend OTP in 30s');
       expect(
-        en.otpResendUnavailable,
-        'Sending OTP is not available yet. No OTP has been sent.',
+        en.otpResentMessage('98765 43210'),
+        'A new OTP has been sent to +91 98765 43210.',
       );
       expect(en.otpVerifyAction, 'Verify');
-      expect(
-        en.otpNotConnectedNotice,
-        'OTP verification is not available yet. No OTP has been sent. Mobile '
-        'login will be connected in a later milestone.',
-      );
       expect(en.forgotPasswordTitle, 'Forgot password?');
       expect(en.sendResetLinkAction, 'Send reset link');
       expect(
-        en.passwordResetNotConnectedMessage,
-        'Password reset is not available yet. No email has been sent.',
+        en.passwordResetSentMessage,
+        'If an account exists for that email, a password reset link has been '
+        'sent.',
+      );
+      expect(en.profileLoadingMessage, 'Loading your patient profile...');
+      expect(en.profileErrorTitle, "We couldn't load your profile");
+      expect(
+        en.profileErrorBackendNotConfigured,
+        'The hospital patient profile service is not connected yet. Login '
+        'cannot be completed until the hospital backend is configured.',
+      );
+      expect(en.retryAction, 'Try again');
+      expect(en.signOutAction, 'Sign out');
+      expect(en.loginMethodsHeading, 'Login methods');
+      expect(
+        en.linkedEmailValue('anita@example.com'),
+        'Linked: anita@example.com',
+      );
+      expect(en.linkedPhoneValue('98765 43210'), 'Linked: +91 98765 43210');
+      expect(en.linkEmailAction, 'Link email');
+      expect(en.linkMobileAction, 'Send OTP');
+      expect(
+        en.linkEmailSuccessMessage,
+        'Email and password linked to your account.',
+      );
+      expect(
+        en.linkMobileSuccessMessage,
+        'Mobile number linked to your account.',
+      );
+      expect(
+        en.bothMethodsLinkedMessage,
+        'Both login methods are linked to the same patient account.',
+      );
+      expect(
+        en.authErrorInvalidCredentials,
+        'The email or password is incorrect.',
+      );
+      expect(
+        en.authErrorCredentialInUse,
+        'This email or mobile number is already used by another account. For '
+        'your safety, accounts are not merged automatically. Log in to that '
+        'account separately.',
+      );
+      expect(
+        en.authErrorConfigurationMissing,
+        'Firebase authentication is not configured in this build yet. Add the '
+        'Firebase project configuration to enable login.',
       );
     });
 
@@ -136,9 +177,10 @@ void main() {
       expect(hi.createAccountAction, 'खाता बनाएं');
       expect(hi.showPasswordTooltip, 'पासवर्ड दिखाएं');
       expect(hi.hidePasswordTooltip, 'पासवर्ड छिपाएं');
+      expect(hi.sessionLoadingMessage, 'आपका सत्र जाँचा जा रहा है...');
       expect(
-        hi.authNotConnectedMessage,
-        'यह केवल एक पूर्वावलोकन है। लॉगिन और खाता बनाना अगले चरण में जोड़ा जाएगा।',
+        hi.sessionExpiredNotice,
+        'आपका सत्र समाप्त हो गया है या अब मान्य नहीं है। कृपया फिर से लॉगिन करें।',
       );
       expect(hi.continueWithMobile, 'मोबाइल नंबर के साथ आगे बढ़ें');
       expect(hi.continueWithEmail, 'ईमेल के साथ आगे बढ़ें');
@@ -150,9 +192,37 @@ void main() {
         '+91 98765 43210 के लिए 6 अंकों का कोड दर्ज करें।',
       );
       expect(hi.otpResend, 'OTP दोबारा भेजें');
+      expect(hi.otpResendCooldown(30), 'OTP दोबारा भेजें (30 सेकंड में)');
       expect(
-        hi.passwordResetNotConnectedMessage,
-        'पासवर्ड रीसेट अभी उपलब्ध नहीं है। कोई ईमेल नहीं भेजा गया है।',
+        hi.otpResentMessage('98765 43210'),
+        '+91 98765 43210 पर नया OTP भेजा गया है।',
+      );
+      expect(
+        hi.passwordResetSentMessage,
+        'अगर इस ईमेल से कोई खाता है, तो पासवर्ड रीसेट लिंक भेजा गया है।',
+      );
+      expect(
+        hi.profileErrorBackendNotConfigured,
+        'अस्पताल की मरीज़ प्रोफ़ाइल सेवा अभी जुड़ी नहीं है। अस्पताल बैकएंड '
+        'कॉन्फ़िगर होने तक लॉगिन पूरा नहीं हो सकता।',
+      );
+      expect(hi.signOutAction, 'साइन आउट करें');
+      expect(hi.loginMethodsHeading, 'लॉगिन के तरीके');
+      expect(hi.linkEmailAction, 'ईमेल जोड़ें');
+      expect(hi.linkMobileAction, 'OTP भेजें');
+      expect(
+        hi.linkEmailSuccessMessage,
+        'ईमेल और पासवर्ड आपके खाते में जोड़ दिए गए हैं।',
+      );
+      expect(
+        hi.linkMobileSuccessMessage,
+        'मोबाइल नंबर आपके खाते में जोड़ दिया गया है।',
+      );
+      expect(
+        hi.authErrorCredentialInUse,
+        'यह ईमेल या मोबाइल नंबर किसी दूसरे खाते में पहले से इस्तेमाल हो रहा है। '
+        'आपकी सुरक्षा के लिए खाते अपने आप नहीं जोड़े जाते। उस खाते में अलग से '
+        'लॉगिन करें।',
       );
     });
 

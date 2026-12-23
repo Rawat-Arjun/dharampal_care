@@ -96,14 +96,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hidePasswordTooltip => 'Hide password';
 
   @override
-  String get authPreviewNotice =>
-      'Login and account creation are not connected yet. You can preview these screens now.';
-
-  @override
-  String get authNotConnectedMessage =>
-      'This is only a preview. Login and account creation will be connected in a later milestone.';
-
-  @override
   String get authMethodLoginHeading => 'How would you like to log in?';
 
   @override
@@ -226,15 +218,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpResend => 'Resend OTP';
 
   @override
-  String get otpResendUnavailable =>
-      'Sending OTP is not available yet. No OTP has been sent.';
+  String otpResendCooldown(int seconds) {
+    return 'Resend OTP in ${seconds}s';
+  }
+
+  @override
+  String otpResentMessage(String mobileNumber) {
+    return 'A new OTP has been sent to +91 $mobileNumber.';
+  }
 
   @override
   String get otpVerifyAction => 'Verify';
-
-  @override
-  String get otpNotConnectedNotice =>
-      'OTP verification is not available yet. No OTP has been sent. Mobile login will be connected in a later milestone.';
 
   @override
   String get emailLoginHeading => 'Log in with your email';
@@ -263,6 +257,189 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendResetLinkAction => 'Send reset link';
 
   @override
-  String get passwordResetNotConnectedMessage =>
-      'Password reset is not available yet. No email has been sent.';
+  String get passwordResetSentMessage =>
+      'If an account exists for that email, a password reset link has been sent.';
+
+  @override
+  String get sessionLoadingMessage => 'Checking your session...';
+
+  @override
+  String get profileLoadingMessage => 'Loading your patient profile...';
+
+  @override
+  String get sessionExpiredNotice =>
+      'Your session has expired or is no longer valid. Please log in again.';
+
+  @override
+  String get profileErrorTitle => 'We couldn\'t load your profile';
+
+  @override
+  String get profileErrorBackendNotConfigured =>
+      'The hospital patient profile service is not connected yet. Login cannot be completed until the hospital backend is configured.';
+
+  @override
+  String get profileErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get profileErrorValidation =>
+      'The hospital service could not accept the patient profile request. Please contact the hospital.';
+
+  @override
+  String get profileErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get profileErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get profileErrorUnknown =>
+      'Something went wrong while loading your profile. Please try again.';
+
+  @override
+  String get retryAction => 'Try again';
+
+  @override
+  String get signOutAction => 'Sign out';
+
+  @override
+  String get loginMethodsHeading => 'Login methods';
+
+  @override
+  String get loginMethodsDescription =>
+      'Use either method to access the same patient account.';
+
+  @override
+  String get emailMethodTitle => 'Email & password';
+
+  @override
+  String get mobileMethodTitle => 'Mobile number & OTP';
+
+  @override
+  String linkedEmailValue(String email) {
+    return 'Linked: $email';
+  }
+
+  @override
+  String linkedPhoneValue(String mobileNumber) {
+    return 'Linked: +91 $mobileNumber';
+  }
+
+  @override
+  String get linkEmailDescription =>
+      'Add an email and password to this account';
+
+  @override
+  String get linkMobileDescription => 'Add a mobile number for OTP login';
+
+  @override
+  String get linkEmailTitle => 'Link email & password';
+
+  @override
+  String get linkEmailHeading => 'Add an email and password';
+
+  @override
+  String get linkEmailSubtitle =>
+      'You will use this email and password to log in to the same patient account.';
+
+  @override
+  String get linkEmailAction => 'Link email';
+
+  @override
+  String get linkMobileTitle => 'Link mobile number';
+
+  @override
+  String get linkMobileHeading => 'Add a mobile number';
+
+  @override
+  String get linkMobileSubtitle =>
+      'We will send a 6-digit OTP to verify this mobile number.';
+
+  @override
+  String get linkMobileAction => 'Send OTP';
+
+  @override
+  String get linkEmailSuccessMessage =>
+      'Email and password linked to your account.';
+
+  @override
+  String get linkMobileSuccessMessage =>
+      'Mobile number linked to your account.';
+
+  @override
+  String get bothMethodsLinkedMessage =>
+      'Both login methods are linked to the same patient account.';
+
+  @override
+  String get authErrorConfigurationMissing =>
+      'Firebase authentication is not configured in this build yet. Add the Firebase project configuration to enable login.';
+
+  @override
+  String get authErrorInvalidCredentials =>
+      'The email or password is incorrect.';
+
+  @override
+  String get authErrorRegistrationFailed =>
+      'We could not create an account with these details. If you already have an account, log in instead.';
+
+  @override
+  String get authErrorWeakPassword => 'Choose a stronger password.';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get authErrorNetwork =>
+      'Could not connect. Check your internet connection and try again.';
+
+  @override
+  String get authErrorUserDisabled =>
+      'This account is disabled. Please contact the hospital.';
+
+  @override
+  String get authErrorCredentialInUse =>
+      'This email or mobile number is already used by another account. For your safety, accounts are not merged automatically. Log in to that account separately.';
+
+  @override
+  String get authErrorProviderAlreadyLinked =>
+      'This login method is already linked to your account.';
+
+  @override
+  String get authErrorRequiresRecentLogin =>
+      'For your security, please log in again before making this change.';
+
+  @override
+  String get authErrorInvalidOtp =>
+      'The OTP you entered is incorrect. Please check it and try again.';
+
+  @override
+  String get authErrorInvalidVerificationSession =>
+      'The verification session is no longer valid. Request a new OTP.';
+
+  @override
+  String get authErrorOtpExpired => 'This OTP has expired. Request a new OTP.';
+
+  @override
+  String get authErrorQuotaExceeded =>
+      'Too many verification attempts. Please try again later.';
+
+  @override
+  String get authErrorOperationNotAllowed =>
+      'This login method is not enabled yet. Please contact the hospital.';
+
+  @override
+  String get authErrorVerificationTimeout =>
+      'The verification timed out. Request a new OTP.';
+
+  @override
+  String get authErrorNotAuthenticated => 'Please log in again to continue.';
+
+  @override
+  String get authErrorOperationInProgress =>
+      'Please wait for the current request to finish.';
+
+  @override
+  String get authErrorUnknown => 'Something went wrong. Please try again.';
 }

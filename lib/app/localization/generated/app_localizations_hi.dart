@@ -94,14 +94,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hidePasswordTooltip => 'पासवर्ड छिपाएं';
 
   @override
-  String get authPreviewNotice =>
-      'लॉगिन और खाता बनाना अभी जोड़ा नहीं गया है। आप अभी ये स्क्रीन देख सकते हैं।';
-
-  @override
-  String get authNotConnectedMessage =>
-      'यह केवल एक पूर्वावलोकन है। लॉगिन और खाता बनाना अगले चरण में जोड़ा जाएगा।';
-
-  @override
   String get authMethodLoginHeading => 'आप किस तरह लॉगिन करना चाहेंगे?';
 
   @override
@@ -223,15 +215,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get otpResend => 'OTP दोबारा भेजें';
 
   @override
-  String get otpResendUnavailable =>
-      'OTP भेजना अभी उपलब्ध नहीं है। कोई OTP नहीं भेजा गया है।';
+  String otpResendCooldown(int seconds) {
+    return 'OTP दोबारा भेजें ($seconds सेकंड में)';
+  }
+
+  @override
+  String otpResentMessage(String mobileNumber) {
+    return '+91 $mobileNumber पर नया OTP भेजा गया है।';
+  }
 
   @override
   String get otpVerifyAction => 'सत्यापित करें';
-
-  @override
-  String get otpNotConnectedNotice =>
-      'OTP सत्यापन अभी उपलब्ध नहीं है। कोई OTP नहीं भेजा गया है। मोबाइल से लॉगिन अगले चरण में उपलब्ध होगा।';
 
   @override
   String get emailLoginHeading => 'अपने ईमेल से लॉगिन करें';
@@ -260,6 +254,188 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sendResetLinkAction => 'रीसेट लिंक भेजें';
 
   @override
-  String get passwordResetNotConnectedMessage =>
-      'पासवर्ड रीसेट अभी उपलब्ध नहीं है। कोई ईमेल नहीं भेजा गया है।';
+  String get passwordResetSentMessage =>
+      'अगर इस ईमेल से कोई खाता है, तो पासवर्ड रीसेट लिंक भेजा गया है।';
+
+  @override
+  String get sessionLoadingMessage => 'आपका सत्र जाँचा जा रहा है...';
+
+  @override
+  String get profileLoadingMessage => 'आपकी मरीज़ प्रोफ़ाइल लोड हो रही है...';
+
+  @override
+  String get sessionExpiredNotice =>
+      'आपका सत्र समाप्त हो गया है या अब मान्य नहीं है। कृपया फिर से लॉगिन करें।';
+
+  @override
+  String get profileErrorTitle => 'हम आपकी प्रोफ़ाइल लोड नहीं कर सके';
+
+  @override
+  String get profileErrorBackendNotConfigured =>
+      'अस्पताल की मरीज़ प्रोफ़ाइल सेवा अभी जुड़ी नहीं है। अस्पताल बैकएंड कॉन्फ़िगर होने तक लॉगिन पूरा नहीं हो सकता।';
+
+  @override
+  String get profileErrorNetwork =>
+      'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get profileErrorValidation =>
+      'अस्पताल सेवा मरीज़ प्रोफ़ाइल अनुरोध स्वीकार नहीं कर सकी। कृपया अस्पताल से संपर्क करें।';
+
+  @override
+  String get profileErrorServer =>
+      'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get profileErrorInvalidResponse =>
+      'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get profileErrorUnknown =>
+      'आपकी प्रोफ़ाइल लोड करते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।';
+
+  @override
+  String get retryAction => 'फिर कोशिश करें';
+
+  @override
+  String get signOutAction => 'साइन आउट करें';
+
+  @override
+  String get loginMethodsHeading => 'लॉगिन के तरीके';
+
+  @override
+  String get loginMethodsDescription =>
+      'एक ही मरीज़ खाते में जाने के लिए कोई भी तरीका इस्तेमाल करें।';
+
+  @override
+  String get emailMethodTitle => 'ईमेल और पासवर्ड';
+
+  @override
+  String get mobileMethodTitle => 'मोबाइल नंबर और OTP';
+
+  @override
+  String linkedEmailValue(String email) {
+    return 'जोड़ा गया: $email';
+  }
+
+  @override
+  String linkedPhoneValue(String mobileNumber) {
+    return 'जोड़ा गया: +91 $mobileNumber';
+  }
+
+  @override
+  String get linkEmailDescription => 'इस खाते में ईमेल और पासवर्ड जोड़ें';
+
+  @override
+  String get linkMobileDescription => 'OTP लॉगिन के लिए मोबाइल नंबर जोड़ें';
+
+  @override
+  String get linkEmailTitle => 'ईमेल और पासवर्ड जोड़ें';
+
+  @override
+  String get linkEmailHeading => 'ईमेल और पासवर्ड जोड़ें';
+
+  @override
+  String get linkEmailSubtitle =>
+      'आप इसी ईमेल और पासवर्ड से उसी मरीज़ खाते में लॉगिन करेंगे।';
+
+  @override
+  String get linkEmailAction => 'ईमेल जोड़ें';
+
+  @override
+  String get linkMobileTitle => 'मोबाइल नंबर जोड़ें';
+
+  @override
+  String get linkMobileHeading => 'मोबाइल नंबर जोड़ें';
+
+  @override
+  String get linkMobileSubtitle =>
+      'इस मोबाइल नंबर को सत्यापित करने के लिए हम 6 अंकों का OTP भेजेंगे।';
+
+  @override
+  String get linkMobileAction => 'OTP भेजें';
+
+  @override
+  String get linkEmailSuccessMessage =>
+      'ईमेल और पासवर्ड आपके खाते में जोड़ दिए गए हैं।';
+
+  @override
+  String get linkMobileSuccessMessage =>
+      'मोबाइल नंबर आपके खाते में जोड़ दिया गया है।';
+
+  @override
+  String get bothMethodsLinkedMessage =>
+      'दोनों लॉगिन तरीके एक ही मरीज़ खाते से जुड़े हैं।';
+
+  @override
+  String get authErrorConfigurationMissing =>
+      'इस बिल्ड में Firebase प्रमाणीकरण अभी कॉन्फ़िगर नहीं है। लॉगिन चालू करने के लिए Firebase प्रोजेक्ट कॉन्फ़िगरेशन जोड़ें।';
+
+  @override
+  String get authErrorInvalidCredentials => 'ईमेल या पासवर्ड गलत है।';
+
+  @override
+  String get authErrorRegistrationFailed =>
+      'इन विवरणों से हम खाता नहीं बना सके। अगर आपका पहले से खाता है, तो उससे लॉगिन करें।';
+
+  @override
+  String get authErrorWeakPassword => 'कोई मज़बूत पासवर्ड चुनें।';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'बहुत ज़्यादा कोशिशें हो गईं। कृपया थोड़ी देर रुककर फिर कोशिश करें।';
+
+  @override
+  String get authErrorNetwork =>
+      'कनेक्ट नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get authErrorUserDisabled =>
+      'यह खाता बंद कर दिया गया है। कृपया अस्पताल से संपर्क करें।';
+
+  @override
+  String get authErrorCredentialInUse =>
+      'यह ईमेल या मोबाइल नंबर किसी दूसरे खाते में पहले से इस्तेमाल हो रहा है। आपकी सुरक्षा के लिए खाते अपने आप नहीं जोड़े जाते। उस खाते में अलग से लॉगिन करें।';
+
+  @override
+  String get authErrorProviderAlreadyLinked =>
+      'यह लॉगिन तरीका पहले से आपके खाते से जुड़ा है।';
+
+  @override
+  String get authErrorRequiresRecentLogin =>
+      'सुरक्षा के लिए, यह बदलाव करने से पहले कृपया फिर से लॉगिन करें।';
+
+  @override
+  String get authErrorInvalidOtp =>
+      'आपने जो OTP दर्ज किया वह गलत है। कृपया उसे जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get authErrorInvalidVerificationSession =>
+      'सत्यापन सत्र अब मान्य नहीं है। नया OTP माँगें।';
+
+  @override
+  String get authErrorOtpExpired => 'यह OTP समाप्त हो गया है। नया OTP माँगें।';
+
+  @override
+  String get authErrorQuotaExceeded =>
+      'बहुत ज़्यादा सत्यापन कोशिशें हो गईं। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get authErrorOperationNotAllowed =>
+      'यह लॉगिन तरीका अभी चालू नहीं है। कृपया अस्पताल से संपर्क करें।';
+
+  @override
+  String get authErrorVerificationTimeout =>
+      'सत्यापन का समय समाप्त हो गया। नया OTP माँगें।';
+
+  @override
+  String get authErrorNotAuthenticated =>
+      'आगे बढ़ने के लिए कृपया फिर से लॉगिन करें।';
+
+  @override
+  String get authErrorOperationInProgress =>
+      'कृपया मौजूदा अनुरोध पूरा होने तक रुकें।';
+
+  @override
+  String get authErrorUnknown => 'कुछ गलत हुआ। कृपया फिर कोशिश करें।';
 }

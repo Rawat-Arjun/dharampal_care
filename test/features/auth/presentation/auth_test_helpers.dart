@@ -1,8 +1,11 @@
 import 'package:dharampal_care/app/app.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
+import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../fakes.dart';
 
 void useViewport(WidgetTester tester, Size logicalSize) {
   tester.view.physicalSize = logicalSize * 3;
@@ -16,13 +19,31 @@ Future<LocaleController> loadController() async {
   return LocaleController.load(preferences: preferences);
 }
 
-/// Pumps the real app on a phone-sized viewport.
+/// The real app plus the fake auth/profile services used to run it.
+class TestAppHarness {
+  const TestAppHarness({
+    required this.localeController,
+    required this.authController,
+    required this.authService,
+    required this.profileService,
+  });
+
+  final LocaleController localeController;
+  final AuthController authController;
+  final FakeAuthService authService;
+  final FakePatientProfileService profileService;
+}
+
+/// Pumps the real app wired to in-memory auth and profile services.
 ///
 /// Set [hindi] to start with Hindi saved as the preferred language.
-Future<LocaleController> pumpApp(
+Future<TestAppHarness> pumpTestApp(
   WidgetTester tester, {
   bool hindi = false,
   Size size = const Size(390, 844),
+  FakeAuthService? authService,
+  FakePatientProfileService? profileService,
+  AuthController? authController,
 }) async {
   useViewport(tester, size);
   if (hindi) {
@@ -30,10 +51,48 @@ Future<LocaleController> pumpApp(
       LocaleController.preferenceKey: 'hi',
     });
   }
-  final LocaleController controller = await loadController();
-  await tester.pumpWidget(DharampalCareApp(localeController: controller));
+  final LocaleController localeController = await loadController();
+  final FakeAuthService service = authService ?? FakeAuthService();
+  final FakePatientProfileService profiles =
+      profileService ?? FakePatientProfileService();
+  final AuthController controller =
+      authController ??
+      AuthController(authService: service, patientProfileService: profiles);
+  addTearDown(() async {
+    controller.dispose();
+    await service.dispose();
+  });
+  await tester.pumpWidget(
+    DharampalCareApp(
+      localeController: localeController,
+      authController: controller,
+    ),
+  );
   await tester.pumpAndSettle();
-  return controller;
+  return TestAppHarness(
+    localeController: localeController,
+    authController: controller,
+    authService: service,
+    profileService: profiles,
+  );
+}
+
+/// Backwards-compatible helper returning just the locale controller.
+Future<LocaleController> pumpApp(
+  WidgetTester tester, {
+  bool hindi = false,
+  Size size = const Size(390, 844),
+  FakeAuthService? authService,
+  FakePatientProfileService? profileService,
+}) async {
+  final TestAppHarness harness = await pumpTestApp(
+    tester,
+    hindi: hindi,
+    size: size,
+    authService: authService,
+    profileService: profileService,
+  );
+  return harness.localeController;
 }
 
 Future<void> tapFinder(WidgetTester tester, Finder finder) async {

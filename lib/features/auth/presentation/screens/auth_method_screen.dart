@@ -1,5 +1,6 @@
 import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/theme/app_spacing.dart';
+import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/domain/auth_mode.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/email_login_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/email_registration_screen.dart';
@@ -7,7 +8,6 @@ import 'package:dharampal_care/features/auth/presentation/screens/mobile_entry_s
 import 'package:dharampal_care/features/auth/presentation/widgets/auth_footer_link.dart';
 import 'package:dharampal_care/features/auth/presentation/widgets/auth_header.dart';
 import 'package:dharampal_care/features/auth/presentation/widgets/auth_method_option.dart';
-import 'package:dharampal_care/features/auth/presentation/widgets/auth_notice.dart';
 import 'package:dharampal_care/features/auth/presentation/widgets/auth_screen_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -16,8 +16,13 @@ import 'package:flutter/material.dart';
 /// The same screen is used for logging in and for creating an account; the
 /// patient can switch between the two modes without leaving the screen.
 class AuthMethodScreen extends StatefulWidget {
-  const AuthMethodScreen({super.key, required this.initialMode});
+  const AuthMethodScreen({
+    super.key,
+    required this.authController,
+    required this.initialMode,
+  });
 
+  final AuthController authController;
   final AuthMode initialMode;
 
   @override
@@ -32,7 +37,10 @@ class _AuthMethodScreenState extends State<AuthMethodScreen> {
   void _openMobile() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (BuildContext context) => MobileEntryScreen(mode: _mode),
+        builder: (BuildContext context) => MobileEntryScreen(
+          authController: widget.authController,
+          mode: _mode,
+        ),
       ),
     );
   }
@@ -41,8 +49,8 @@ class _AuthMethodScreenState extends State<AuthMethodScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) => _isLogin
-            ? const EmailLoginScreen()
-            : const EmailRegistrationScreen(),
+            ? EmailLoginScreen(authController: widget.authController)
+            : EmailRegistrationScreen(authController: widget.authController),
       ),
     );
   }
@@ -85,8 +93,6 @@ class _AuthMethodScreenState extends State<AuthMethodScreen> {
           actionLabel: _isLogin ? l10n.createAccountAction : l10n.loginAction,
           onPressed: _toggleMode,
         ),
-        const SizedBox(height: AppSpacing.lg),
-        AuthNotice(message: l10n.authPreviewNotice),
       ],
     );
   }

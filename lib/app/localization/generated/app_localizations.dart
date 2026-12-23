@@ -218,7 +218,7 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profileTitle;
 
-  /// Temporary message on the profile screen explaining what will appear there.
+  /// Temporary message on the profile screen explaining that full patient details are not available yet.
   ///
   /// In en, this message translates to:
   /// **'Your profile details will appear here.'**
@@ -265,18 +265,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide password'**
   String get hidePasswordTooltip;
-
-  /// Informational notice on authentication method selection explaining that real authentication is not connected yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Login and account creation are not connected yet. You can preview these screens now.'**
-  String get authPreviewNotice;
-
-  /// Feedback shown after submitting a login or registration form, explaining that no real authentication has happened.
-  ///
-  /// In en, this message translates to:
-  /// **'This is only a preview. Login and account creation will be connected in a later milestone.'**
-  String get authNotConnectedMessage;
 
   /// Heading on the login method selection screen.
   ///
@@ -506,29 +494,29 @@ abstract class AppLocalizations {
   /// **'Enter the 6-digit OTP.'**
   String get otpRequired;
 
-  /// Action on the OTP screen to request a new OTP.
+  /// Action on the OTP screen to request a new OTP once the cooldown has finished.
   ///
   /// In en, this message translates to:
   /// **'Resend OTP'**
   String get otpResend;
 
-  /// Feedback shown when the patient taps Resend OTP, explaining that no SMS is sent.
+  /// Disabled resend label on the OTP screen showing the remaining cooldown in seconds.
   ///
   /// In en, this message translates to:
-  /// **'Sending OTP is not available yet. No OTP has been sent.'**
-  String get otpResendUnavailable;
+  /// **'Resend OTP in {seconds}s'**
+  String otpResendCooldown(int seconds);
+
+  /// Confirmation shown after Firebase accepts a resend OTP request.
+  ///
+  /// In en, this message translates to:
+  /// **'A new OTP has been sent to +91 {mobileNumber}.'**
+  String otpResentMessage(String mobileNumber);
 
   /// Primary button label on the OTP verification screen.
   ///
   /// In en, this message translates to:
   /// **'Verify'**
   String get otpVerifyAction;
-
-  /// Informational notice and submit feedback on the OTP screen explaining that OTP verification is not connected.
-  ///
-  /// In en, this message translates to:
-  /// **'OTP verification is not available yet. No OTP has been sent. Mobile login will be connected in a later milestone.'**
-  String get otpNotConnectedNotice;
 
   /// Heading on the email login screen.
   ///
@@ -578,11 +566,311 @@ abstract class AppLocalizations {
   /// **'Send reset link'**
   String get sendResetLinkAction;
 
-  /// Informational notice and submit feedback on the forgot password screen explaining that no reset email is sent.
+  /// Neutral confirmation shown after a password reset request without revealing whether an account exists.
   ///
   /// In en, this message translates to:
-  /// **'Password reset is not available yet. No email has been sent.'**
-  String get passwordResetNotConnectedMessage;
+  /// **'If an account exists for that email, a password reset link has been sent.'**
+  String get passwordResetSentMessage;
+
+  /// Message shown while the app restores an existing authentication session at launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your session...'**
+  String get sessionLoadingMessage;
+
+  /// Message shown while the signed-in patient's backend profile is being retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your patient profile...'**
+  String get profileLoadingMessage;
+
+  /// Notice on the welcome screen after an expired or invalid session was cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired or is no longer valid. Please log in again.'**
+  String get sessionExpiredNotice;
+
+  /// Heading on the screen shown when patient profile retrieval fails after login.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your profile'**
+  String get profileErrorTitle;
+
+  /// Profile error explaining that no backend patient profile API is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital patient profile service is not connected yet. Login cannot be completed until the hospital backend is configured.'**
+  String get profileErrorBackendNotConfigured;
+
+  /// Profile error shown for network failures while retrieving the patient profile.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the hospital service. Check your internet connection and try again.'**
+  String get profileErrorNetwork;
+
+  /// Profile error shown when the backend rejects the profile request as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service could not accept the patient profile request. Please contact the hospital.'**
+  String get profileErrorValidation;
+
+  /// Profile error shown for backend server failures.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service is having trouble right now. Please try again in a moment.'**
+  String get profileErrorServer;
+
+  /// Profile error shown when the backend response cannot be validated.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service returned an unexpected response. Please try again or contact the hospital.'**
+  String get profileErrorInvalidResponse;
+
+  /// Generic profile error shown for unexpected failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while loading your profile. Please try again.'**
+  String get profileErrorUnknown;
+
+  /// Button label that retries a failed patient profile request.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retryAction;
+
+  /// Button label that signs the patient out from Firebase and clears the local session.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutAction;
+
+  /// Heading on the profile screen for linked login methods.
+  ///
+  /// In en, this message translates to:
+  /// **'Login methods'**
+  String get loginMethodsHeading;
+
+  /// Supporting text explaining that email and mobile login access the same patient account.
+  ///
+  /// In en, this message translates to:
+  /// **'Use either method to access the same patient account.'**
+  String get loginMethodsDescription;
+
+  /// Title of the email and password login method on the profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Email & password'**
+  String get emailMethodTitle;
+
+  /// Title of the mobile number and OTP login method on the profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number & OTP'**
+  String get mobileMethodTitle;
+
+  /// Subtitle showing the linked email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked: {email}'**
+  String linkedEmailValue(String email);
+
+  /// Subtitle showing the linked Indian mobile number.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked: +91 {mobileNumber}'**
+  String linkedPhoneValue(String mobileNumber);
+
+  /// Description of the action that links an email and password to the signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email and password to this account'**
+  String get linkEmailDescription;
+
+  /// Description of the action that links a mobile number to the signed-in account.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a mobile number for OTP login'**
+  String get linkMobileDescription;
+
+  /// App bar title on the screen that links an email and password.
+  ///
+  /// In en, this message translates to:
+  /// **'Link email & password'**
+  String get linkEmailTitle;
+
+  /// Heading on the screen that links an email and password.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email and password'**
+  String get linkEmailHeading;
+
+  /// Supporting text on the account linking email screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You will use this email and password to log in to the same patient account.'**
+  String get linkEmailSubtitle;
+
+  /// Button label that links the entered email and password to the current account.
+  ///
+  /// In en, this message translates to:
+  /// **'Link email'**
+  String get linkEmailAction;
+
+  /// App bar title on the screen that links a mobile number.
+  ///
+  /// In en, this message translates to:
+  /// **'Link mobile number'**
+  String get linkMobileTitle;
+
+  /// Heading on the screen that links a mobile number.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a mobile number'**
+  String get linkMobileHeading;
+
+  /// Supporting text on the account linking mobile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a 6-digit OTP to verify this mobile number.'**
+  String get linkMobileSubtitle;
+
+  /// Button label that sends an OTP to link a mobile number to the current account.
+  ///
+  /// In en, this message translates to:
+  /// **'Send OTP'**
+  String get linkMobileAction;
+
+  /// Confirmation shown after an email and password are linked to the current account.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and password linked to your account.'**
+  String get linkEmailSuccessMessage;
+
+  /// Confirmation shown after a mobile number is linked to the current account.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number linked to your account.'**
+  String get linkMobileSuccessMessage;
+
+  /// Informational message shown when both email and mobile login methods are linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Both login methods are linked to the same patient account.'**
+  String get bothMethodsLinkedMessage;
+
+  /// Authentication error shown when Firebase has no valid project configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase authentication is not configured in this build yet. Add the Firebase project configuration to enable login.'**
+  String get authErrorConfigurationMissing;
+
+  /// Generic error for failed email login that does not reveal whether the account exists.
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is incorrect.'**
+  String get authErrorInvalidCredentials;
+
+  /// Generic registration error that avoids confirming whether an email is already registered.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not create an account with these details. If you already have an account, log in instead.'**
+  String get authErrorRegistrationFailed;
+
+  /// Authentication error shown when Firebase rejects a password as too weak.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stronger password.'**
+  String get authErrorWeakPassword;
+
+  /// Authentication error shown when Firebase rate-limits an operation.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a moment and try again.'**
+  String get authErrorTooManyRequests;
+
+  /// Authentication error shown for network failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet connection and try again.'**
+  String get authErrorNetwork;
+
+  /// Authentication error shown when Firebase reports a disabled account.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled. Please contact the hospital.'**
+  String get authErrorUserDisabled;
+
+  /// Safe account-linking error shown when a credential belongs to a different Firebase account.
+  ///
+  /// In en, this message translates to:
+  /// **'This email or mobile number is already used by another account. For your safety, accounts are not merged automatically. Log in to that account separately.'**
+  String get authErrorCredentialInUse;
+
+  /// Account-linking error shown when the provider is already attached to the current user.
+  ///
+  /// In en, this message translates to:
+  /// **'This login method is already linked to your account.'**
+  String get authErrorProviderAlreadyLinked;
+
+  /// Authentication error shown when Firebase requires a fresh login for a sensitive operation.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, please log in again before making this change.'**
+  String get authErrorRequiresRecentLogin;
+
+  /// OTP verification error shown when Firebase rejects the entered code.
+  ///
+  /// In en, this message translates to:
+  /// **'The OTP you entered is incorrect. Please check it and try again.'**
+  String get authErrorInvalidOtp;
+
+  /// OTP verification error shown when the verification ID is invalid or missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification session is no longer valid. Request a new OTP.'**
+  String get authErrorInvalidVerificationSession;
+
+  /// OTP verification error shown when the Firebase verification session has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This OTP has expired. Request a new OTP.'**
+  String get authErrorOtpExpired;
+
+  /// OTP error shown when Firebase reports that the SMS quota was exceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many verification attempts. Please try again later.'**
+  String get authErrorQuotaExceeded;
+
+  /// Authentication error shown when the sign-in provider is not enabled in Firebase.
+  ///
+  /// In en, this message translates to:
+  /// **'This login method is not enabled yet. Please contact the hospital.'**
+  String get authErrorOperationNotAllowed;
+
+  /// OTP error shown when phone verification timed out before a code was issued.
+  ///
+  /// In en, this message translates to:
+  /// **'The verification timed out. Request a new OTP.'**
+  String get authErrorVerificationTimeout;
+
+  /// Error shown when an operation requires a signed-in patient.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in again to continue.'**
+  String get authErrorNotAuthenticated;
+
+  /// Error shown when another authentication request is already running.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait for the current request to finish.'**
+  String get authErrorOperationInProgress;
+
+  /// Generic fallback message for unexpected authentication failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get authErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

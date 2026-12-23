@@ -2,6 +2,7 @@ import 'package:dharampal_care/app/localization/generated/app_localizations.dart
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/app_destination.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
+import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
 import 'package:dharampal_care/features/queue/presentation/screens/queue_screen.dart';
@@ -14,9 +15,14 @@ import 'package:flutter/material.dart';
 /// destination and the [IndexedStack] that keeps every destination alive.
 /// Screens only render their own content and do not know about navigation.
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, required this.localeController});
+  const MainShell({
+    super.key,
+    required this.localeController,
+    required this.authController,
+  });
 
   final LocaleController localeController;
+  final AuthController authController;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -34,7 +40,7 @@ class _MainShellState extends State<MainShell> {
     const QueueScreen(),
     const AppointmentsScreen(),
     const RecordsScreen(),
-    const ProfileScreen(),
+    ProfileScreen(authController: widget.authController),
   ];
 
   void _onDestinationSelected(int index) {

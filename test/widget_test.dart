@@ -3,14 +3,39 @@ import 'package:dharampal_care/app/localization/generated/app_localizations.dart
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_colors.dart';
+import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'features/auth/fakes.dart';
+
 Future<LocaleController> _loadController() async {
   final SharedPreferences preferences = await SharedPreferences.getInstance();
   return LocaleController.load(preferences: preferences);
+}
+
+Future<void> _pumpApp(
+  WidgetTester tester,
+  LocaleController localeController,
+) async {
+  final FakeAuthService authService = FakeAuthService();
+  final AuthController authController = AuthController(
+    authService: authService,
+    patientProfileService: FakePatientProfileService(),
+  );
+  addTearDown(() async {
+    authController.dispose();
+    await authService.dispose();
+  });
+  await tester.pumpWidget(
+    DharampalCareApp(
+      localeController: localeController,
+      authController: authController,
+    ),
+  );
+  await tester.pumpAndSettle();
 }
 
 /// Uses a typical phone portrait viewport so onboarding content is laid out
@@ -31,10 +56,7 @@ void main() {
     WidgetTester tester,
   ) async {
     _usePhoneViewport(tester);
-    await tester.pumpWidget(
-      DharampalCareApp(localeController: await _loadController()),
-    );
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, await _loadController());
 
     expect(find.byType(WelcomeScreen), findsOneWidget);
     expect(find.byType(MainShell), findsNothing);
@@ -75,10 +97,7 @@ void main() {
       LocaleController.preferenceKey: 'hi',
     });
 
-    await tester.pumpWidget(
-      DharampalCareApp(localeController: await _loadController()),
-    );
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, await _loadController());
 
     expect(find.text('धरमपाल केयर में आपका स्वागत है'), findsOneWidget);
     expect(
@@ -106,8 +125,7 @@ void main() {
   ) async {
     _usePhoneViewport(tester);
     final LocaleController controller = await _loadController();
-    await tester.pumpWidget(DharampalCareApp(localeController: controller));
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, controller);
 
     expect(find.text('Welcome to Dharampal Care'), findsOneWidget);
 
@@ -150,8 +168,7 @@ void main() {
   ) async {
     _usePhoneViewport(tester);
     final LocaleController firstLaunch = await _loadController();
-    await tester.pumpWidget(DharampalCareApp(localeController: firstLaunch));
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, firstLaunch);
 
     await tester.ensureVisible(find.text('हिंदी'));
     await tester.tap(find.text('हिंदी'));
@@ -162,8 +179,7 @@ void main() {
     final LocaleController secondLaunch = await _loadController();
     expect(secondLaunch.locale, LocaleController.hindi);
 
-    await tester.pumpWidget(DharampalCareApp(localeController: secondLaunch));
-    await tester.pumpAndSettle();
+    await _pumpApp(tester, secondLaunch);
 
     expect(find.text('धरमपाल केयर में आपका स्वागत है'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'लॉगिन'), findsOneWidget);

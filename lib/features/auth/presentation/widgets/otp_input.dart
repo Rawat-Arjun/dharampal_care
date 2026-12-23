@@ -18,6 +18,7 @@ class OtpInput extends StatefulWidget {
     this.hasError = false,
     this.onChanged,
     this.fieldKey,
+    this.enabled = true,
   });
 
   final TextEditingController controller;
@@ -33,6 +34,9 @@ class OtpInput extends StatefulWidget {
 
   /// Optional key applied to the underlying text field.
   final Key? fieldKey;
+
+  /// Whether the patient can enter digits.
+  final bool enabled;
 
   @override
   State<OtpInput> createState() => _OtpInputState();
@@ -125,6 +129,7 @@ class _OtpInputState extends State<OtpInput> {
               child: TextField(
                 key: widget.fieldKey,
                 controller: widget.controller,
+                enabled: widget.enabled,
                 focusNode: _focusNode,
                 keyboardType: TextInputType.number,
                 inputFormatters: <TextInputFormatter>[

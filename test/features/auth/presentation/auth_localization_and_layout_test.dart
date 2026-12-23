@@ -70,21 +70,15 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.widgetWithText(OutlinedButton, 'OTP दोबारा भेजें'),
+        find.widgetWithText(OutlinedButton, 'OTP दोबारा भेजें (30 सेकंड में)'),
         findsOneWidget,
       );
       expect(
         find.widgetWithText(TextButton, 'मोबाइल नंबर बदलें'),
         findsOneWidget,
       );
-      expect(
-        find.text(
-          'OTP सत्यापन अभी उपलब्ध नहीं है। कोई OTP नहीं भेजा गया है। मोबाइल '
-          'से लॉगिन अगले चरण में उपलब्ध होगा।',
-        ),
-        findsOneWidget,
-      );
       expect(find.text('Verify your mobile number'), findsNothing);
+      expect(find.text('Resend OTP in 30s'), findsNothing);
 
       await tapFinder(tester, find.byType(BackButton));
       await tapFinder(tester, find.byType(BackButton));
@@ -167,12 +161,6 @@ void main() {
         find.widgetWithText(FilledButton, 'रीसेट लिंक भेजें'),
         findsOneWidget,
       );
-      expect(
-        find.text(
-          'पासवर्ड रीसेट अभी उपलब्ध नहीं है। कोई ईमेल नहीं भेजा गया है।',
-        ),
-        findsOneWidget,
-      );
       expect(find.text('Send reset link'), findsNothing);
 
       await tapFinder(
@@ -180,6 +168,19 @@ void main() {
         find.widgetWithText(FilledButton, 'रीसेट लिंक भेजें'),
       );
       expect(find.text('कृपया अपना ईमेल पता दर्ज करें।'), findsOneWidget);
+
+      await enterField(tester, const Key('emailField'), 'anita@example.com');
+      await tapFinder(
+        tester,
+        find.widgetWithText(FilledButton, 'रीसेट लिंक भेजें'),
+      );
+      expect(
+        find.text(
+          'अगर इस ईमेल से कोई खाता है, तो पासवर्ड रीसेट लिंक भेजा गया है।',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(MainShell), findsNothing);
     });
 
     testWidgets('language can change while an auth screen is open', (

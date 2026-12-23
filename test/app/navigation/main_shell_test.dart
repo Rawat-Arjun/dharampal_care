@@ -3,6 +3,7 @@ import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/app_destination.dart';
 import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
+import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
@@ -11,6 +12,8 @@ import 'package:dharampal_care/features/records/presentation/screens/records_scr
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../features/auth/fakes.dart';
 
 void _useViewport(WidgetTester tester, Size logicalSize) {
   tester.view.physicalSize = logicalSize * 3;
@@ -22,6 +25,20 @@ void _useViewport(WidgetTester tester, Size logicalSize) {
 Future<LocaleController> _loadController() async {
   final SharedPreferences preferences = await SharedPreferences.getInstance();
   return LocaleController.load(preferences: preferences);
+}
+
+Future<AuthController> _loadAuthController() async {
+  final FakeAuthService auth = FakeAuthService();
+  final AuthController controller = AuthController(
+    authService: auth,
+    patientProfileService: FakePatientProfileService(),
+  );
+  addTearDown(() async {
+    controller.dispose();
+    await auth.dispose();
+  });
+  await controller.initialize();
+  return controller;
 }
 
 Finder _navLabel(String label) {
@@ -49,9 +66,10 @@ void _expectSelected(WidgetTester tester, int index) {
 /// Hosts [MainShell] exactly like the real app does, but without the welcome
 /// screen that now sits in front of it until authentication is connected.
 class _ShellHarness extends StatelessWidget {
-  const _ShellHarness({required this.controller});
+  const _ShellHarness({required this.controller, required this.authController});
 
   final LocaleController controller;
+  final AuthController authController;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +81,10 @@ class _ShellHarness extends StatelessWidget {
           locale: controller.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: MainShell(localeController: controller),
+          home: MainShell(
+            localeController: controller,
+            authController: authController,
+          ),
         );
       },
     );
@@ -81,7 +102,10 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       await tester.pumpWidget(
-        _ShellHarness(controller: await _loadController()),
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -125,7 +149,10 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       await tester.pumpWidget(
-        _ShellHarness(controller: await _loadController()),
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -209,7 +236,10 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       await tester.pumpWidget(
-        _ShellHarness(controller: await _loadController()),
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -228,7 +258,10 @@ void main() {
     ) async {
       _useViewport(tester, const Size(390, 844));
       final LocaleController controller = await _loadController();
-      await tester.pumpWidget(_ShellHarness(controller: controller));
+      final AuthController authController = await _loadAuthController();
+      await tester.pumpWidget(
+        _ShellHarness(controller: controller, authController: authController),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(_navLabel('Appointments'));
@@ -263,7 +296,10 @@ void main() {
         LocaleController.preferenceKey: 'hi',
       });
       await tester.pumpWidget(
-        _ShellHarness(controller: await _loadController()),
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -339,7 +375,10 @@ void main() {
       (WidgetTester tester) async {
         _useViewport(tester, const Size(320, 640));
         final LocaleController controller = await _loadController();
-        await tester.pumpWidget(_ShellHarness(controller: controller));
+        final AuthController authController = await _loadAuthController();
+        await tester.pumpWidget(
+          _ShellHarness(controller: controller, authController: authController),
+        );
         await tester.pumpAndSettle();
 
         expect(find.byType(NavigationDestination), findsNWidgets(5));

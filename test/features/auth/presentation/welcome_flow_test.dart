@@ -53,13 +53,6 @@ void main() {
       expect(find.text('Continue with Email'), findsOneWidget);
       expect(find.text('Use your mobile number and OTP'), findsOneWidget);
       expect(find.text('Use your email address and password'), findsOneWidget);
-      expect(
-        find.text(
-          'Login and account creation are not connected yet. You can preview '
-          'these screens now.',
-        ),
-        findsOneWidget,
-      );
       expect(find.byType(MainShell), findsNothing);
 
       await tapFinder(tester, find.byType(BackButton));

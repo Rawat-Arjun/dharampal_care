@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "941517733690",
+    "project_id": "dharampal-care",
+    "storage_bucket": "dharampal-care.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941517733690:android:793e7b103aebc857639a03",
+        "android_client_info": {
+          "package_name": "com.dharampalcare.dharampal_care"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2WUCX3gleIVu0Bf2t61cH2HkQJKV_CY8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
