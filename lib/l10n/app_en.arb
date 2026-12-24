@@ -1,0 +1,549 @@
+{
+  "@@locale": "en",
+  "appTitle": "Dharampal Care",
+  "@appTitle": {
+    "description": "Application name shown in the app bar, home screen and task switcher."
+  },
+  "homeTagline": "Your hospital, here for you.",
+  "@homeTagline": {
+    "description": "Short reassuring tagline shown on the home screen."
+  },
+  "homeComingSoonMessage": "Patient services are coming soon.",
+  "@homeComingSoonMessage": {
+    "description": "Banner on the placeholder home screen explaining that services are not ready yet."
+  },
+  "homeServiceUnavailableMessage": "This service will be available soon.",
+  "@homeServiceUnavailableMessage": {
+    "description": "Snackbar message shown when a placeholder action is used."
+  },
+  "homeContinueButton": "Continue",
+  "@homeContinueButton": {
+    "description": "Label of the temporary continue button on the placeholder home screen."
+  },
+  "languageSelectorLabel": "Choose language",
+  "@languageSelectorLabel": {
+    "description": "Label above the English and Hindi language selector."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Label of the English option in the language selector."
+  },
+  "languageHindi": "हिंदी",
+  "@languageHindi": {
+    "description": "Label of the Hindi option in the language selector, written in Hindi."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom navigation label for the Home destination."
+  },
+  "navQueue": "My Queue",
+  "@navQueue": {
+    "description": "Bottom navigation label for the patient queue destination."
+  },
+  "navAppointments": "Appointments",
+  "@navAppointments": {
+    "description": "Bottom navigation label for the appointments destination."
+  },
+  "navRecords": "Records",
+  "@navRecords": {
+    "description": "Bottom navigation label for the medical records destination."
+  },
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Bottom navigation label for the profile destination."
+  },
+  "queueTitle": "My Queue",
+  "@queueTitle": {
+    "description": "Title shown in the app bar and placeholder content for the queue screen."
+  },
+  "queuePlaceholder": "Your queue number and status will appear here.",
+  "@queuePlaceholder": {
+    "description": "Temporary message on the queue screen explaining what will appear there."
+  },
+  "appointmentsTitle": "Appointments",
+  "@appointmentsTitle": {
+    "description": "Title shown in the app bar and placeholder content for the appointments screen."
+  },
+  "appointmentsPlaceholder": "Your appointments will appear here.",
+  "@appointmentsPlaceholder": {
+    "description": "Temporary message on the appointments screen explaining what will appear there."
+  },
+  "recordsTitle": "Records",
+  "@recordsTitle": {
+    "description": "Title shown in the app bar and placeholder content for the records screen."
+  },
+  "recordsPlaceholder": "Your medical records will appear here.",
+  "@recordsPlaceholder": {
+    "description": "Temporary message on the records screen explaining what will appear there."
+  },
+  "profileTitle": "Profile",
+  "@profileTitle": {
+    "description": "Title shown in the app bar and placeholder content for the profile screen."
+  },
+  "profilePlaceholder": "Your profile details will appear here.",
+  "@profilePlaceholder": {
+    "description": "Temporary message on the profile screen explaining that full patient details are not available yet."
+  },
+  "welcomeTitle": "Welcome to Dharampal Care",
+  "@welcomeTitle": {
+    "description": "Friendly welcome heading on the onboarding welcome screen."
+  },
+  "welcomeDescription": "Book appointments, check your place in the queue and keep your hospital records safe — all in one app.",
+  "@welcomeDescription": {
+    "description": "Short explanation on the welcome screen of how the app helps patients manage hospital visits."
+  },
+  "loginAction": "Login",
+  "@loginAction": {
+    "description": "Label of the primary action that starts the login flow."
+  },
+  "createAccountAction": "Create Account",
+  "@createAccountAction": {
+    "description": "Label of the action that starts patient registration."
+  },
+  "continueAction": "Continue",
+  "@continueAction": {
+    "description": "Generic continue button label used in authentication forms."
+  },
+  "showPasswordTooltip": "Show password",
+  "@showPasswordTooltip": {
+    "description": "Accessibility tooltip and semantics label for the button that reveals a hidden password."
+  },
+  "hidePasswordTooltip": "Hide password",
+  "@hidePasswordTooltip": {
+    "description": "Accessibility tooltip and semantics label for the button that hides a visible password."
+  },
+  "authMethodLoginHeading": "How would you like to log in?",
+  "@authMethodLoginHeading": {
+    "description": "Heading on the login method selection screen."
+  },
+  "authMethodRegisterHeading": "How would you like to create your account?",
+  "@authMethodRegisterHeading": {
+    "description": "Heading on the registration method selection screen."
+  },
+  "continueWithMobile": "Continue with Mobile Number",
+  "@continueWithMobile": {
+    "description": "Option on the method selection screen that starts mobile number authentication."
+  },
+  "continueWithEmail": "Continue with Email",
+  "@continueWithEmail": {
+    "description": "Option on the method selection screen that starts email authentication."
+  },
+  "authMethodMobileDescription": "Use your mobile number and OTP",
+  "@authMethodMobileDescription": {
+    "description": "Supporting text under the mobile number option on the method selection screen."
+  },
+  "authMethodEmailDescription": "Use your email address and password",
+  "@authMethodEmailDescription": {
+    "description": "Supporting text under the email option on the method selection screen."
+  },
+  "newPatientPrompt": "New to Dharampal Care?",
+  "@newPatientPrompt": {
+    "description": "Prompt shown next to the Create Account link on login screens."
+  },
+  "alreadyHaveAccount": "Already have an account?",
+  "@alreadyHaveAccount": {
+    "description": "Prompt shown next to the Login link on registration screens."
+  },
+  "fullNameLabel": "Full name",
+  "@fullNameLabel": {
+    "description": "Label for the patient's full name input field."
+  },
+  "fullNameHint": "Enter your full name",
+  "@fullNameHint": {
+    "description": "Hint text inside the patient's full name input field."
+  },
+  "fullNameRequired": "Please enter your full name.",
+  "@fullNameRequired": {
+    "description": "Validation error shown when the full name field is empty or too short."
+  },
+  "mobileNumberLabel": "Mobile number",
+  "@mobileNumberLabel": {
+    "description": "Label for the mobile number input field, shown alongside the +91 country code."
+  },
+  "mobileNumberHint": "10-digit mobile number",
+  "@mobileNumberHint": {
+    "description": "Hint text inside the mobile number input field."
+  },
+  "mobileNumberRequired": "Please enter your mobile number.",
+  "@mobileNumberRequired": {
+    "description": "Validation error shown when the mobile number field is empty."
+  },
+  "mobileNumberInvalid": "Enter a valid 10-digit mobile number.",
+  "@mobileNumberInvalid": {
+    "description": "Validation error shown when the mobile number is not a valid Indian mobile number."
+  },
+  "emailLabel": "Email address",
+  "@emailLabel": {
+    "description": "Label for the email address input field."
+  },
+  "emailHint": "you@example.com",
+  "@emailHint": {
+    "description": "Placeholder example inside the email address input field."
+  },
+  "emailRequired": "Please enter your email address.",
+  "@emailRequired": {
+    "description": "Validation error shown when the email address field is empty."
+  },
+  "emailInvalid": "Enter a valid email address.",
+  "@emailInvalid": {
+    "description": "Validation error shown when the email address format is invalid."
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Label for the password input field."
+  },
+  "passwordHint": "Enter your password",
+  "@passwordHint": {
+    "description": "Hint text inside the password input field."
+  },
+  "passwordHelper": "At least 8 characters",
+  "@passwordHelper": {
+    "description": "Helper text under the password input field explaining the minimum length."
+  },
+  "passwordRequired": "Please enter your password.",
+  "@passwordRequired": {
+    "description": "Validation error shown when the password field is empty."
+  },
+  "passwordTooShort": "Password must be at least 8 characters.",
+  "@passwordTooShort": {
+    "description": "Validation error shown when the password is shorter than 8 characters."
+  },
+  "confirmPasswordLabel": "Confirm password",
+  "@confirmPasswordLabel": {
+    "description": "Label for the field where the patient re-enters their password."
+  },
+  "confirmPasswordHint": "Re-enter your password",
+  "@confirmPasswordHint": {
+    "description": "Hint text inside the confirm password input field."
+  },
+  "confirmPasswordRequired": "Please re-enter your password.",
+  "@confirmPasswordRequired": {
+    "description": "Validation error shown when the confirm password field is empty."
+  },
+  "passwordMismatch": "Passwords do not match.",
+  "@passwordMismatch": {
+    "description": "Validation error shown when the password and confirm password fields differ."
+  },
+  "mobileLoginHeading": "Log in with your mobile number",
+  "@mobileLoginHeading": {
+    "description": "Heading on the mobile number entry screen when logging in."
+  },
+  "mobileLoginSubtitle": "Enter your mobile number to continue.",
+  "@mobileLoginSubtitle": {
+    "description": "Supporting text on the mobile number entry screen when logging in."
+  },
+  "mobileRegistrationHeading": "Register with your mobile number",
+  "@mobileRegistrationHeading": {
+    "description": "Heading on the mobile number entry screen when creating an account."
+  },
+  "mobileRegistrationSubtitle": "Enter your name and mobile number to create your account.",
+  "@mobileRegistrationSubtitle": {
+    "description": "Supporting text on the mobile number entry screen when creating an account."
+  },
+  "otpTitle": "Verify number",
+  "@otpTitle": {
+    "description": "App bar title on the OTP verification screen."
+  },
+  "otpHeading": "Verify your mobile number",
+  "@otpHeading": {
+    "description": "Heading on the OTP verification screen."
+  },
+  "otpSubtitle": "Enter the 6-digit code for +91 {mobileNumber}.",
+  "@otpSubtitle": {
+    "description": "Supporting text on the OTP verification screen showing the mobile number being verified.",
+    "placeholders": {
+      "mobileNumber": {
+        "type": "String",
+        "example": "98765 43210"
+      }
+    }
+  },
+  "otpEditMobile": "Edit mobile number",
+  "@otpEditMobile": {
+    "description": "Action on the OTP screen that returns to the mobile number entry screen."
+  },
+  "otpInputLabel": "6-digit OTP",
+  "@otpInputLabel": {
+    "description": "Accessibility label for the six-box OTP input."
+  },
+  "otpRequired": "Enter the 6-digit OTP.",
+  "@otpRequired": {
+    "description": "Validation error shown when the OTP is not six digits."
+  },
+  "otpResend": "Resend OTP",
+  "@otpResend": {
+    "description": "Action on the OTP screen to request a new OTP once the cooldown has finished."
+  },
+  "otpResendCooldown": "Resend OTP in {seconds}s",
+  "@otpResendCooldown": {
+    "description": "Disabled resend label on the OTP screen showing the remaining cooldown in seconds.",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "otpResentMessage": "A new OTP has been sent to +91 {mobileNumber}.",
+  "@otpResentMessage": {
+    "description": "Confirmation shown after Firebase accepts a resend OTP request.",
+    "placeholders": {
+      "mobileNumber": {
+        "type": "String",
+        "example": "98765 43210"
+      }
+    }
+  },
+  "otpVerifyAction": "Verify",
+  "@otpVerifyAction": {
+    "description": "Primary button label on the OTP verification screen."
+  },
+  "emailLoginHeading": "Log in with your email",
+  "@emailLoginHeading": {
+    "description": "Heading on the email login screen."
+  },
+  "emailLoginSubtitle": "Enter your email and password to log in.",
+  "@emailLoginSubtitle": {
+    "description": "Supporting text on the email login screen."
+  },
+  "forgotPasswordLink": "Forgot password?",
+  "@forgotPasswordLink": {
+    "description": "Link on the email login screen that opens the forgot password screen."
+  },
+  "emailRegistrationHeading": "Register with your email",
+  "@emailRegistrationHeading": {
+    "description": "Heading on the email registration screen."
+  },
+  "emailRegistrationSubtitle": "Create your patient account with your email.",
+  "@emailRegistrationSubtitle": {
+    "description": "Supporting text on the email registration screen."
+  },
+  "forgotPasswordTitle": "Forgot password?",
+  "@forgotPasswordTitle": {
+    "description": "App bar title and heading on the forgot password screen."
+  },
+  "forgotPasswordSubtitle": "Enter your email address to request a password reset link.",
+  "@forgotPasswordSubtitle": {
+    "description": "Supporting text on the forgot password screen."
+  },
+  "sendResetLinkAction": "Send reset link",
+  "@sendResetLinkAction": {
+    "description": "Primary button label on the forgot password screen."
+  },
+  "passwordResetSentMessage": "If an account exists for that email, a password reset link has been sent.",
+  "@passwordResetSentMessage": {
+    "description": "Neutral confirmation shown after a password reset request without revealing whether an account exists."
+  },
+  "sessionLoadingMessage": "Checking your session...",
+  "@sessionLoadingMessage": {
+    "description": "Message shown while the app restores an existing authentication session at launch."
+  },
+  "profileLoadingMessage": "Loading your patient profile...",
+  "@profileLoadingMessage": {
+    "description": "Message shown while the signed-in patient's backend profile is being retrieved."
+  },
+  "sessionExpiredNotice": "Your session has expired or is no longer valid. Please log in again.",
+  "@sessionExpiredNotice": {
+    "description": "Notice on the welcome screen after an expired or invalid session was cleared."
+  },
+  "profileErrorTitle": "We couldn't load your profile",
+  "@profileErrorTitle": {
+    "description": "Heading on the screen shown when patient profile retrieval fails after login."
+  },
+  "profileErrorBackendNotConfigured": "The hospital patient profile service is not connected yet. Login cannot be completed until the hospital backend is configured.",
+  "@profileErrorBackendNotConfigured": {
+    "description": "Profile error explaining that no backend patient profile API is configured."
+  },
+  "profileErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@profileErrorNetwork": {
+    "description": "Profile error shown for network failures while retrieving the patient profile."
+  },
+  "profileErrorValidation": "The hospital service could not accept the patient profile request. Please contact the hospital.",
+  "@profileErrorValidation": {
+    "description": "Profile error shown when the backend rejects the profile request as invalid."
+  },
+  "profileErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@profileErrorServer": {
+    "description": "Profile error shown for backend server failures."
+  },
+  "profileErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@profileErrorInvalidResponse": {
+    "description": "Profile error shown when the backend response cannot be validated."
+  },
+  "profileErrorUnknown": "Something went wrong while loading your profile. Please try again.",
+  "@profileErrorUnknown": {
+    "description": "Generic profile error shown for unexpected failures."
+  },
+  "retryAction": "Try again",
+  "@retryAction": {
+    "description": "Button label that retries a failed patient profile request."
+  },
+  "signOutAction": "Sign out",
+  "@signOutAction": {
+    "description": "Button label that signs the patient out from Firebase and clears the local session."
+  },
+  "loginMethodsHeading": "Login methods",
+  "@loginMethodsHeading": {
+    "description": "Heading on the profile screen for linked login methods."
+  },
+  "loginMethodsDescription": "Use either method to access the same patient account.",
+  "@loginMethodsDescription": {
+    "description": "Supporting text explaining that email and mobile login access the same patient account."
+  },
+  "emailMethodTitle": "Email & password",
+  "@emailMethodTitle": {
+    "description": "Title of the email and password login method on the profile screen."
+  },
+  "mobileMethodTitle": "Mobile number & OTP",
+  "@mobileMethodTitle": {
+    "description": "Title of the mobile number and OTP login method on the profile screen."
+  },
+  "linkedEmailValue": "Linked: {email}",
+  "@linkedEmailValue": {
+    "description": "Subtitle showing the linked email address.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "anita@example.com"
+      }
+    }
+  },
+  "linkedPhoneValue": "Linked: +91 {mobileNumber}",
+  "@linkedPhoneValue": {
+    "description": "Subtitle showing the linked Indian mobile number.",
+    "placeholders": {
+      "mobileNumber": {
+        "type": "String",
+        "example": "98765 43210"
+      }
+    }
+  },
+  "linkEmailDescription": "Add an email and password to this account",
+  "@linkEmailDescription": {
+    "description": "Description of the action that links an email and password to the signed-in account."
+  },
+  "linkMobileDescription": "Add a mobile number for OTP login",
+  "@linkMobileDescription": {
+    "description": "Description of the action that links a mobile number to the signed-in account."
+  },
+  "linkEmailTitle": "Link email & password",
+  "@linkEmailTitle": {
+    "description": "App bar title on the screen that links an email and password."
+  },
+  "linkEmailHeading": "Add an email and password",
+  "@linkEmailHeading": {
+    "description": "Heading on the screen that links an email and password."
+  },
+  "linkEmailSubtitle": "You will use this email and password to log in to the same patient account.",
+  "@linkEmailSubtitle": {
+    "description": "Supporting text on the account linking email screen."
+  },
+  "linkEmailAction": "Link email",
+  "@linkEmailAction": {
+    "description": "Button label that links the entered email and password to the current account."
+  },
+  "linkMobileTitle": "Link mobile number",
+  "@linkMobileTitle": {
+    "description": "App bar title on the screen that links a mobile number."
+  },
+  "linkMobileHeading": "Add a mobile number",
+  "@linkMobileHeading": {
+    "description": "Heading on the screen that links a mobile number."
+  },
+  "linkMobileSubtitle": "We will send a 6-digit OTP to verify this mobile number.",
+  "@linkMobileSubtitle": {
+    "description": "Supporting text on the account linking mobile screen."
+  },
+  "linkMobileAction": "Send OTP",
+  "@linkMobileAction": {
+    "description": "Button label that sends an OTP to link a mobile number to the current account."
+  },
+  "linkEmailSuccessMessage": "Email and password linked to your account.",
+  "@linkEmailSuccessMessage": {
+    "description": "Confirmation shown after an email and password are linked to the current account."
+  },
+  "linkMobileSuccessMessage": "Mobile number linked to your account.",
+  "@linkMobileSuccessMessage": {
+    "description": "Confirmation shown after a mobile number is linked to the current account."
+  },
+  "bothMethodsLinkedMessage": "Both login methods are linked to the same patient account.",
+  "@bothMethodsLinkedMessage": {
+    "description": "Informational message shown when both email and mobile login methods are linked."
+  },
+  "authErrorConfigurationMissing": "Firebase authentication is not configured in this build yet. Add the Firebase project configuration to enable login.",
+  "@authErrorConfigurationMissing": {
+    "description": "Authentication error shown when Firebase has no valid project configuration."
+  },
+  "authErrorInvalidCredentials": "The email or password is incorrect.",
+  "@authErrorInvalidCredentials": {
+    "description": "Generic error for failed email login that does not reveal whether the account exists."
+  },
+  "authErrorRegistrationFailed": "We could not create an account with these details. If you already have an account, log in instead.",
+  "@authErrorRegistrationFailed": {
+    "description": "Generic registration error that avoids confirming whether an email is already registered."
+  },
+  "authErrorWeakPassword": "Choose a stronger password.",
+  "@authErrorWeakPassword": {
+    "description": "Authentication error shown when Firebase rejects a password as too weak."
+  },
+  "authErrorTooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "@authErrorTooManyRequests": {
+    "description": "Authentication error shown when Firebase rate-limits an operation."
+  },
+  "authErrorNetwork": "Could not connect. Check your internet connection and try again.",
+  "@authErrorNetwork": {
+    "description": "Authentication error shown for network failures."
+  },
+  "authErrorUserDisabled": "This account is disabled. Please contact the hospital.",
+  "@authErrorUserDisabled": {
+    "description": "Authentication error shown when Firebase reports a disabled account."
+  },
+  "authErrorCredentialInUse": "This email or mobile number is already used by another account. For your safety, accounts are not merged automatically. Log in to that account separately.",
+  "@authErrorCredentialInUse": {
+    "description": "Safe account-linking error shown when a credential belongs to a different Firebase account."
+  },
+  "authErrorProviderAlreadyLinked": "This login method is already linked to your account.",
+  "@authErrorProviderAlreadyLinked": {
+    "description": "Account-linking error shown when the provider is already attached to the current user."
+  },
+  "authErrorRequiresRecentLogin": "For your security, please log in again before making this change.",
+  "@authErrorRequiresRecentLogin": {
+    "description": "Authentication error shown when Firebase requires a fresh login for a sensitive operation."
+  },
+  "authErrorInvalidOtp": "The OTP you entered is incorrect. Please check it and try again.",
+  "@authErrorInvalidOtp": {
+    "description": "OTP verification error shown when Firebase rejects the entered code."
+  },
+  "authErrorInvalidVerificationSession": "The verification session is no longer valid. Request a new OTP.",
+  "@authErrorInvalidVerificationSession": {
+    "description": "OTP verification error shown when the verification ID is invalid or missing."
+  },
+  "authErrorOtpExpired": "This OTP has expired. Request a new OTP.",
+  "@authErrorOtpExpired": {
+    "description": "OTP verification error shown when the Firebase verification session has expired."
+  },
+  "authErrorQuotaExceeded": "Too many verification attempts. Please try again later.",
+  "@authErrorQuotaExceeded": {
+    "description": "OTP error shown when Firebase reports that the SMS quota was exceeded."
+  },
+  "authErrorOperationNotAllowed": "This login method is not enabled yet. Please contact the hospital.",
+  "@authErrorOperationNotAllowed": {
+    "description": "Authentication error shown when the sign-in provider is not enabled in Firebase."
+  },
+  "authErrorVerificationTimeout": "The verification timed out. Request a new OTP.",
+  "@authErrorVerificationTimeout": {
+    "description": "OTP error shown when phone verification timed out before a code was issued."
+  },
+  "authErrorNotAuthenticated": "Please log in again to continue.",
+  "@authErrorNotAuthenticated": {
+    "description": "Error shown when an operation requires a signed-in patient."
+  },
+  "authErrorOperationInProgress": "Please wait for the current request to finish.",
+  "@authErrorOperationInProgress": {
+    "description": "Error shown when another authentication request is already running."
+  },
+  "authErrorUnknown": "Something went wrong. Please try again.",
+  "@authErrorUnknown": {
+    "description": "Generic fallback message for unexpected authentication failures."
+  }
+}

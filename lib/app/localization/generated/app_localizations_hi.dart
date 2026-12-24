@@ -1,0 +1,441 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppLocalizationsHi extends AppLocalizations {
+  AppLocalizationsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get appTitle => 'धरमपाल केयर';
+
+  @override
+  String get homeTagline => 'आपका अस्पताल, हमेशा आपके साथ।';
+
+  @override
+  String get homeComingSoonMessage => 'मरीज़ों के लिए सेवाएँ जल्द शुरू होंगी।';
+
+  @override
+  String get homeServiceUnavailableMessage => 'यह सेवा जल्द उपलब्ध होगी।';
+
+  @override
+  String get homeContinueButton => 'आगे बढ़ें';
+
+  @override
+  String get languageSelectorLabel => 'भाषा चुनें';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageHindi => 'हिंदी';
+
+  @override
+  String get navHome => 'होम';
+
+  @override
+  String get navQueue => 'मेरी कतार';
+
+  @override
+  String get navAppointments => 'अपॉइंटमेंट';
+
+  @override
+  String get navRecords => 'रिकॉर्ड';
+
+  @override
+  String get navProfile => 'प्रोफ़ाइल';
+
+  @override
+  String get queueTitle => 'मेरी कतार';
+
+  @override
+  String get queuePlaceholder => 'आपकी कतार की जानकारी यहाँ दिखाई देगी।';
+
+  @override
+  String get appointmentsTitle => 'अपॉइंटमेंट';
+
+  @override
+  String get appointmentsPlaceholder => 'आपके अपॉइंटमेंट यहाँ दिखाई देंगे।';
+
+  @override
+  String get recordsTitle => 'रिकॉर्ड';
+
+  @override
+  String get recordsPlaceholder => 'आपके रिकॉर्ड यहाँ दिखाई देंगे।';
+
+  @override
+  String get profileTitle => 'प्रोफ़ाइल';
+
+  @override
+  String get profilePlaceholder => 'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।';
+
+  @override
+  String get welcomeTitle => 'धरमपाल केयर में आपका स्वागत है';
+
+  @override
+  String get welcomeDescription =>
+      'अपॉइंटमेंट बुक करें, कतार में अपनी बारी देखें और अस्पताल के रिकॉर्ड एक ही ऐप में सुरक्षित रखें।';
+
+  @override
+  String get loginAction => 'लॉगिन';
+
+  @override
+  String get createAccountAction => 'खाता बनाएं';
+
+  @override
+  String get continueAction => 'आगे बढ़ें';
+
+  @override
+  String get showPasswordTooltip => 'पासवर्ड दिखाएं';
+
+  @override
+  String get hidePasswordTooltip => 'पासवर्ड छिपाएं';
+
+  @override
+  String get authMethodLoginHeading => 'आप किस तरह लॉगिन करना चाहेंगे?';
+
+  @override
+  String get authMethodRegisterHeading => 'आप किस तरह खाता बनाना चाहेंगे?';
+
+  @override
+  String get continueWithMobile => 'मोबाइल नंबर के साथ आगे बढ़ें';
+
+  @override
+  String get continueWithEmail => 'ईमेल के साथ आगे बढ़ें';
+
+  @override
+  String get authMethodMobileDescription => 'मोबाइल नंबर और OTP इस्तेमाल करें';
+
+  @override
+  String get authMethodEmailDescription => 'ईमेल पता और पासवर्ड इस्तेमाल करें';
+
+  @override
+  String get newPatientPrompt => 'धरमपाल केयर पर नए हैं?';
+
+  @override
+  String get alreadyHaveAccount => 'पहले से खाता है?';
+
+  @override
+  String get fullNameLabel => 'पूरा नाम';
+
+  @override
+  String get fullNameHint => 'अपना पूरा नाम दर्ज करें';
+
+  @override
+  String get fullNameRequired => 'कृपया अपना पूरा नाम दर्ज करें।';
+
+  @override
+  String get mobileNumberLabel => 'मोबाइल नंबर';
+
+  @override
+  String get mobileNumberHint => '10 अंकों का मोबाइल नंबर';
+
+  @override
+  String get mobileNumberRequired => 'कृपया अपना मोबाइल नंबर दर्ज करें।';
+
+  @override
+  String get mobileNumberInvalid => 'सही 10 अंकों का मोबाइल नंबर दर्ज करें।';
+
+  @override
+  String get emailLabel => 'ईमेल पता';
+
+  @override
+  String get emailHint => 'you@example.com';
+
+  @override
+  String get emailRequired => 'कृपया अपना ईमेल पता दर्ज करें।';
+
+  @override
+  String get emailInvalid => 'सही ईमेल पता दर्ज करें।';
+
+  @override
+  String get passwordLabel => 'पासवर्ड';
+
+  @override
+  String get passwordHint => 'अपना पासवर्ड दर्ज करें';
+
+  @override
+  String get passwordHelper => 'कम से कम 8 अक्षर';
+
+  @override
+  String get passwordRequired => 'कृपया अपना पासवर्ड दर्ज करें।';
+
+  @override
+  String get passwordTooShort => 'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।';
+
+  @override
+  String get confirmPasswordLabel => 'पासवर्ड दोबारा दर्ज करें';
+
+  @override
+  String get confirmPasswordHint => 'पासवर्ड फिर से दर्ज करें';
+
+  @override
+  String get confirmPasswordRequired => 'कृपया पासवर्ड दोबारा दर्ज करें।';
+
+  @override
+  String get passwordMismatch => 'दोनों पासवर्ड एक जैसे नहीं हैं।';
+
+  @override
+  String get mobileLoginHeading => 'अपने मोबाइल नंबर से लॉगिन करें';
+
+  @override
+  String get mobileLoginSubtitle =>
+      'आगे बढ़ने के लिए अपना मोबाइल नंबर दर्ज करें।';
+
+  @override
+  String get mobileRegistrationHeading => 'अपने मोबाइल नंबर से पंजीकरण करें';
+
+  @override
+  String get mobileRegistrationSubtitle =>
+      'खाता बनाने के लिए अपना नाम और मोबाइल नंबर दर्ज करें।';
+
+  @override
+  String get otpTitle => 'नंबर सत्यापित करें';
+
+  @override
+  String get otpHeading => 'अपना मोबाइल नंबर सत्यापित करें';
+
+  @override
+  String otpSubtitle(String mobileNumber) {
+    return '+91 $mobileNumber के लिए 6 अंकों का कोड दर्ज करें।';
+  }
+
+  @override
+  String get otpEditMobile => 'मोबाइल नंबर बदलें';
+
+  @override
+  String get otpInputLabel => '6 अंकों का OTP';
+
+  @override
+  String get otpRequired => '6 अंकों का OTP दर्ज करें।';
+
+  @override
+  String get otpResend => 'OTP दोबारा भेजें';
+
+  @override
+  String otpResendCooldown(int seconds) {
+    return 'OTP दोबारा भेजें ($seconds सेकंड में)';
+  }
+
+  @override
+  String otpResentMessage(String mobileNumber) {
+    return '+91 $mobileNumber पर नया OTP भेजा गया है।';
+  }
+
+  @override
+  String get otpVerifyAction => 'सत्यापित करें';
+
+  @override
+  String get emailLoginHeading => 'अपने ईमेल से लॉगिन करें';
+
+  @override
+  String get emailLoginSubtitle =>
+      'लॉगिन करने के लिए अपना ईमेल और पासवर्ड दर्ज करें।';
+
+  @override
+  String get forgotPasswordLink => 'पासवर्ड भूल गए?';
+
+  @override
+  String get emailRegistrationHeading => 'अपने ईमेल से पंजीकरण करें';
+
+  @override
+  String get emailRegistrationSubtitle => 'अपने ईमेल से मरीज़ खाता बनाएं।';
+
+  @override
+  String get forgotPasswordTitle => 'पासवर्ड भूल गए?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'पासवर्ड रीसेट लिंक का अनुरोध करने के लिए अपना ईमेल पता दर्ज करें।';
+
+  @override
+  String get sendResetLinkAction => 'रीसेट लिंक भेजें';
+
+  @override
+  String get passwordResetSentMessage =>
+      'अगर इस ईमेल से कोई खाता है, तो पासवर्ड रीसेट लिंक भेजा गया है।';
+
+  @override
+  String get sessionLoadingMessage => 'आपका सत्र जाँचा जा रहा है...';
+
+  @override
+  String get profileLoadingMessage => 'आपकी मरीज़ प्रोफ़ाइल लोड हो रही है...';
+
+  @override
+  String get sessionExpiredNotice =>
+      'आपका सत्र समाप्त हो गया है या अब मान्य नहीं है। कृपया फिर से लॉगिन करें।';
+
+  @override
+  String get profileErrorTitle => 'हम आपकी प्रोफ़ाइल लोड नहीं कर सके';
+
+  @override
+  String get profileErrorBackendNotConfigured =>
+      'अस्पताल की मरीज़ प्रोफ़ाइल सेवा अभी जुड़ी नहीं है। अस्पताल बैकएंड कॉन्फ़िगर होने तक लॉगिन पूरा नहीं हो सकता।';
+
+  @override
+  String get profileErrorNetwork =>
+      'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get profileErrorValidation =>
+      'अस्पताल सेवा मरीज़ प्रोफ़ाइल अनुरोध स्वीकार नहीं कर सकी। कृपया अस्पताल से संपर्क करें।';
+
+  @override
+  String get profileErrorServer =>
+      'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get profileErrorInvalidResponse =>
+      'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get profileErrorUnknown =>
+      'आपकी प्रोफ़ाइल लोड करते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।';
+
+  @override
+  String get retryAction => 'फिर कोशिश करें';
+
+  @override
+  String get signOutAction => 'साइन आउट करें';
+
+  @override
+  String get loginMethodsHeading => 'लॉगिन के तरीके';
+
+  @override
+  String get loginMethodsDescription =>
+      'एक ही मरीज़ खाते में जाने के लिए कोई भी तरीका इस्तेमाल करें।';
+
+  @override
+  String get emailMethodTitle => 'ईमेल और पासवर्ड';
+
+  @override
+  String get mobileMethodTitle => 'मोबाइल नंबर और OTP';
+
+  @override
+  String linkedEmailValue(String email) {
+    return 'जोड़ा गया: $email';
+  }
+
+  @override
+  String linkedPhoneValue(String mobileNumber) {
+    return 'जोड़ा गया: +91 $mobileNumber';
+  }
+
+  @override
+  String get linkEmailDescription => 'इस खाते में ईमेल और पासवर्ड जोड़ें';
+
+  @override
+  String get linkMobileDescription => 'OTP लॉगिन के लिए मोबाइल नंबर जोड़ें';
+
+  @override
+  String get linkEmailTitle => 'ईमेल और पासवर्ड जोड़ें';
+
+  @override
+  String get linkEmailHeading => 'ईमेल और पासवर्ड जोड़ें';
+
+  @override
+  String get linkEmailSubtitle =>
+      'आप इसी ईमेल और पासवर्ड से उसी मरीज़ खाते में लॉगिन करेंगे।';
+
+  @override
+  String get linkEmailAction => 'ईमेल जोड़ें';
+
+  @override
+  String get linkMobileTitle => 'मोबाइल नंबर जोड़ें';
+
+  @override
+  String get linkMobileHeading => 'मोबाइल नंबर जोड़ें';
+
+  @override
+  String get linkMobileSubtitle =>
+      'इस मोबाइल नंबर को सत्यापित करने के लिए हम 6 अंकों का OTP भेजेंगे।';
+
+  @override
+  String get linkMobileAction => 'OTP भेजें';
+
+  @override
+  String get linkEmailSuccessMessage =>
+      'ईमेल और पासवर्ड आपके खाते में जोड़ दिए गए हैं।';
+
+  @override
+  String get linkMobileSuccessMessage =>
+      'मोबाइल नंबर आपके खाते में जोड़ दिया गया है।';
+
+  @override
+  String get bothMethodsLinkedMessage =>
+      'दोनों लॉगिन तरीके एक ही मरीज़ खाते से जुड़े हैं।';
+
+  @override
+  String get authErrorConfigurationMissing =>
+      'इस बिल्ड में Firebase प्रमाणीकरण अभी कॉन्फ़िगर नहीं है। लॉगिन चालू करने के लिए Firebase प्रोजेक्ट कॉन्फ़िगरेशन जोड़ें।';
+
+  @override
+  String get authErrorInvalidCredentials => 'ईमेल या पासवर्ड गलत है।';
+
+  @override
+  String get authErrorRegistrationFailed =>
+      'इन विवरणों से हम खाता नहीं बना सके। अगर आपका पहले से खाता है, तो उससे लॉगिन करें।';
+
+  @override
+  String get authErrorWeakPassword => 'कोई मज़बूत पासवर्ड चुनें।';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'बहुत ज़्यादा कोशिशें हो गईं। कृपया थोड़ी देर रुककर फिर कोशिश करें।';
+
+  @override
+  String get authErrorNetwork =>
+      'कनेक्ट नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get authErrorUserDisabled =>
+      'यह खाता बंद कर दिया गया है। कृपया अस्पताल से संपर्क करें।';
+
+  @override
+  String get authErrorCredentialInUse =>
+      'यह ईमेल या मोबाइल नंबर किसी दूसरे खाते में पहले से इस्तेमाल हो रहा है। आपकी सुरक्षा के लिए खाते अपने आप नहीं जोड़े जाते। उस खाते में अलग से लॉगिन करें।';
+
+  @override
+  String get authErrorProviderAlreadyLinked =>
+      'यह लॉगिन तरीका पहले से आपके खाते से जुड़ा है।';
+
+  @override
+  String get authErrorRequiresRecentLogin =>
+      'सुरक्षा के लिए, यह बदलाव करने से पहले कृपया फिर से लॉगिन करें।';
+
+  @override
+  String get authErrorInvalidOtp =>
+      'आपने जो OTP दर्ज किया वह गलत है। कृपया उसे जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get authErrorInvalidVerificationSession =>
+      'सत्यापन सत्र अब मान्य नहीं है। नया OTP माँगें।';
+
+  @override
+  String get authErrorOtpExpired => 'यह OTP समाप्त हो गया है। नया OTP माँगें।';
+
+  @override
+  String get authErrorQuotaExceeded =>
+      'बहुत ज़्यादा सत्यापन कोशिशें हो गईं। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get authErrorOperationNotAllowed =>
+      'यह लॉगिन तरीका अभी चालू नहीं है। कृपया अस्पताल से संपर्क करें।';
+
+  @override
+  String get authErrorVerificationTimeout =>
+      'सत्यापन का समय समाप्त हो गया। नया OTP माँगें।';
+
+  @override
+  String get authErrorNotAuthenticated =>
+      'आगे बढ़ने के लिए कृपया फिर से लॉगिन करें।';
+
+  @override
+  String get authErrorOperationInProgress =>
+      'कृपया मौजूदा अनुरोध पूरा होने तक रुकें।';
+
+  @override
+  String get authErrorUnknown => 'कुछ गलत हुआ। कृपया फिर कोशिश करें।';
+}
