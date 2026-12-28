@@ -94,8 +94,7 @@ void main() {
         '1990-02-30',
         'not-a-date',
       ]) {
-        final Map<String, dynamic> json = _validJson()
-          ..['dateOfBirth'] = value;
+        final Map<String, dynamic> json = _validJson()..['dateOfBirth'] = value;
         expect(
           () => PatientProfile.fromJson(json),
           throwsA(isA<FormatException>()),

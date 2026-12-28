@@ -50,9 +50,10 @@ class _ProfileCreationScreenState extends State<ProfileCreationScreen> {
   }
 
   String? _validateFullName(String? value, AppLocalizations l10n) {
-    final String normalized = (value ?? '')
-        .trim()
-        .replaceAll(RegExp(r'\s+'), ' ');
+    final String normalized = (value ?? '').trim().replaceAll(
+      RegExp(r'\s+'),
+      ' ',
+    );
     if (normalized.length < 2 || normalized.length > 100) {
       return l10n.profileFullNameInvalid;
     }
@@ -190,8 +191,7 @@ class _ProfileCreationScreenState extends State<ProfileCreationScreen> {
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 textCapitalization: TextCapitalization.words,
-                validator: (String? value) =>
-                    _validateFullName(value, l10n),
+                validator: (String? value) => _validateFullName(value, l10n),
               ),
               const SizedBox(height: AppSpacing.lg),
               AppTextField(
@@ -207,10 +207,7 @@ class _ProfileCreationScreenState extends State<ProfileCreationScreen> {
                 errorText: _dateOfBirthError,
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(
-                l10n.profileGenderLabel,
-                style: textTheme.titleSmall,
-              ),
+              Text(l10n.profileGenderLabel, style: textTheme.titleSmall),
               const SizedBox(height: AppSpacing.sm),
               SegmentedButton<PatientGender>(
                 key: const Key('profileGenderField'),
@@ -236,9 +233,7 @@ class _ProfileCreationScreenState extends State<ProfileCreationScreen> {
                     ? null
                     : (Set<PatientGender> selection) {
                         setState(() {
-                          _gender = selection.isEmpty
-                              ? null
-                              : selection.first;
+                          _gender = selection.isEmpty ? null : selection.first;
                           _genderError = null;
                           _errorMessage = null;
                         });
@@ -249,9 +244,7 @@ class _ProfileCreationScreenState extends State<ProfileCreationScreen> {
                 Text(
                   _genderError!,
                   key: const Key('profileGenderError'),
-                  style: textTheme.bodySmall?.copyWith(
-                    color: AppColors.error,
-                  ),
+                  style: textTheme.bodySmall?.copyWith(color: AppColors.error),
                 ),
               ],
             ],

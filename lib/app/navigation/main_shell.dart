@@ -60,6 +60,7 @@ class _MainShellState extends State<MainShell> {
   void didUpdateWidget(covariant MainShell oldWidget) {
     super.didUpdateWidget(oldWidget);
     if ((oldWidget.localeController != widget.localeController ||
+            oldWidget.authController != widget.authController ||
             oldWidget.doctorRepository != widget.doctorRepository ||
             oldWidget.appointmentRepository != widget.appointmentRepository) &&
         _screens[AppDestination.home.index] != null) {
@@ -84,6 +85,10 @@ class _MainShellState extends State<MainShell> {
     return switch (destination) {
       AppDestination.home => HomeScreen(
         localeController: widget.localeController,
+        authController: widget.authController,
+        onOpenAppointments: () =>
+            _onDestinationSelected(AppDestination.appointments.index),
+        onOpenQueue: () => _onDestinationSelected(AppDestination.queue.index),
         doctorRepository: widget.doctorRepository,
         appointmentRepository: widget.appointmentRepository,
       ),

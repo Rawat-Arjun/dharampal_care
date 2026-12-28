@@ -25,6 +25,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeContinueButton => 'Continue';
 
   @override
+  String homeGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get homeGreetingFallback => 'Welcome';
+
+  @override
+  String get homeGreetingSubtitle => 'Welcome back to Dharampal Care.';
+
+  @override
+  String get homeQuickActionsHeading => 'Quick actions';
+
+  @override
+  String get homeUpcomingAppointmentHeading => 'Upcoming appointment';
+
+  @override
+  String get homeNoUpcomingAppointmentTitle => 'No upcoming appointment';
+
+  @override
+  String get homeNoUpcomingAppointmentMessage =>
+      'When you book an appointment, your next visit will appear here.';
+
+  @override
+  String get homeViewAllAppointmentsAction => 'View all appointments';
+
+  @override
+  String get homeSeeAllDoctorsAction => 'View all doctors';
+
+  @override
   String get languageSelectorLabel => 'Choose language';
 
   @override

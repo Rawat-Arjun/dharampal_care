@@ -197,7 +197,10 @@ void main() {
         );
 
         expect(harness.profiles.createCallCount, 1);
-        expect(harness.profiles.createCalls.single.fullName, '  Anita   Sharma ');
+        expect(
+          harness.profiles.createCalls.single.fullName,
+          '  Anita   Sharma ',
+        );
         expect(
           harness.profiles.createCalls.single.dateOfBirth,
           DateTime.utc(1990, 1, 15),
@@ -213,37 +216,40 @@ void main() {
       },
     );
 
-    test('recoverable create failure keeps creation state and rethrows', () async {
-      final _Harness harness = _createHarness(currentUser: _emailUser);
-      harness.profiles.error = const PatientProfileException(
-        PatientProfileErrorCode.notFound,
-      );
-      await harness.controller.initialize();
-      harness.profiles.createError = const PatientProfileException(
-        PatientProfileErrorCode.network,
-      );
+    test(
+      'recoverable create failure keeps creation state and rethrows',
+      () async {
+        final _Harness harness = _createHarness(currentUser: _emailUser);
+        harness.profiles.error = const PatientProfileException(
+          PatientProfileErrorCode.notFound,
+        );
+        await harness.controller.initialize();
+        harness.profiles.createError = const PatientProfileException(
+          PatientProfileErrorCode.network,
+        );
 
-      await expectLater(
-        harness.controller.createProfile(
-          fullName: 'Anita Sharma',
-          dateOfBirth: DateTime.utc(1990, 1, 15),
-          gender: PatientGender.female,
-        ),
-        throwsA(
-          isA<PatientProfileException>().having(
-            (PatientProfileException error) => error.code,
-            'code',
-            PatientProfileErrorCode.network,
+        await expectLater(
+          harness.controller.createProfile(
+            fullName: 'Anita Sharma',
+            dateOfBirth: DateTime.utc(1990, 1, 15),
+            gender: PatientGender.female,
           ),
-        ),
-      );
+          throwsA(
+            isA<PatientProfileException>().having(
+              (PatientProfileException error) => error.code,
+              'code',
+              PatientProfileErrorCode.network,
+            ),
+          ),
+        );
 
-      expect(harness.controller.status, AuthStatus.profileCreationRequired);
-      expect(harness.controller.profile, isNull);
-      expect(harness.controller.profileError, isNull);
-      expect(harness.controller.user?.uid, _emailUser.uid);
-      expect(harness.controller.isAuthenticated, isFalse);
-    });
+        expect(harness.controller.status, AuthStatus.profileCreationRequired);
+        expect(harness.controller.profile, isNull);
+        expect(harness.controller.profileError, isNull);
+        expect(harness.controller.user?.uid, _emailUser.uid);
+        expect(harness.controller.isAuthenticated, isFalse);
+      },
+    );
 
     test('unauthorized create failure expires the session', () async {
       final _Harness harness = _createHarness(currentUser: _emailUser);

@@ -92,10 +92,7 @@ class PatientProfile {
     return value;
   }
 
-  static String _requireNonEmptyString(
-    Map<String, dynamic> json,
-    String key,
-  ) {
+  static String _requireNonEmptyString(Map<String, dynamic> json, String key) {
     final String value = _requireString(json, key).trim();
     if (value.isEmpty) {
       throw FormatException('Expected "$key" to be non-empty.');
@@ -120,9 +117,7 @@ class PatientProfile {
       r'^(\d{4})-(\d{2})-(\d{2})$',
     ).firstMatch(value);
     if (match == null) {
-      throw const FormatException(
-        'dateOfBirth must be in YYYY-MM-DD format.',
-      );
+      throw const FormatException('dateOfBirth must be in YYYY-MM-DD format.');
     }
     final int year = int.parse(match.group(1)!);
     final int month = int.parse(match.group(2)!);

@@ -235,10 +235,7 @@ class _ProfileDetailsCard extends StatelessWidget {
         children: <Widget>[
           Text(l10n.profileDetailsHeading, style: textTheme.titleMedium),
           const SizedBox(height: AppSpacing.md),
-          _ProfileDetailRow(
-            label: l10n.fullNameLabel,
-            value: profile.fullName,
-          ),
+          _ProfileDetailRow(label: l10n.fullNameLabel, value: profile.fullName),
           const Divider(height: AppSpacing.xl),
           _ProfileDetailRow(
             label: l10n.profileDateOfBirthLabel,
@@ -281,9 +278,7 @@ class _ProfileDetailRow extends StatelessWidget {
       children: <Widget>[
         Text(
           label,
-          style: textTheme.bodySmall?.copyWith(
-            color: AppColors.textSecondary,
-          ),
+          style: textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(value, style: textTheme.bodyLarge),

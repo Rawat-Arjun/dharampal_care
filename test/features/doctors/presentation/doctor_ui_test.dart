@@ -4,13 +4,12 @@ import 'package:dharampal_care/app/localization/generated/app_localizations.dart
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/core/widgets/app_status_view.dart';
-import 'package:dharampal_care/core/widgets/language_selector.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/doctors/domain/doctor.dart';
 import 'package:dharampal_care/features/doctors/domain/doctor_service.dart';
 import 'package:dharampal_care/features/doctors/presentation/screens/doctor_detail_screen.dart';
+import 'package:dharampal_care/features/doctors/presentation/screens/doctors_screen.dart';
 import 'package:dharampal_care/features/doctors/presentation/widgets/doctor_card.dart';
-import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,39 +48,7 @@ Doctor _inactiveDoctor() {
   );
 }
 
-class _HomeTestApp extends StatelessWidget {
-  const _HomeTestApp({
-    required this.localeController,
-    required this.repository,
-  });
-
-  final LocaleController localeController;
-  final DoctorRepository repository;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: localeController,
-      builder: (BuildContext context, Widget? child) {
-        return MaterialApp(
-          theme: AppTheme.light,
-          locale: localeController.locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            appBar: AppBar(title: const Text('Dharampal Care')),
-            body: HomeScreen(
-              localeController: localeController,
-              doctorRepository: repository,
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-Future<LocaleController> _pumpHome(
+Future<LocaleController> _pumpDoctors(
   WidgetTester tester, {
   required FakeDoctorService service,
   bool hindi = false,
@@ -93,9 +60,19 @@ Future<LocaleController> _pumpHome(
   });
   final LocaleController localeController = await loadController();
   await tester.pumpWidget(
-    _HomeTestApp(
-      localeController: localeController,
-      repository: DoctorRepository(service: service),
+    ListenableBuilder(
+      listenable: localeController,
+      builder: (BuildContext context, Widget? child) {
+        return MaterialApp(
+          theme: AppTheme.light,
+          locale: localeController.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: DoctorsScreen(
+            doctorRepository: DoctorRepository(service: service),
+          ),
+        );
+      },
     ),
   );
   return localeController;
@@ -106,7 +83,7 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
-  group('Home doctor listing', () {
+  group('Doctors listing', () {
     testWidgets('shows loading then active doctors using backend fields', (
       WidgetTester tester,
     ) async {
@@ -116,7 +93,7 @@ void main() {
       final Completer<void> gate = Completer<void>();
       service.listGate = gate;
 
-      await _pumpHome(tester, service: service);
+      await _pumpDoctors(tester, service: service);
       await tester.pump();
 
       expect(find.byKey(const Key('doctorsLoadingView')), findsOneWidget);
@@ -129,7 +106,7 @@ void main() {
 
       expect(find.byKey(const Key('doctorsLoadingView')), findsNothing);
       expect(find.byKey(const Key('doctorsListView')), findsOneWidget);
-      expect(find.text('Doctors'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Doctors'), findsOneWidget);
       expect(
         find.text('Active doctors available at Dharampal Hospital.'),
         findsOneWidget,
@@ -144,7 +121,6 @@ void main() {
       expect(find.text('15 minutes'), findsOneWidget);
       expect(find.text('Active'), findsNWidgets(2));
       expect(find.text('Dr. Neha Verma'), findsNothing);
-      expect(find.byType(LanguageSelector), findsOneWidget);
       expect(service.listCallCount, 1);
       expectNoException(tester);
     });
@@ -156,7 +132,7 @@ void main() {
         doctors: <Doctor>[_inactiveDoctor()],
       );
 
-      await _pumpHome(tester, service: service);
+      await _pumpDoctors(tester, service: service);
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('doctorsEmptyState')), findsOneWidget);
@@ -167,7 +143,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(DoctorCard), findsNothing);
-      expect(find.byType(LanguageSelector), findsOneWidget);
       expect(service.listCallCount, 1);
     });
 
@@ -178,7 +153,7 @@ void main() {
         doctors: <Doctor>[_doctorOne()],
       )..listError = const DoctorException(DoctorErrorCode.network);
 
-      await _pumpHome(tester, service: service);
+      await _pumpDoctors(tester, service: service);
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('doctorsErrorView')), findsOneWidget);
@@ -192,7 +167,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const Key('retryDoctorsButton')), findsOneWidget);
-      expect(find.byType(LanguageSelector), findsOneWidget);
       expect(service.listCallCount, 1);
 
       service.listError = null;
@@ -204,34 +178,6 @@ void main() {
       expect(service.listCallCount, 2);
     });
 
-    testWidgets('switches language on Home without losing the doctor list', (
-      WidgetTester tester,
-    ) async {
-      final FakeDoctorService service = FakeDoctorService(
-        doctors: <Doctor>[_doctorOne()],
-      );
-      final LocaleController localeController = await _pumpHome(
-        tester,
-        service: service,
-      );
-      await tester.pumpAndSettle();
-
-      await tapFinder(tester, find.text('हिंदी'));
-
-      expect(localeController.locale, LocaleController.hindi);
-      expect(find.text('डॉक्टर'), findsOneWidget);
-      expect(find.text('20 मिनट'), findsOneWidget);
-      expect(find.text('सक्रिय'), findsOneWidget);
-      expect(find.text('Dr. Ramesh Kumar'), findsOneWidget);
-      expect(service.listCallCount, 1);
-
-      await tapFinder(tester, find.text('English'));
-
-      expect(localeController.locale, LocaleController.english);
-      expect(find.text('Doctors'), findsOneWidget);
-      expect(find.text('20 minutes'), findsOneWidget);
-    });
-
     testWidgets('renders Hindi doctor list and detail on a narrow phone', (
       WidgetTester tester,
     ) async {
@@ -240,7 +186,7 @@ void main() {
         details: <String, Doctor>{_doctorOneId: _doctorOne()},
       );
 
-      await _pumpHome(
+      await _pumpDoctors(
         tester,
         service: service,
         hindi: true,
@@ -248,7 +194,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('डॉक्टर'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'डॉक्टर'), findsOneWidget);
       expect(
         find.text('धरमपाल अस्पताल में उपलब्ध सक्रिय डॉक्टर।'),
         findsOneWidget,
@@ -276,7 +222,7 @@ void main() {
       await tapFinder(tester, find.byType(BackButton));
 
       expect(find.byType(DoctorDetailScreen), findsNothing);
-      expect(find.text('डॉक्टर'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'डॉक्टर'), findsOneWidget);
     });
   });
 
@@ -289,7 +235,7 @@ void main() {
         doctors: <Doctor>[doctor],
         details: <String, Doctor>{_doctorOneId: doctor},
       );
-      await _pumpHome(tester, service: service);
+      await _pumpDoctors(tester, service: service);
       await tester.pumpAndSettle();
 
       final Completer<void> gate = Completer<void>();
@@ -335,7 +281,7 @@ void main() {
       final FakeDoctorService service = FakeDoctorService(
         doctors: <Doctor>[_doctorOne()],
       )..detailError = const DoctorException(DoctorErrorCode.network);
-      await _pumpHome(tester, service: service);
+      await _pumpDoctors(tester, service: service);
       await tester.pumpAndSettle();
 
       await tapFinder(
@@ -374,7 +320,7 @@ void main() {
       final FakeDoctorService service = FakeDoctorService(
         doctors: <Doctor>[_doctorOne()],
       )..detailError = const DoctorException(DoctorErrorCode.notFound);
-      await _pumpHome(tester, service: service);
+      await _pumpDoctors(tester, service: service);
       await tester.pumpAndSettle();
 
       await tapFinder(

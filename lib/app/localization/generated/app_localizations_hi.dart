@@ -24,6 +24,36 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeContinueButton => 'आगे बढ़ें';
 
   @override
+  String homeGreeting(String name) {
+    return 'नमस्ते, $name';
+  }
+
+  @override
+  String get homeGreetingFallback => 'स्वागत है';
+
+  @override
+  String get homeGreetingSubtitle => 'धरमपाल केयर में आपका फिर से स्वागत है।';
+
+  @override
+  String get homeQuickActionsHeading => 'त्वरित कार्य';
+
+  @override
+  String get homeUpcomingAppointmentHeading => 'आगामी अपॉइंटमेंट';
+
+  @override
+  String get homeNoUpcomingAppointmentTitle => 'कोई आगामी अपॉइंटमेंट नहीं';
+
+  @override
+  String get homeNoUpcomingAppointmentMessage =>
+      'जब आप अपॉइंटमेंट बुक करेंगे, तो आपकी अगली विज़िट यहाँ दिखाई देगी।';
+
+  @override
+  String get homeViewAllAppointmentsAction => 'सभी अपॉइंटमेंट देखें';
+
+  @override
+  String get homeSeeAllDoctorsAction => 'सभी डॉक्टर देखें';
+
+  @override
   String get languageSelectorLabel => 'भाषा चुनें';
 
   @override

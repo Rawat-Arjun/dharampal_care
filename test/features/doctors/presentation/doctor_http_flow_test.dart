@@ -147,7 +147,7 @@ void main() {
       doctorRepository: repository,
     );
 
-    expect(find.byKey(const Key('doctorsErrorView')), findsOneWidget);
+    expect(find.byKey(const Key('homeDoctorsError')), findsOneWidget);
     expect(find.text("We couldn't load doctors"), findsOneWidget);
     expect(
       find.text(
@@ -158,7 +158,7 @@ void main() {
     );
     expect(requests, hasLength(1));
 
-    await tapFinder(tester, find.byKey(const Key('retryDoctorsButton')));
+    await tapFinder(tester, find.byKey(const Key('homeRetryDoctorsButton')));
 
     expect(requests, hasLength(2));
     expect(requests.last.url.path, '/doctors');
@@ -166,7 +166,7 @@ void main() {
       requests.last.headers['authorization'],
       'Bearer fake-firebase-id-token',
     );
-    expect(find.byKey(const Key('doctorsErrorView')), findsNothing);
+    expect(find.byKey(const Key('homeDoctorsError')), findsNothing);
     expect(find.text('Dr. Ramesh Kumar'), findsOneWidget);
   });
 }

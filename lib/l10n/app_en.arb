@@ -20,6 +20,48 @@
   "@homeContinueButton": {
     "description": "Label of the temporary continue button on the placeholder home screen."
   },
+  "homeGreeting": "Hello, {name}",
+  "@homeGreeting": {
+    "description": "Greeting on the patient home dashboard that includes the patient's full name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Anita Sharma"
+      }
+    }
+  },
+  "homeGreetingFallback": "Welcome",
+  "@homeGreetingFallback": {
+    "description": "Greeting on the patient home dashboard when no profile name is available."
+  },
+  "homeGreetingSubtitle": "Welcome back to Dharampal Care.",
+  "@homeGreetingSubtitle": {
+    "description": "Supporting welcome text shown below the patient greeting on the home dashboard."
+  },
+  "homeQuickActionsHeading": "Quick actions",
+  "@homeQuickActionsHeading": {
+    "description": "Heading above the quick navigation actions on the patient home dashboard."
+  },
+  "homeUpcomingAppointmentHeading": "Upcoming appointment",
+  "@homeUpcomingAppointmentHeading": {
+    "description": "Heading above the next upcoming appointment summary on the home dashboard."
+  },
+  "homeNoUpcomingAppointmentTitle": "No upcoming appointment",
+  "@homeNoUpcomingAppointmentTitle": {
+    "description": "Title shown in the home dashboard when the patient has no future booked appointment."
+  },
+  "homeNoUpcomingAppointmentMessage": "When you book an appointment, your next visit will appear here.",
+  "@homeNoUpcomingAppointmentMessage": {
+    "description": "Supporting text shown in the home dashboard when the patient has no future booked appointment."
+  },
+  "homeViewAllAppointmentsAction": "View all appointments",
+  "@homeViewAllAppointmentsAction": {
+    "description": "Button label that opens the Appointments tab from the home dashboard."
+  },
+  "homeSeeAllDoctorsAction": "View all doctors",
+  "@homeSeeAllDoctorsAction": {
+    "description": "Button label that opens the full doctor directory from the home dashboard preview."
+  },
   "languageSelectorLabel": "Choose language",
   "@languageSelectorLabel": {
     "description": "Label above the English and Hindi language selector."

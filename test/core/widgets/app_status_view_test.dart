@@ -120,6 +120,83 @@ void main() {
     });
   });
 
+  group('AppSection states', () {
+    testWidgets('shows compact section loading state', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          const Scaffold(
+            body: AppSectionLoading(
+              key: Key('sectionLoading'),
+              message: 'Loading doctors...',
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byKey(const Key('sectionLoading')), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('Loading doctors...'), findsOneWidget);
+    });
+
+    testWidgets('shows compact section empty state with optional action', (
+      WidgetTester tester,
+    ) async {
+      int taps = 0;
+      await tester.pumpWidget(
+        _wrap(
+          Scaffold(
+            body: AppSectionEmpty(
+              key: const Key('sectionEmpty'),
+              icon: Icons.event_available_outlined,
+              title: 'No upcoming appointment',
+              message: 'Your next visit will appear here.',
+              action: FilledButton(
+                onPressed: () => taps++,
+                child: const Text('View all appointments'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byKey(const Key('sectionEmpty')), findsOneWidget);
+      expect(find.text('No upcoming appointment'), findsOneWidget);
+      expect(find.text('Your next visit will appear here.'), findsOneWidget);
+      await tester.tap(find.text('View all appointments'));
+      expect(taps, 1);
+    });
+
+    testWidgets('shows compact section error state with optional action', (
+      WidgetTester tester,
+    ) async {
+      int taps = 0;
+      await tester.pumpWidget(
+        _wrap(
+          Scaffold(
+            body: AppSectionError(
+              key: const Key('sectionError'),
+              title: "We couldn't load doctors",
+              message: 'Check your connection and try again.',
+              action: FilledButton(
+                onPressed: () => taps++,
+                child: const Text('Try again'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byKey(const Key('sectionError')), findsOneWidget);
+      expect(find.text("We couldn't load doctors"), findsOneWidget);
+      expect(find.byType(AppNotice), findsOneWidget);
+      expect(find.text('Check your connection and try again.'), findsOneWidget);
+      await tester.tap(find.text('Try again'));
+      expect(taps, 1);
+    });
+  });
+
   group('AppCard', () {
     testWidgets('renders child and handles taps only when interactive', (
       WidgetTester tester,

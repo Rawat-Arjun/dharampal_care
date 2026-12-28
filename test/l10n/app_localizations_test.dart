@@ -29,6 +29,18 @@ void main() {
         'This service will be available soon.',
       );
       expect(en.homeContinueButton, 'Continue');
+      expect(en.homeGreeting('Anita Sharma'), 'Hello, Anita Sharma');
+      expect(en.homeGreetingFallback, 'Welcome');
+      expect(en.homeGreetingSubtitle, 'Welcome back to Dharampal Care.');
+      expect(en.homeQuickActionsHeading, 'Quick actions');
+      expect(en.homeUpcomingAppointmentHeading, 'Upcoming appointment');
+      expect(en.homeNoUpcomingAppointmentTitle, 'No upcoming appointment');
+      expect(
+        en.homeNoUpcomingAppointmentMessage,
+        'When you book an appointment, your next visit will appear here.',
+      );
+      expect(en.homeViewAllAppointmentsAction, 'View all appointments');
+      expect(en.homeSeeAllDoctorsAction, 'View all doctors');
       expect(en.languageSelectorLabel, 'Choose language');
       expect(en.languageEnglish, 'English');
       expect(en.languageHindi, 'हिंदी');
@@ -225,6 +237,18 @@ void main() {
       );
       expect(hi.homeServiceUnavailableMessage, 'यह सेवा जल्द उपलब्ध होगी।');
       expect(hi.homeContinueButton, 'आगे बढ़ें');
+      expect(hi.homeGreeting('Anita Sharma'), 'नमस्ते, Anita Sharma');
+      expect(hi.homeGreetingFallback, 'स्वागत है');
+      expect(hi.homeGreetingSubtitle, 'धरमपाल केयर में आपका फिर से स्वागत है।');
+      expect(hi.homeQuickActionsHeading, 'त्वरित कार्य');
+      expect(hi.homeUpcomingAppointmentHeading, 'आगामी अपॉइंटमेंट');
+      expect(hi.homeNoUpcomingAppointmentTitle, 'कोई आगामी अपॉइंटमेंट नहीं');
+      expect(
+        hi.homeNoUpcomingAppointmentMessage,
+        'जब आप अपॉइंटमेंट बुक करेंगे, तो आपकी अगली विज़िट यहाँ दिखाई देगी।',
+      );
+      expect(hi.homeViewAllAppointmentsAction, 'सभी अपॉइंटमेंट देखें');
+      expect(hi.homeSeeAllDoctorsAction, 'सभी डॉक्टर देखें');
       expect(hi.languageSelectorLabel, 'भाषा चुनें');
       expect(hi.languageEnglish, 'English');
       expect(hi.languageHindi, 'हिंदी');

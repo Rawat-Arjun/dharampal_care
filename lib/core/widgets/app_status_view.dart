@@ -1,5 +1,6 @@
 import 'package:dharampal_care/app/theme/app_colors.dart';
 import 'package:dharampal_care/app/theme/app_spacing.dart';
+import 'package:dharampal_care/core/widgets/app_card.dart';
 import 'package:dharampal_care/core/widgets/app_notice.dart';
 import 'package:flutter/material.dart';
 
@@ -104,6 +105,151 @@ class AppEmptyState extends StatelessWidget {
           action!,
         ],
       ],
+    );
+  }
+}
+
+/// Compact empty state for a section that loads independently inside a page.
+///
+/// Unlike [AppEmptyState], this variant is sized to sit inside an existing
+/// scrollable page without taking over the whole screen.
+class AppSectionEmpty extends StatelessWidget {
+  const AppSectionEmpty({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+    this.action,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+
+  /// Optional call to action shown below the message.
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Align(
+            child: Container(
+              width: 56,
+              height: 56,
+              decoration: const BoxDecoration(
+                color: AppColors.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 28, color: AppColors.primary),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            title,
+            style: textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            message,
+            style: textTheme.bodyMedium?.copyWith(
+              color: AppColors.textSecondary,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          if (action != null) ...<Widget>[
+            const SizedBox(height: AppSpacing.lg),
+            action!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Compact loading state for a section that loads independently inside a page.
+class AppSectionLoading extends StatelessWidget {
+  const AppSectionLoading({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+      child: Semantics(
+        liveRegion: true,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Flexible(
+              child: Text(
+                message,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact error state for a section that loads independently inside a page.
+class AppSectionError extends StatelessWidget {
+  const AppSectionError({
+    super.key,
+    required this.title,
+    required this.message,
+    this.action,
+  });
+
+  final String title;
+  final String message;
+
+  /// Optional retry action shown below the error notice.
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              const Icon(Icons.error_outline, color: AppColors.error),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text(title, style: textTheme.titleMedium)),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppNotice(message: message, type: AppNoticeType.error),
+          if (action != null) ...<Widget>[
+            const SizedBox(height: AppSpacing.md),
+            action!,
+          ],
+        ],
+      ),
     );
   }
 }

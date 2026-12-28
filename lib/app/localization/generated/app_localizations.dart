@@ -128,6 +128,60 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get homeContinueButton;
 
+  /// Greeting on the patient home dashboard that includes the patient's full name.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String homeGreeting(String name);
+
+  /// Greeting on the patient home dashboard when no profile name is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeGreetingFallback;
+
+  /// Supporting welcome text shown below the patient greeting on the home dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back to Dharampal Care.'**
+  String get homeGreetingSubtitle;
+
+  /// Heading above the quick navigation actions on the patient home dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get homeQuickActionsHeading;
+
+  /// Heading above the next upcoming appointment summary on the home dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming appointment'**
+  String get homeUpcomingAppointmentHeading;
+
+  /// Title shown in the home dashboard when the patient has no future booked appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming appointment'**
+  String get homeNoUpcomingAppointmentTitle;
+
+  /// Supporting text shown in the home dashboard when the patient has no future booked appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'When you book an appointment, your next visit will appear here.'**
+  String get homeNoUpcomingAppointmentMessage;
+
+  /// Button label that opens the Appointments tab from the home dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'View all appointments'**
+  String get homeViewAllAppointmentsAction;
+
+  /// Button label that opens the full doctor directory from the home dashboard preview.
+  ///
+  /// In en, this message translates to:
+  /// **'View all doctors'**
+  String get homeSeeAllDoctorsAction;
+
   /// Label above the English and Hindi language selector.
   ///
   /// In en, this message translates to:

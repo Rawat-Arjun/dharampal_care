@@ -45,21 +45,13 @@ Future<DateTime> _fillValidCreationForm(
   String fullName = '  Ravi   Kumar ',
   String genderLabel = 'Male',
 }) async {
-  await enterField(
-    tester,
-    const Key('profileFullNameField'),
-    fullName,
-  );
+  await enterField(tester, const Key('profileFullNameField'), fullName);
   await tapFinder(tester, find.byKey(const Key('profileDateOfBirthField')));
   expect(find.byType(DatePickerDialog), findsOneWidget);
   await tapFinder(tester, find.text('OK'));
 
   final DateTime now = DateTime.now();
-  final DateTime expectedDate = DateTime.utc(
-    now.year - 30,
-    now.month,
-    now.day,
-  );
+  final DateTime expectedDate = DateTime.utc(now.year - 30, now.month, now.day);
   expect(
     fieldText(tester, const Key('profileDateOfBirthField')),
     _expectedDateFieldText(expectedDate),
@@ -99,10 +91,7 @@ void main() {
       expect(find.text('Female'), findsOneWidget);
       expect(find.text('anita@example.com'), findsOneWidget);
       expect(find.text('98765 43210'), findsOneWidget);
-      expect(
-        find.text('Your profile details will appear here.'),
-        findsNothing,
-      );
+      expect(find.text('Your profile details will appear here.'), findsNothing);
 
       // Existing account linking and sign-out actions remain available.
       expect(find.byKey(const Key('linkedEmailMethod')), findsOneWidget);
@@ -196,11 +185,7 @@ void main() {
         );
       await pumpTestApp(tester, authService: auth, profileService: profiles);
 
-      await enterField(
-        tester,
-        const Key('profileFullNameField'),
-        'A',
-      );
+      await enterField(tester, const Key('profileFullNameField'), 'A');
       await tapFinder(tester, find.byKey(const Key('profileCreateButton')));
 
       expect(
@@ -234,10 +219,7 @@ void main() {
       await tester.pump();
 
       expect(profiles.createCallCount, 1);
-      expect(
-        harness.authController.status,
-        AuthStatus.profileCreationRequired,
-      );
+      expect(harness.authController.status, AuthStatus.profileCreationRequired);
       expect(find.byType(ProfileCreationScreen), findsOneWidget);
       expect(find.byType(MainShell), findsNothing);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -279,11 +261,11 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(ProfileCreationScreen), findsOneWidget);
+      expect(harness.authController.status, AuthStatus.profileCreationRequired);
       expect(
-        harness.authController.status,
-        AuthStatus.profileCreationRequired,
+        fieldText(tester, const Key('profileFullNameField')),
+        '  Ravi   Kumar ',
       );
-      expect(fieldText(tester, const Key('profileFullNameField')), '  Ravi   Kumar ');
       expect(
         fieldText(tester, const Key('profileDateOfBirthField')),
         _expectedDateFieldText(expectedDate),
@@ -383,10 +365,7 @@ void main() {
 
       expect(find.byType(ProfileCreationScreen), findsOneWidget);
       expect(find.byType(ProfileErrorScreen), findsNothing);
-      expect(
-        harness.authController.status,
-        AuthStatus.profileCreationRequired,
-      );
+      expect(harness.authController.status, AuthStatus.profileCreationRequired);
       expect(profiles.callCount, 2);
     });
   });

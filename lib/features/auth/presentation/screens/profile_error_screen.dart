@@ -56,9 +56,7 @@ class _ProfileErrorScreenState extends State<ProfileErrorScreen> {
         AppButton(
           key: const Key('retryProfileButton'),
           label: l10n.retryAction,
-          onPressed: _isSigningOut
-              ? null
-              : widget.authController.retryProfile,
+          onPressed: _isSigningOut ? null : widget.authController.retryProfile,
           expand: true,
         ),
         AppButton(

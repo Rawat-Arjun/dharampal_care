@@ -117,10 +117,7 @@ void main() {
         handler: (http.Request request) async {
           return _jsonResponse(<String, Object>{
             'status': 'ok',
-            'patient': _patientJson(
-              includeEmail: false,
-              includePhone: false,
-            ),
+            'patient': _patientJson(includeEmail: false, includePhone: false),
           }, 200);
         },
       );
@@ -131,21 +128,24 @@ void main() {
       expect(profile.phoneNumber, isNull);
     });
 
-    test('maps 404 to notFound so the app can start profile creation', () async {
-      final ApiPatientProfileService service = _createService(
-        handler: (http.Request request) async {
-          return _jsonResponse(<String, Object>{
-            'status': 'error',
-            'message': 'Patient profile not found',
-          }, 404);
-        },
-      );
+    test(
+      'maps 404 to notFound so the app can start profile creation',
+      () async {
+        final ApiPatientProfileService service = _createService(
+          handler: (http.Request request) async {
+            return _jsonResponse(<String, Object>{
+              'status': 'error',
+              'message': 'Patient profile not found',
+            }, 404);
+          },
+        );
 
-      await expectLater(
-        service.getProfile(),
-        throwsA(_profileError(PatientProfileErrorCode.notFound)),
-      );
-    });
+        await expectLater(
+          service.getProfile(),
+          throwsA(_profileError(PatientProfileErrorCode.notFound)),
+        );
+      },
+    );
 
     test('maps validation, server and network failures', () async {
       await expectLater(
@@ -198,37 +198,40 @@ void main() {
       );
     });
 
-    test('maps malformed response envelopes and fields to invalidResponse', () async {
-      final List<Future<http.Response> Function()> responses =
-          <Future<http.Response> Function()>[
-            () async => http.Response('not json', 200),
-            () async =>
-                _jsonResponse(<String, Object>{'status': 'error'}, 200),
-            () async => _jsonResponse(<String, Object>{'status': 'ok'}, 200),
-            () async => _jsonResponse(<String, Object>{
-              'status': 'ok',
-              'patient': _patientJson(gender: 'invalid'),
-            }, 200),
-            () async => _jsonResponse(<String, Object>{
-              'status': 'ok',
-              'patient': _patientJson(dateOfBirth: '1990-02-30'),
-            }, 200),
-            () async => _jsonResponse(<String, Object>{
-              'status': 'ok',
-              'patient': <String, Object>{'id': 'only-id'},
-            }, 200),
-          ];
+    test(
+      'maps malformed response envelopes and fields to invalidResponse',
+      () async {
+        final List<Future<http.Response> Function()> responses =
+            <Future<http.Response> Function()>[
+              () async => http.Response('not json', 200),
+              () async =>
+                  _jsonResponse(<String, Object>{'status': 'error'}, 200),
+              () async => _jsonResponse(<String, Object>{'status': 'ok'}, 200),
+              () async => _jsonResponse(<String, Object>{
+                'status': 'ok',
+                'patient': _patientJson(gender: 'invalid'),
+              }, 200),
+              () async => _jsonResponse(<String, Object>{
+                'status': 'ok',
+                'patient': _patientJson(dateOfBirth: '1990-02-30'),
+              }, 200),
+              () async => _jsonResponse(<String, Object>{
+                'status': 'ok',
+                'patient': <String, Object>{'id': 'only-id'},
+              }, 200),
+            ];
 
-      for (final Future<http.Response> Function() response in responses) {
-        final ApiPatientProfileService service = _createService(
-          handler: (http.Request request) => response(),
-        );
-        await expectLater(
-          service.getProfile(),
-          throwsA(_profileError(PatientProfileErrorCode.invalidResponse)),
-        );
-      }
-    });
+        for (final Future<http.Response> Function() response in responses) {
+          final ApiPatientProfileService service = _createService(
+            handler: (http.Request request) => response(),
+          );
+          await expectLater(
+            service.getProfile(),
+            throwsA(_profileError(PatientProfileErrorCode.invalidResponse)),
+          );
+        }
+      },
+    );
 
     test('refreshes token once after 401 and retries the request', () async {
       final FakeAuthService auth = FakeAuthService(currentUser: _patient)
@@ -283,27 +286,30 @@ void main() {
       expect(expiredCalls, 1);
     });
 
-    test('Firebase token failure expires the session and maps unauthorized', () async {
-      final FakeAuthService auth = FakeAuthService(currentUser: _patient)
-        ..idTokenError = const AuthException(AuthErrorCode.sessionExpired);
-      addTearDown(auth.dispose);
-      int expiredCalls = 0;
-      final ApiPatientProfileService service = _createService(
-        authService: auth,
-        onSessionExpired: () async {
-          expiredCalls++;
-        },
-        handler: (http.Request request) async {
-          fail('HTTP should not be called without a valid Firebase token');
-        },
-      );
+    test(
+      'Firebase token failure expires the session and maps unauthorized',
+      () async {
+        final FakeAuthService auth = FakeAuthService(currentUser: _patient)
+          ..idTokenError = const AuthException(AuthErrorCode.sessionExpired);
+        addTearDown(auth.dispose);
+        int expiredCalls = 0;
+        final ApiPatientProfileService service = _createService(
+          authService: auth,
+          onSessionExpired: () async {
+            expiredCalls++;
+          },
+          handler: (http.Request request) async {
+            fail('HTTP should not be called without a valid Firebase token');
+          },
+        );
 
-      await expectLater(
-        service.getProfile(),
-        throwsA(_profileError(PatientProfileErrorCode.unauthorized)),
-      );
-      expect(expiredCalls, 1);
-    });
+        await expectLater(
+          service.getProfile(),
+          throwsA(_profileError(PatientProfileErrorCode.unauthorized)),
+        );
+        expect(expiredCalls, 1);
+      },
+    );
   });
 
   group('createProfile', () {
@@ -355,8 +361,7 @@ void main() {
       late Map<String, dynamic> capturedBody;
       final ApiPatientProfileService service = _createService(
         handler: (http.Request request) async {
-          capturedBody =
-              jsonDecode(request.body) as Map<String, dynamic>;
+          capturedBody = jsonDecode(request.body) as Map<String, dynamic>;
           return _jsonResponse(<String, Object>{
             'status': 'ok',
             'patient': _patientJson(dateOfBirth: '1990-01-05'),
@@ -397,8 +402,10 @@ void main() {
         gender: PatientGender.female,
       );
 
-      expect(requests.map((http.Request request) => request.method).toList(),
-          <String>['POST', 'GET']);
+      expect(
+        requests.map((http.Request request) => request.method).toList(),
+        <String>['POST', 'GET'],
+      );
       expect(profile.fullName, 'Existing Patient');
     });
 

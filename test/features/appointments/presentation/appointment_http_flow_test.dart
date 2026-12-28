@@ -123,8 +123,11 @@ void main() {
         appointmentRepository: appointmentRepository,
       );
 
-      expect(requests, hasLength(1));
-      expect(requests.single.url.path, '/doctors');
+      expect(requests, hasLength(2));
+      expect(
+        requests.map((http.Request request) => request.url.path).toSet(),
+        <String>{'/doctors', '/appointments/me'},
+      );
 
       await tapFinder(tester, find.byKey(const Key('doctorCard_$_doctorId')));
       expect(find.byType(DoctorDetailScreen), findsOneWidget);
@@ -146,7 +149,9 @@ void main() {
       expect(bookingBody!.keys.toSet(), <String>{'doctorId', 'scheduledAt'});
       expect(bookingBody!['doctorId'], _doctorId);
       expect(bookingBody!['scheduledAt'], endsWith('Z'));
-      final http.Request bookingRequest = requests.last;
+      final http.Request bookingRequest = requests.firstWhere(
+        (http.Request request) => request.method == 'POST',
+      );
       expect(bookingRequest.method, 'POST');
       expect(
         bookingRequest.url.toString(),
@@ -175,6 +180,13 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Booked'), findsOneWidget);
+      final int listRequestsBeforeCancel = requests
+          .where(
+            (http.Request request) =>
+                request.method == 'GET' &&
+                request.url.path == '/appointments/me',
+          )
+          .length;
 
       await tapFinder(
         tester,
@@ -208,11 +220,14 @@ void main() {
       expect(find.text('Cancelled'), findsNWidgets(2));
       expect(find.text('Appointment cancelled.'), findsOneWidget);
       expect(
-        requests.where(
-          (http.Request request) =>
-              request.method == 'GET' && request.url.path == '/appointments/me',
-        ),
-        hasLength(2),
+        requests
+            .where(
+              (http.Request request) =>
+                  request.method == 'GET' &&
+                  request.url.path == '/appointments/me',
+            )
+            .length,
+        greaterThan(listRequestsBeforeCancel),
       );
       await tapFinder(tester, find.byType(BackButton));
       expect(

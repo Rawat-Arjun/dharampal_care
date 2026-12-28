@@ -261,6 +261,45 @@ void main() {
       await select(0, 'Home', 'Dharampal Care', 'Doctors', HomeScreen);
     });
 
+    testWidgets('home dashboard shortcuts open Queue and Appointments tabs', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+          doctorRepository: _doctorRepository(),
+          appointmentRepository: _appointmentRepository(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final Finder queueShortcut = find.byKey(const Key('homeQueueShortcut'));
+      await tester.ensureVisible(queueShortcut);
+      await tester.pumpAndSettle();
+      await tester.tap(queueShortcut);
+      await tester.pumpAndSettle();
+
+      _expectSelected(tester, 1);
+      expect(find.byType(QueueScreen), findsOneWidget);
+
+      await tester.tap(_navLabel('Home'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 0);
+
+      final Finder appointmentsShortcut = find.byKey(
+        const Key('homeAppointmentsShortcut'),
+      );
+      await tester.ensureVisible(appointmentsShortcut);
+      await tester.pumpAndSettle();
+      await tester.tap(appointmentsShortcut);
+      await tester.pumpAndSettle();
+
+      _expectSelected(tester, 2);
+      expect(find.byType(AppointmentsScreen), findsOneWidget);
+    });
+
     testWidgets('lazily builds destinations and keeps visited screens alive', (
       WidgetTester tester,
     ) async {

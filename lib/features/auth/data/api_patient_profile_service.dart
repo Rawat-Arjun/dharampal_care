@@ -71,7 +71,8 @@ class ApiPatientProfileService implements PatientProfileService {
 
   PatientProfileException _mapApiException(ApiException error) {
     final PatientProfileErrorCode code = switch (error.code) {
-      ApiErrorCode.configuration => PatientProfileErrorCode.backendNotConfigured,
+      ApiErrorCode.configuration =>
+        PatientProfileErrorCode.backendNotConfigured,
       ApiErrorCode.unauthorized => PatientProfileErrorCode.unauthorized,
       ApiErrorCode.notFound => PatientProfileErrorCode.notFound,
       ApiErrorCode.network ||
