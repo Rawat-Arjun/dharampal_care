@@ -2,6 +2,7 @@ import 'package:dharampal_care/app/localization/generated/app_localizations.dart
 import 'package:dharampal_care/app/theme/app_colors.dart';
 import 'package:dharampal_care/app/theme/app_spacing.dart';
 import 'package:dharampal_care/core/widgets/app_button.dart';
+import 'package:dharampal_care/core/widgets/app_card.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
 import 'package:dharampal_care/features/auth/domain/patient_profile.dart';
@@ -227,14 +228,8 @@ class _ProfileDetailsCard extends StatelessWidget {
     final String? email = profile.email;
     final String? phoneNumber = profile.phoneNumber;
 
-    return Container(
+    return AppCard(
       key: const Key('profileDetailsCard'),
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.border),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -314,13 +309,7 @@ class _LinkedMethodCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.border),
-      ),
+    return AppCard(
       child: Row(
         children: <Widget>[
           Container(

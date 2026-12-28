@@ -3,6 +3,7 @@ import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/app_destination.dart';
 import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
+import 'package:dharampal_care/core/widgets/app_status_view.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
@@ -28,18 +29,22 @@ Future<LocaleController> _loadController() async {
   return LocaleController.load(preferences: preferences);
 }
 
-Future<AuthController> _loadAuthController() async {
+Future<AuthController> _loadAuthController({
+  String profileFullName = 'Anita Sharma',
+}) async {
   final FakeAuthService auth = FakeAuthService(
-    currentUser: const AuthUser(
+    currentUser: AuthUser(
       uid: 'patient-1',
       email: 'anita@example.com',
-      displayName: 'Anita Sharma',
-      providerIds: <String>{'password'},
+      displayName: profileFullName,
+      providerIds: const <String>{'password'},
     ),
   );
   final AuthController controller = AuthController(
     authService: auth,
-    patientProfileService: FakePatientProfileService(),
+    patientProfileService: FakePatientProfileService(
+      profile: samplePatientProfile(fullName: profileFullName),
+    ),
   );
   addTearDown(() async {
     controller.dispose();
@@ -134,14 +139,17 @@ void main() {
 
       _expectSelected(tester, 0);
       expect(find.byType(HomeScreen), findsOneWidget);
+
+      // Unvisited destinations are not built until the patient opens them.
       expect(find.byType(QueueScreen), findsNothing);
-      expect(find.byType(QueueScreen, skipOffstage: false), findsOneWidget);
+      expect(find.byType(QueueScreen, skipOffstage: false), findsNothing);
       expect(
         find.byType(AppointmentsScreen, skipOffstage: false),
-        findsOneWidget,
+        findsNothing,
       );
-      expect(find.byType(RecordsScreen, skipOffstage: false), findsOneWidget);
-      expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
+      expect(find.byType(RecordsScreen, skipOffstage: false), findsNothing);
+      expect(find.byType(ProfileScreen, skipOffstage: false), findsNothing);
+      expect(find.byType(AppEmptyState), findsNothing);
 
       // Selected destination uses its filled icon, others use outlined icons.
       expect(_navIcon(Icons.home), findsOneWidget);
@@ -237,6 +245,111 @@ void main() {
         'Patient services are coming soon.',
         HomeScreen,
       );
+    });
+
+    testWidgets('lazily builds destinations and keeps visited screens alive', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(QueueScreen, skipOffstage: false), findsNothing);
+      expect(find.byType(RecordsScreen, skipOffstage: false), findsNothing);
+      expect(find.byType(ProfileScreen, skipOffstage: false), findsNothing);
+
+      await tester.tap(_navLabel('My Queue'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 1);
+      expect(find.byType(QueueScreen), findsOneWidget);
+      expect(find.byType(AppEmptyState), findsOneWidget);
+      final Element queueElement = tester.element(
+        find.byType(QueueScreen),
+      );
+
+      await tester.tap(_navLabel('Records'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 3);
+      expect(find.byType(RecordsScreen), findsOneWidget);
+      expect(find.byType(AppEmptyState), findsOneWidget);
+
+      // Queue stays mounted offstage with the same element after switching.
+      expect(find.byType(QueueScreen), findsNothing);
+      expect(find.byType(QueueScreen, skipOffstage: false), findsOneWidget);
+      expect(
+        identical(
+          tester.element(find.byType(QueueScreen, skipOffstage: false)),
+          queueElement,
+        ),
+        isTrue,
+      );
+      // Still never opened, so still not built.
+      expect(find.byType(ProfileScreen, skipOffstage: false), findsNothing);
+    });
+
+    testWidgets('system back on a secondary destination returns to Home', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      await tester.pumpWidget(
+        _ShellHarness(
+          controller: await _loadController(),
+          authController: await _loadAuthController(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(_navLabel('Appointments'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 2);
+      expect(find.byType(AppointmentsScreen), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      _expectSelected(tester, 0);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(AppointmentsScreen), findsNothing);
+      expect(
+        find.byType(AppointmentsScreen, skipOffstage: false),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('updates the open profile destination when controllers change', (
+      WidgetTester tester,
+    ) async {
+      _useViewport(tester, const Size(390, 844));
+      final LocaleController controller = await _loadController();
+      final AuthController first = await _loadAuthController(
+        profileFullName: 'Anita Sharma',
+      );
+      await tester.pumpWidget(
+        _ShellHarness(controller: controller, authController: first),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(_navLabel('Profile'));
+      await tester.pumpAndSettle();
+      _expectSelected(tester, 4);
+      expect(find.text('Anita Sharma'), findsOneWidget);
+
+      final AuthController second = await _loadAuthController(
+        profileFullName: 'Ravi Kumar',
+      );
+      await tester.pumpWidget(
+        _ShellHarness(controller: controller, authController: second),
+      );
+      await tester.pumpAndSettle();
+
+      _expectSelected(tester, 4);
+      expect(find.text('Ravi Kumar'), findsOneWidget);
+      expect(find.text('Anita Sharma'), findsNothing);
     });
 
     testWidgets('tapping the already selected destination keeps it selected', (
