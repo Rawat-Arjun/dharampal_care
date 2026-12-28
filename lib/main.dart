@@ -11,6 +11,8 @@ import 'package:dharampal_care/features/auth/data/firebase_bootstrap.dart';
 import 'package:dharampal_care/features/auth/domain/auth_service.dart';
 import 'package:dharampal_care/features/doctors/data/api_doctor_service.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
+import 'package:dharampal_care/features/queue/data/api_queue_service.dart';
+import 'package:dharampal_care/features/queue/data/queue_repository.dart';
 import 'package:flutter/material.dart';
 
 Future<void> main() async {
@@ -35,6 +37,9 @@ Future<void> main() async {
   final AppointmentRepository appointmentRepository = AppointmentRepository(
     service: ApiAppointmentService(apiClient),
   );
+  final QueueRepository queueRepository = QueueRepository(
+    service: ApiQueueService(apiClient),
+  );
 
   runApp(
     DharampalCareApp(
@@ -43,6 +48,7 @@ Future<void> main() async {
       apiClient: apiClient,
       doctorRepository: doctorRepository,
       appointmentRepository: appointmentRepository,
+      queueRepository: queueRepository,
     ),
   );
 }

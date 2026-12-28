@@ -3,6 +3,7 @@ import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
+import 'package:dharampal_care/features/queue/data/queue_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,6 +31,7 @@ class TestAppHarness {
     required this.profileService,
     required this.doctorRepository,
     required this.appointmentRepository,
+    required this.queueRepository,
   });
 
   final LocaleController localeController;
@@ -38,6 +40,7 @@ class TestAppHarness {
   final FakePatientProfileService profileService;
   final DoctorRepository? doctorRepository;
   final AppointmentRepository? appointmentRepository;
+  final QueueRepository? queueRepository;
 }
 
 /// Pumps the real app wired to in-memory auth and profile services.
@@ -52,6 +55,7 @@ Future<TestAppHarness> pumpTestApp(
   AuthController? authController,
   DoctorRepository? doctorRepository,
   AppointmentRepository? appointmentRepository,
+  QueueRepository? queueRepository,
 }) async {
   useViewport(tester, size);
   if (hindi) {
@@ -76,6 +80,7 @@ Future<TestAppHarness> pumpTestApp(
       authController: controller,
       doctorRepository: doctorRepository,
       appointmentRepository: appointmentRepository,
+      queueRepository: queueRepository,
     ),
   );
   await tester.pumpAndSettle();
@@ -86,6 +91,7 @@ Future<TestAppHarness> pumpTestApp(
     profileService: profiles,
     doctorRepository: doctorRepository,
     appointmentRepository: appointmentRepository,
+    queueRepository: queueRepository,
   );
 }
 

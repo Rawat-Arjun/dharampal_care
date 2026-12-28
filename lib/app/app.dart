@@ -12,6 +12,9 @@ import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/doctors/data/api_doctor_service.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/doctors/data/unconfigured_doctor_service.dart';
+import 'package:dharampal_care/features/queue/data/api_queue_service.dart';
+import 'package:dharampal_care/features/queue/data/queue_repository.dart';
+import 'package:dharampal_care/features/queue/data/unconfigured_queue_service.dart';
 import 'package:flutter/material.dart';
 
 /// Root widget of the Dharampal Care application.
@@ -30,6 +33,7 @@ class DharampalCareApp extends StatefulWidget {
     this.apiClient,
     this.doctorRepository,
     this.appointmentRepository,
+    this.queueRepository,
   });
 
   final LocaleController localeController;
@@ -47,6 +51,10 @@ class DharampalCareApp extends StatefulWidget {
   /// repository is created from [apiClient], or a fail-closed fallback is used.
   final AppointmentRepository? appointmentRepository;
 
+  /// Repository for the patient's live queue. When omitted, an API-backed
+  /// repository is created from [apiClient], or a fail-closed fallback is used.
+  final QueueRepository? queueRepository;
+
   @override
   State<DharampalCareApp> createState() => _DharampalCareAppState();
 }
@@ -56,12 +64,14 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
   late AuthStatus _lastStatus;
   late DoctorRepository _doctorRepository;
   late AppointmentRepository _appointmentRepository;
+  late QueueRepository _queueRepository;
 
   @override
   void initState() {
     super.initState();
     _doctorRepository = _resolveDoctorRepository();
     _appointmentRepository = _resolveAppointmentRepository();
+    _queueRepository = _resolveQueueRepository();
     _lastStatus = widget.authController.status;
     widget.authController.addListener(_onAuthStateChanged);
     unawaited(widget.authController.initialize());
@@ -93,6 +103,18 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
     );
   }
 
+  QueueRepository _resolveQueueRepository() {
+    final QueueRepository? explicit = widget.queueRepository;
+    if (explicit != null) {
+      return explicit;
+    }
+    final ApiClient? apiClient = widget.apiClient;
+    if (apiClient != null) {
+      return QueueRepository(service: ApiQueueService(apiClient));
+    }
+    return QueueRepository(service: const UnconfiguredQueueService());
+  }
+
   @override
   void didUpdateWidget(covariant DharampalCareApp oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -103,6 +125,10 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
     if (oldWidget.apiClient != widget.apiClient ||
         oldWidget.appointmentRepository != widget.appointmentRepository) {
       _appointmentRepository = _resolveAppointmentRepository();
+    }
+    if (oldWidget.apiClient != widget.apiClient ||
+        oldWidget.queueRepository != widget.queueRepository) {
+      _queueRepository = _resolveQueueRepository();
     }
     if (oldWidget.authController != widget.authController) {
       oldWidget.authController.removeListener(_onAuthStateChanged);
@@ -175,6 +201,7 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
             authController: widget.authController,
             doctorRepository: _doctorRepository,
             appointmentRepository: _appointmentRepository,
+            queueRepository: _queueRepository,
           ),
         );
       },

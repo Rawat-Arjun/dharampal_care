@@ -37,8 +37,8 @@ import 'package:flutter/material.dart';
 /// doctor sections load independently through existing repositories and
 /// controllers, so one failing section does not hide the rest of the page.
 ///
-/// The queue feature does not expose any queue data yet, so the dashboard only
-/// links to the Queue tab and does not invent a queue summary.
+/// The live queue is loaded on the dedicated Queue screen, so the dashboard
+/// only links to the Queue tab and does not duplicate queue loading here.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,

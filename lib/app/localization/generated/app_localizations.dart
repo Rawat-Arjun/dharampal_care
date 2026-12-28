@@ -242,6 +242,222 @@ abstract class AppLocalizations {
   /// **'Your queue number and status will appear here.'**
   String get queuePlaceholder;
 
+  /// Heading at the top of the live queue screen above the patient's active tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Your live queue'**
+  String get queueHeading;
+
+  /// Supporting text under the live queue heading explaining what the screen shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your token, position and estimated wait.'**
+  String get queueSubtitle;
+
+  /// Loading message shown while the patient's active queue and status are fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your queue status...'**
+  String get queueLoadingMessage;
+
+  /// Title shown when the patient has no active queue token.
+  ///
+  /// In en, this message translates to:
+  /// **'No active queue'**
+  String get queueEmptyTitle;
+
+  /// Supporting text shown when the patient has no active queue token.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have an active queue token right now. When hospital staff add you to a queue, your token will appear here.'**
+  String get queueEmptyMessage;
+
+  /// Button label that manually refreshes the patient's live queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh queue'**
+  String get queueRefreshAction;
+
+  /// Title shown when the patient's queue could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your queue'**
+  String get queueErrorTitle;
+
+  /// Queue error explaining that no backend queue service is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'The queue service is not connected yet. Please try again later or contact the hospital.'**
+  String get queueErrorBackendNotConfigured;
+
+  /// Queue error shown for network failures.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the hospital service. Check your internet connection and try again.'**
+  String get queueErrorNetwork;
+
+  /// Queue error shown when the backend rejects a queue request as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service could not complete the queue request. Please try again.'**
+  String get queueErrorValidation;
+
+  /// Queue error shown when the signed-in patient cannot access the queue entry.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to this queue entry.'**
+  String get queueErrorForbidden;
+
+  /// Queue list error shown when the patient profile is missing on the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your patient profile. Please sign out and sign in again.'**
+  String get queueErrorProfileNotFound;
+
+  /// Queue status error shown when the queue entry is missing on the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'This queue entry could not be found. Refresh to see your latest queue status.'**
+  String get queueErrorNotFound;
+
+  /// Queue error shown for backend server failures.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service is having trouble right now. Please try again in a moment.'**
+  String get queueErrorServer;
+
+  /// Queue error shown when a queue response cannot be validated.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service returned an unexpected response. Please try again or contact the hospital.'**
+  String get queueErrorInvalidResponse;
+
+  /// Generic queue error shown for unexpected failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while loading your queue. Please try again.'**
+  String get queueErrorUnknown;
+
+  /// Patient's queue token number shown prominently on a queue card.
+  ///
+  /// In en, this message translates to:
+  /// **'Token {number}'**
+  String queueTokenValue(int number);
+
+  /// Label for the patient's current 1-based position in the active queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue position'**
+  String get queuePositionLabel;
+
+  /// Patient's current position in the active queue returned by the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Position {position}'**
+  String queuePositionValue(int position);
+
+  /// Message shown for an active queue entry when the backend returns a null position.
+  ///
+  /// In en, this message translates to:
+  /// **'Position not available right now.'**
+  String get queuePositionUnavailable;
+
+  /// Label for the backend-estimated waiting time in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated waiting time'**
+  String get queueEstimatedWaitLabel;
+
+  /// Estimated waiting time value formatted in minutes as returned by the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String queueEstimatedWaitValue(int minutes);
+
+  /// Label for the queue entry priority returned by the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get queuePriorityLabel;
+
+  /// Display label for the normal queue priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get queuePriorityNormal;
+
+  /// Display label for the emergency queue priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get queuePriorityEmergency;
+
+  /// Label for the queue date returned by the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue date'**
+  String get queueDateLabel;
+
+  /// Display label for the waiting queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get queueStatusWaiting;
+
+  /// Display label for the called queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Called'**
+  String get queueStatusCalled;
+
+  /// Display label for the serving queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Now serving'**
+  String get queueStatusServing;
+
+  /// Display label for the completed queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get queueStatusCompleted;
+
+  /// Display label for the skipped queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get queueStatusSkipped;
+
+  /// Display label for the cancelled queue status.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get queueStatusCancelled;
+
+  /// Heading above a finished queue entry that the backend reports as completed, skipped or cancelled after a refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent queue status'**
+  String get queueRecentStatusHeading;
+
+  /// Patient-facing explanation shown when a queue entry is completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit for this token is complete.'**
+  String get queueTerminalCompletedMessage;
+
+  /// Patient-facing explanation shown when a queue entry is skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'This token was skipped in the queue.'**
+  String get queueTerminalSkippedMessage;
+
+  /// Patient-facing explanation shown when a queue entry is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This queue token was cancelled.'**
+  String get queueTerminalCancelledMessage;
+
   /// Title shown in the app bar and placeholder content for the appointments screen.
   ///
   /// In en, this message translates to:

@@ -54,6 +54,92 @@ void main() {
         en.queuePlaceholder,
         'Your queue number and status will appear here.',
       );
+      expect(en.queueHeading, 'Your live queue');
+      expect(
+        en.queueSubtitle,
+        'Track your token, position and estimated wait.',
+      );
+      expect(en.queueLoadingMessage, 'Loading your queue status...');
+      expect(en.queueEmptyTitle, 'No active queue');
+      expect(
+        en.queueEmptyMessage,
+        'You do not have an active queue token right now. When hospital staff '
+        'add you to a queue, your token will appear here.',
+      );
+      expect(en.queueRefreshAction, 'Refresh queue');
+      expect(en.queueErrorTitle, "We couldn't load your queue");
+      expect(
+        en.queueErrorBackendNotConfigured,
+        'The queue service is not connected yet. Please try again later or '
+        'contact the hospital.',
+      );
+      expect(
+        en.queueErrorNetwork,
+        "We couldn't reach the hospital service. Check your internet "
+        'connection and try again.',
+      );
+      expect(
+        en.queueErrorValidation,
+        'The hospital service could not complete the queue request. Please try '
+        'again.',
+      );
+      expect(
+        en.queueErrorForbidden,
+        'You do not have access to this queue entry.',
+      );
+      expect(
+        en.queueErrorProfileNotFound,
+        "We couldn't find your patient profile. Please sign out and sign in "
+        'again.',
+      );
+      expect(
+        en.queueErrorNotFound,
+        'This queue entry could not be found. Refresh to see your latest queue '
+        'status.',
+      );
+      expect(
+        en.queueErrorServer,
+        'The hospital service is having trouble right now. Please try again in '
+        'a moment.',
+      );
+      expect(
+        en.queueErrorInvalidResponse,
+        'The hospital service returned an unexpected response. Please try '
+        'again or contact the hospital.',
+      );
+      expect(
+        en.queueErrorUnknown,
+        'Something went wrong while loading your queue. Please try again.',
+      );
+      expect(en.queueTokenValue(5), 'Token 5');
+      expect(en.queuePositionLabel, 'Queue position');
+      expect(en.queuePositionValue(3), 'Position 3');
+      expect(en.queuePositionUnavailable, 'Position not available right now.');
+      expect(en.queueEstimatedWaitLabel, 'Estimated waiting time');
+      expect(en.queueEstimatedWaitValue(20), '20 min');
+      expect(en.queuePriorityLabel, 'Priority');
+      expect(en.queuePriorityNormal, 'Normal');
+      expect(en.queuePriorityEmergency, 'Emergency');
+      expect(en.queueDateLabel, 'Queue date');
+      expect(en.queueStatusWaiting, 'Waiting');
+      expect(en.queueStatusCalled, 'Called');
+      expect(en.queueStatusServing, 'Now serving');
+      expect(en.queueStatusCompleted, 'Completed');
+      expect(en.queueStatusSkipped, 'Skipped');
+      expect(en.queueStatusCancelled, 'Cancelled');
+      expect(en.queueRecentStatusHeading, 'Recent queue status');
+      expect(
+        en.queueTerminalCompletedMessage,
+        'Your visit for this token is complete.',
+      );
+      expect(
+        en.queueTerminalSkippedMessage,
+        'This token was skipped in the queue.',
+      );
+      expect(
+        en.queueTerminalCancelledMessage,
+        'This queue token was cancelled.',
+      );
       expect(en.appointmentsTitle, 'Appointments');
       expect(en.appointmentsPlaceholder, 'Your appointments will appear here.');
       expect(en.recordsTitle, 'Records');
@@ -259,6 +345,87 @@ void main() {
       expect(hi.navProfile, 'प्रोफ़ाइल');
       expect(hi.queueTitle, 'मेरी कतार');
       expect(hi.queuePlaceholder, 'आपकी कतार की जानकारी यहाँ दिखाई देगी।');
+      expect(hi.queueHeading, 'आपकी लाइव कतार');
+      expect(
+        hi.queueSubtitle,
+        'अपना टोकन, कतार में स्थान और अनुमानित प्रतीक्षा समय देखें।',
+      );
+      expect(hi.queueLoadingMessage, 'आपकी कतार की स्थिति लोड हो रही है...');
+      expect(hi.queueEmptyTitle, 'कोई सक्रिय कतार नहीं');
+      expect(
+        hi.queueEmptyMessage,
+        'अभी आपका कोई सक्रिय क्यू टोकन नहीं है। जब अस्पताल का स्टाफ आपको '
+        'कतार में जोड़ेगा, तो आपका टोकन यहाँ दिखाई देगा।',
+      );
+      expect(hi.queueRefreshAction, 'कतार रीफ़्रेश करें');
+      expect(hi.queueErrorTitle, 'हम आपकी कतार लोड नहीं कर सके');
+      expect(
+        hi.queueErrorBackendNotConfigured,
+        'कतार सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या अस्पताल '
+        'से संपर्क करें।',
+      );
+      expect(
+        hi.queueErrorNetwork,
+        'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और '
+        'फिर कोशिश करें।',
+      );
+      expect(
+        hi.queueErrorValidation,
+        'अस्पताल सेवा कतार अनुरोध पूरा नहीं कर सकी। कृपया फिर कोशिश करें।',
+      );
+      expect(
+        hi.queueErrorForbidden,
+        'आपको इस कतार प्रविष्टि का एक्सेस नहीं है।',
+      );
+      expect(
+        hi.queueErrorProfileNotFound,
+        'हमें आपकी मरीज़ प्रोफ़ाइल नहीं मिली। कृपया साइन आउट करके फिर से '
+        'लॉगिन करें।',
+      );
+      expect(
+        hi.queueErrorNotFound,
+        'यह कतार प्रविष्टि नहीं मिली। अपनी नवीनतम कतार स्थिति देखने के लिए '
+        'रीफ़्रेश करें।',
+      );
+      expect(
+        hi.queueErrorServer,
+        'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+      );
+      expect(
+        hi.queueErrorInvalidResponse,
+        'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या '
+        'अस्पताल से संपर्क करें।',
+      );
+      expect(
+        hi.queueErrorUnknown,
+        'कतार लोड करते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।',
+      );
+      expect(hi.queueTokenValue(5), 'टोकन 5');
+      expect(hi.queuePositionLabel, 'कतार में स्थान');
+      expect(hi.queuePositionValue(3), 'स्थान 3');
+      expect(hi.queuePositionUnavailable, 'स्थान अभी उपलब्ध नहीं है।');
+      expect(hi.queueEstimatedWaitLabel, 'अनुमानित प्रतीक्षा समय');
+      expect(hi.queueEstimatedWaitValue(20), '20 मिनट');
+      expect(hi.queuePriorityLabel, 'प्राथमिकता');
+      expect(hi.queuePriorityNormal, 'सामान्य');
+      expect(hi.queuePriorityEmergency, 'आपातकाल');
+      expect(hi.queueDateLabel, 'कतार की तारीख');
+      expect(hi.queueStatusWaiting, 'प्रतीक्षा में');
+      expect(hi.queueStatusCalled, 'बुलाया गया');
+      expect(hi.queueStatusServing, 'अभी सेवा में');
+      expect(hi.queueStatusCompleted, 'पूरा हुआ');
+      expect(hi.queueStatusSkipped, 'छोड़ दिया गया');
+      expect(hi.queueStatusCancelled, 'रद्द किया गया');
+      expect(hi.queueRecentStatusHeading, 'हाल की कतार स्थिति');
+      expect(
+        hi.queueTerminalCompletedMessage,
+        'इस टोकन के लिए आपकी विज़िट पूरी हो गई है।',
+      );
+      expect(hi.queueTerminalSkippedMessage, 'कतार में यह टोकन छोड़ दिया गया।');
+      expect(
+        hi.queueTerminalCancelledMessage,
+        'यह कतार टोकन रद्द कर दिया गया।',
+      );
       expect(hi.appointmentsTitle, 'अपॉइंटमेंट');
       expect(hi.appointmentsPlaceholder, 'आपके अपॉइंटमेंट यहाँ दिखाई देंगे।');
       expect(hi.recordsTitle, 'रिकॉर्ड');

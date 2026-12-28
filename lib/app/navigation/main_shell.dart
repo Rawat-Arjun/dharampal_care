@@ -7,6 +7,7 @@ import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
+import 'package:dharampal_care/features/queue/data/queue_repository.dart';
 import 'package:dharampal_care/features/queue/presentation/screens/queue_screen.dart';
 import 'package:dharampal_care/features/records/presentation/screens/records_screen.dart';
 import 'package:flutter/material.dart';
@@ -27,12 +28,14 @@ class MainShell extends StatefulWidget {
     required this.authController,
     this.doctorRepository,
     this.appointmentRepository,
+    this.queueRepository,
   });
 
   final LocaleController localeController;
   final AuthController authController;
   final DoctorRepository? doctorRepository;
   final AppointmentRepository? appointmentRepository;
+  final QueueRepository? queueRepository;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -73,6 +76,12 @@ class _MainShellState extends State<MainShell> {
         AppDestination.appointments,
       );
     }
+    if (oldWidget.queueRepository != widget.queueRepository &&
+        _screens[AppDestination.queue.index] != null) {
+      _screens[AppDestination.queue.index] = _createScreen(
+        AppDestination.queue,
+      );
+    }
     if (oldWidget.authController != widget.authController &&
         _screens[AppDestination.profile.index] != null) {
       _screens[AppDestination.profile.index] = _createScreen(
@@ -92,7 +101,9 @@ class _MainShellState extends State<MainShell> {
         doctorRepository: widget.doctorRepository,
         appointmentRepository: widget.appointmentRepository,
       ),
-      AppDestination.queue => const QueueScreen(),
+      AppDestination.queue => QueueScreen(
+        queueRepository: widget.queueRepository,
+      ),
       AppDestination.appointments => AppointmentsScreen(
         appointmentRepository: widget.appointmentRepository,
         doctorRepository: widget.doctorRepository,

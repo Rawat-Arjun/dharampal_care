@@ -102,6 +102,168 @@
   "@queuePlaceholder": {
     "description": "Temporary message on the queue screen explaining what will appear there."
   },
+  "queueHeading": "Your live queue",
+  "@queueHeading": {
+    "description": "Heading at the top of the live queue screen above the patient's active tokens."
+  },
+  "queueSubtitle": "Track your token, position and estimated wait.",
+  "@queueSubtitle": {
+    "description": "Supporting text under the live queue heading explaining what the screen shows."
+  },
+  "queueLoadingMessage": "Loading your queue status...",
+  "@queueLoadingMessage": {
+    "description": "Loading message shown while the patient's active queue and status are fetched."
+  },
+  "queueEmptyTitle": "No active queue",
+  "@queueEmptyTitle": {
+    "description": "Title shown when the patient has no active queue token."
+  },
+  "queueEmptyMessage": "You do not have an active queue token right now. When hospital staff add you to a queue, your token will appear here.",
+  "@queueEmptyMessage": {
+    "description": "Supporting text shown when the patient has no active queue token."
+  },
+  "queueRefreshAction": "Refresh queue",
+  "@queueRefreshAction": {
+    "description": "Button label that manually refreshes the patient's live queue status."
+  },
+  "queueErrorTitle": "We couldn't load your queue",
+  "@queueErrorTitle": {
+    "description": "Title shown when the patient's queue could not be loaded."
+  },
+  "queueErrorBackendNotConfigured": "The queue service is not connected yet. Please try again later or contact the hospital.",
+  "@queueErrorBackendNotConfigured": {
+    "description": "Queue error explaining that no backend queue service is configured."
+  },
+  "queueErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@queueErrorNetwork": {
+    "description": "Queue error shown for network failures."
+  },
+  "queueErrorValidation": "The hospital service could not complete the queue request. Please try again.",
+  "@queueErrorValidation": {
+    "description": "Queue error shown when the backend rejects a queue request as invalid."
+  },
+  "queueErrorForbidden": "You do not have access to this queue entry.",
+  "@queueErrorForbidden": {
+    "description": "Queue error shown when the signed-in patient cannot access the queue entry."
+  },
+  "queueErrorProfileNotFound": "We couldn't find your patient profile. Please sign out and sign in again.",
+  "@queueErrorProfileNotFound": {
+    "description": "Queue list error shown when the patient profile is missing on the backend."
+  },
+  "queueErrorNotFound": "This queue entry could not be found. Refresh to see your latest queue status.",
+  "@queueErrorNotFound": {
+    "description": "Queue status error shown when the queue entry is missing on the backend."
+  },
+  "queueErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@queueErrorServer": {
+    "description": "Queue error shown for backend server failures."
+  },
+  "queueErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@queueErrorInvalidResponse": {
+    "description": "Queue error shown when a queue response cannot be validated."
+  },
+  "queueErrorUnknown": "Something went wrong while loading your queue. Please try again.",
+  "@queueErrorUnknown": {
+    "description": "Generic queue error shown for unexpected failures."
+  },
+  "queueTokenValue": "Token {number}",
+  "@queueTokenValue": {
+    "description": "Patient's queue token number shown prominently on a queue card.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "queuePositionLabel": "Queue position",
+  "@queuePositionLabel": {
+    "description": "Label for the patient's current 1-based position in the active queue."
+  },
+  "queuePositionValue": "Position {position}",
+  "@queuePositionValue": {
+    "description": "Patient's current position in the active queue returned by the backend.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "queuePositionUnavailable": "Position not available right now.",
+  "@queuePositionUnavailable": {
+    "description": "Message shown for an active queue entry when the backend returns a null position."
+  },
+  "queueEstimatedWaitLabel": "Estimated waiting time",
+  "@queueEstimatedWaitLabel": {
+    "description": "Label for the backend-estimated waiting time in minutes."
+  },
+  "queueEstimatedWaitValue": "{minutes} min",
+  "@queueEstimatedWaitValue": {
+    "description": "Estimated waiting time value formatted in minutes as returned by the backend.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "queuePriorityLabel": "Priority",
+  "@queuePriorityLabel": {
+    "description": "Label for the queue entry priority returned by the backend."
+  },
+  "queuePriorityNormal": "Normal",
+  "@queuePriorityNormal": {
+    "description": "Display label for the normal queue priority."
+  },
+  "queuePriorityEmergency": "Emergency",
+  "@queuePriorityEmergency": {
+    "description": "Display label for the emergency queue priority."
+  },
+  "queueDateLabel": "Queue date",
+  "@queueDateLabel": {
+    "description": "Label for the queue date returned by the backend."
+  },
+  "queueStatusWaiting": "Waiting",
+  "@queueStatusWaiting": {
+    "description": "Display label for the waiting queue status."
+  },
+  "queueStatusCalled": "Called",
+  "@queueStatusCalled": {
+    "description": "Display label for the called queue status."
+  },
+  "queueStatusServing": "Now serving",
+  "@queueStatusServing": {
+    "description": "Display label for the serving queue status."
+  },
+  "queueStatusCompleted": "Completed",
+  "@queueStatusCompleted": {
+    "description": "Display label for the completed queue status."
+  },
+  "queueStatusSkipped": "Skipped",
+  "@queueStatusSkipped": {
+    "description": "Display label for the skipped queue status."
+  },
+  "queueStatusCancelled": "Cancelled",
+  "@queueStatusCancelled": {
+    "description": "Display label for the cancelled queue status."
+  },
+  "queueRecentStatusHeading": "Recent queue status",
+  "@queueRecentStatusHeading": {
+    "description": "Heading above a finished queue entry that the backend reports as completed, skipped or cancelled after a refresh."
+  },
+  "queueTerminalCompletedMessage": "Your visit for this token is complete.",
+  "@queueTerminalCompletedMessage": {
+    "description": "Patient-facing explanation shown when a queue entry is completed."
+  },
+  "queueTerminalSkippedMessage": "This token was skipped in the queue.",
+  "@queueTerminalSkippedMessage": {
+    "description": "Patient-facing explanation shown when a queue entry is skipped."
+  },
+  "queueTerminalCancelledMessage": "This queue token was cancelled.",
+  "@queueTerminalCancelledMessage": {
+    "description": "Patient-facing explanation shown when a queue entry is cancelled."
+  },
   "appointmentsTitle": "Appointments",
   "@appointmentsTitle": {
     "description": "Title shown in the app bar and placeholder content for the appointments screen."

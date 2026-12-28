@@ -12,6 +12,8 @@ import 'package:dharampal_care/features/auth/domain/auth_user.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
+import 'package:dharampal_care/features/queue/data/queue_repository.dart';
+import 'package:dharampal_care/features/queue/domain/queue_entry.dart';
 import 'package:dharampal_care/features/queue/presentation/screens/queue_screen.dart';
 import 'package:dharampal_care/features/records/presentation/screens/records_screen.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/appointments/fakes.dart';
 import '../../features/auth/fakes.dart';
 import '../../features/doctors/fakes.dart';
+import '../../features/queue/fakes.dart';
 
 void _useViewport(WidgetTester tester, Size logicalSize) {
   tester.view.physicalSize = logicalSize * 3;
@@ -66,6 +69,12 @@ DoctorRepository _doctorRepository() {
 AppointmentRepository _appointmentRepository() {
   return AppointmentRepository(
     service: FakeAppointmentService(appointments: <Appointment>[]),
+  );
+}
+
+QueueRepository _queueRepository() {
+  return QueueRepository(
+    service: FakeQueueService(queueEntries: <QueueEntry>[]),
   );
 }
 
@@ -121,6 +130,7 @@ class _ShellHarness extends StatelessWidget {
             authController: authController,
             doctorRepository: doctorRepository,
             appointmentRepository: appointmentRepository,
+            queueRepository: _queueRepository(),
           ),
         );
       },
@@ -236,7 +246,8 @@ void main() {
         1,
         'My Queue',
         'My Queue',
-        'Your queue number and status will appear here.',
+        'You do not have an active queue token right now. When hospital '
+            'staff add you to a queue, your token will appear here.',
         QueueScreen,
       );
       expect(_navIcon(Icons.people), findsOneWidget);
@@ -508,7 +519,8 @@ void main() {
             (
               'मेरी कतार',
               'मेरी कतार',
-              'आपकी कतार की जानकारी यहाँ दिखाई देगी।',
+              'अभी आपका कोई सक्रिय क्यू टोकन नहीं है। जब अस्पताल का स्टाफ '
+                  'आपको कतार में जोड़ेगा, तो आपका टोकन यहाँ दिखाई देगा।',
               QueueScreen,
             ),
             (

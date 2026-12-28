@@ -86,6 +86,132 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your queue number and status will appear here.';
 
   @override
+  String get queueHeading => 'Your live queue';
+
+  @override
+  String get queueSubtitle => 'Track your token, position and estimated wait.';
+
+  @override
+  String get queueLoadingMessage => 'Loading your queue status...';
+
+  @override
+  String get queueEmptyTitle => 'No active queue';
+
+  @override
+  String get queueEmptyMessage =>
+      'You do not have an active queue token right now. When hospital staff add you to a queue, your token will appear here.';
+
+  @override
+  String get queueRefreshAction => 'Refresh queue';
+
+  @override
+  String get queueErrorTitle => 'We couldn\'t load your queue';
+
+  @override
+  String get queueErrorBackendNotConfigured =>
+      'The queue service is not connected yet. Please try again later or contact the hospital.';
+
+  @override
+  String get queueErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get queueErrorValidation =>
+      'The hospital service could not complete the queue request. Please try again.';
+
+  @override
+  String get queueErrorForbidden =>
+      'You do not have access to this queue entry.';
+
+  @override
+  String get queueErrorProfileNotFound =>
+      'We couldn\'t find your patient profile. Please sign out and sign in again.';
+
+  @override
+  String get queueErrorNotFound =>
+      'This queue entry could not be found. Refresh to see your latest queue status.';
+
+  @override
+  String get queueErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get queueErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get queueErrorUnknown =>
+      'Something went wrong while loading your queue. Please try again.';
+
+  @override
+  String queueTokenValue(int number) {
+    return 'Token $number';
+  }
+
+  @override
+  String get queuePositionLabel => 'Queue position';
+
+  @override
+  String queuePositionValue(int position) {
+    return 'Position $position';
+  }
+
+  @override
+  String get queuePositionUnavailable => 'Position not available right now.';
+
+  @override
+  String get queueEstimatedWaitLabel => 'Estimated waiting time';
+
+  @override
+  String queueEstimatedWaitValue(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get queuePriorityLabel => 'Priority';
+
+  @override
+  String get queuePriorityNormal => 'Normal';
+
+  @override
+  String get queuePriorityEmergency => 'Emergency';
+
+  @override
+  String get queueDateLabel => 'Queue date';
+
+  @override
+  String get queueStatusWaiting => 'Waiting';
+
+  @override
+  String get queueStatusCalled => 'Called';
+
+  @override
+  String get queueStatusServing => 'Now serving';
+
+  @override
+  String get queueStatusCompleted => 'Completed';
+
+  @override
+  String get queueStatusSkipped => 'Skipped';
+
+  @override
+  String get queueStatusCancelled => 'Cancelled';
+
+  @override
+  String get queueRecentStatusHeading => 'Recent queue status';
+
+  @override
+  String get queueTerminalCompletedMessage =>
+      'Your visit for this token is complete.';
+
+  @override
+  String get queueTerminalSkippedMessage =>
+      'This token was skipped in the queue.';
+
+  @override
+  String get queueTerminalCancelledMessage => 'This queue token was cancelled.';
+
+  @override
   String get appointmentsTitle => 'Appointments';
 
   @override

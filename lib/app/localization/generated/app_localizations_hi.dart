@@ -84,6 +84,131 @@ class AppLocalizationsHi extends AppLocalizations {
   String get queuePlaceholder => 'आपकी कतार की जानकारी यहाँ दिखाई देगी।';
 
   @override
+  String get queueHeading => 'आपकी लाइव कतार';
+
+  @override
+  String get queueSubtitle =>
+      'अपना टोकन, कतार में स्थान और अनुमानित प्रतीक्षा समय देखें।';
+
+  @override
+  String get queueLoadingMessage => 'आपकी कतार की स्थिति लोड हो रही है...';
+
+  @override
+  String get queueEmptyTitle => 'कोई सक्रिय कतार नहीं';
+
+  @override
+  String get queueEmptyMessage =>
+      'अभी आपका कोई सक्रिय क्यू टोकन नहीं है। जब अस्पताल का स्टाफ आपको कतार में जोड़ेगा, तो आपका टोकन यहाँ दिखाई देगा।';
+
+  @override
+  String get queueRefreshAction => 'कतार रीफ़्रेश करें';
+
+  @override
+  String get queueErrorTitle => 'हम आपकी कतार लोड नहीं कर सके';
+
+  @override
+  String get queueErrorBackendNotConfigured =>
+      'कतार सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get queueErrorNetwork =>
+      'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get queueErrorValidation =>
+      'अस्पताल सेवा कतार अनुरोध पूरा नहीं कर सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get queueErrorForbidden => 'आपको इस कतार प्रविष्टि का एक्सेस नहीं है।';
+
+  @override
+  String get queueErrorProfileNotFound =>
+      'हमें आपकी मरीज़ प्रोफ़ाइल नहीं मिली। कृपया साइन आउट करके फिर से लॉगिन करें।';
+
+  @override
+  String get queueErrorNotFound =>
+      'यह कतार प्रविष्टि नहीं मिली। अपनी नवीनतम कतार स्थिति देखने के लिए रीफ़्रेश करें।';
+
+  @override
+  String get queueErrorServer =>
+      'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get queueErrorInvalidResponse =>
+      'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get queueErrorUnknown =>
+      'कतार लोड करते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।';
+
+  @override
+  String queueTokenValue(int number) {
+    return 'टोकन $number';
+  }
+
+  @override
+  String get queuePositionLabel => 'कतार में स्थान';
+
+  @override
+  String queuePositionValue(int position) {
+    return 'स्थान $position';
+  }
+
+  @override
+  String get queuePositionUnavailable => 'स्थान अभी उपलब्ध नहीं है।';
+
+  @override
+  String get queueEstimatedWaitLabel => 'अनुमानित प्रतीक्षा समय';
+
+  @override
+  String queueEstimatedWaitValue(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String get queuePriorityLabel => 'प्राथमिकता';
+
+  @override
+  String get queuePriorityNormal => 'सामान्य';
+
+  @override
+  String get queuePriorityEmergency => 'आपातकाल';
+
+  @override
+  String get queueDateLabel => 'कतार की तारीख';
+
+  @override
+  String get queueStatusWaiting => 'प्रतीक्षा में';
+
+  @override
+  String get queueStatusCalled => 'बुलाया गया';
+
+  @override
+  String get queueStatusServing => 'अभी सेवा में';
+
+  @override
+  String get queueStatusCompleted => 'पूरा हुआ';
+
+  @override
+  String get queueStatusSkipped => 'छोड़ दिया गया';
+
+  @override
+  String get queueStatusCancelled => 'रद्द किया गया';
+
+  @override
+  String get queueRecentStatusHeading => 'हाल की कतार स्थिति';
+
+  @override
+  String get queueTerminalCompletedMessage =>
+      'इस टोकन के लिए आपकी विज़िट पूरी हो गई है।';
+
+  @override
+  String get queueTerminalSkippedMessage => 'कतार में यह टोकन छोड़ दिया गया।';
+
+  @override
+  String get queueTerminalCancelledMessage => 'यह कतार टोकन रद्द कर दिया गया।';
+
+  @override
   String get appointmentsTitle => 'अपॉइंटमेंट';
 
   @override
