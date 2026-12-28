@@ -5,6 +5,9 @@ import 'package:dharampal_care/app/localization/generated/app_localizations.dart
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/core/network/api_client.dart';
+import 'package:dharampal_care/features/appointments/data/api_appointment_service.dart';
+import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
+import 'package:dharampal_care/features/appointments/data/unconfigured_appointment_service.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/doctors/data/api_doctor_service.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
@@ -26,6 +29,7 @@ class DharampalCareApp extends StatefulWidget {
     required this.authController,
     this.apiClient,
     this.doctorRepository,
+    this.appointmentRepository,
   });
 
   final LocaleController localeController;
@@ -39,6 +43,10 @@ class DharampalCareApp extends StatefulWidget {
   /// repository is created from [apiClient], or a fail-closed fallback is used.
   final DoctorRepository? doctorRepository;
 
+  /// Repository for patient appointments. When omitted, an API-backed
+  /// repository is created from [apiClient], or a fail-closed fallback is used.
+  final AppointmentRepository? appointmentRepository;
+
   @override
   State<DharampalCareApp> createState() => _DharampalCareAppState();
 }
@@ -47,11 +55,13 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   late AuthStatus _lastStatus;
   late DoctorRepository _doctorRepository;
+  late AppointmentRepository _appointmentRepository;
 
   @override
   void initState() {
     super.initState();
     _doctorRepository = _resolveDoctorRepository();
+    _appointmentRepository = _resolveAppointmentRepository();
     _lastStatus = widget.authController.status;
     widget.authController.addListener(_onAuthStateChanged);
     unawaited(widget.authController.initialize());
@@ -69,12 +79,30 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
     return const DoctorRepository(service: UnconfiguredDoctorService());
   }
 
+  AppointmentRepository _resolveAppointmentRepository() {
+    final AppointmentRepository? explicit = widget.appointmentRepository;
+    if (explicit != null) {
+      return explicit;
+    }
+    final ApiClient? apiClient = widget.apiClient;
+    if (apiClient != null) {
+      return AppointmentRepository(service: ApiAppointmentService(apiClient));
+    }
+    return AppointmentRepository(
+      service: const UnconfiguredAppointmentService(),
+    );
+  }
+
   @override
   void didUpdateWidget(covariant DharampalCareApp oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.apiClient != widget.apiClient ||
         oldWidget.doctorRepository != widget.doctorRepository) {
       _doctorRepository = _resolveDoctorRepository();
+    }
+    if (oldWidget.apiClient != widget.apiClient ||
+        oldWidget.appointmentRepository != widget.appointmentRepository) {
+      _appointmentRepository = _resolveAppointmentRepository();
     }
     if (oldWidget.authController != widget.authController) {
       oldWidget.authController.removeListener(_onAuthStateChanged);
@@ -146,6 +174,7 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
             localeController: widget.localeController,
             authController: widget.authController,
             doctorRepository: _doctorRepository,
+            appointmentRepository: _appointmentRepository,
           ),
         );
       },

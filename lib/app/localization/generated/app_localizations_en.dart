@@ -563,4 +563,186 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backAction => 'Back';
+
+  @override
+  String get doctorNotAvailableForBooking =>
+      'This doctor is not currently available for booking.';
+
+  @override
+  String get appointmentsHeading => 'My appointments';
+
+  @override
+  String get appointmentsSubtitle =>
+      'Your booked and past appointments at Dharampal Hospital.';
+
+  @override
+  String get appointmentsLoadingMessage => 'Loading appointments...';
+
+  @override
+  String get appointmentsEmptyTitle => 'No appointments yet';
+
+  @override
+  String get appointmentsEmptyMessage =>
+      'Appointments you book will appear here.';
+
+  @override
+  String get appointmentsErrorTitle => 'We couldn\'t load appointments';
+
+  @override
+  String get appointmentsRefreshAction => 'Refresh';
+
+  @override
+  String get appointmentDetailTitle => 'Appointment details';
+
+  @override
+  String get appointmentDetailLoadingMessage =>
+      'Loading appointment details...';
+
+  @override
+  String get appointmentDetailErrorTitle =>
+      'We couldn\'t load appointment details';
+
+  @override
+  String get appointmentNotFoundTitle => 'Appointment not found';
+
+  @override
+  String get appointmentNotFoundMessage =>
+      'This appointment is no longer available. Go back to see your appointments.';
+
+  @override
+  String get appointmentDoctorLabel => 'Doctor';
+
+  @override
+  String get appointmentDateTimeLabel => 'Date and time';
+
+  @override
+  String get appointmentDurationLabel => 'Duration';
+
+  @override
+  String appointmentDurationValue(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get appointmentStatusLabel => 'Status';
+
+  @override
+  String get appointmentStatusBooked => 'Booked';
+
+  @override
+  String get appointmentStatusCancelled => 'Cancelled';
+
+  @override
+  String get appointmentStatusCompleted => 'Completed';
+
+  @override
+  String get appointmentCancelAction => 'Cancel appointment';
+
+  @override
+  String get appointmentCancelConfirmTitle => 'Cancel this appointment?';
+
+  @override
+  String get appointmentCancelConfirmMessage =>
+      'This will cancel your appointment. You can book a new appointment later.';
+
+  @override
+  String get appointmentCancelConfirmKeep => 'Keep appointment';
+
+  @override
+  String get appointmentCancelSuccessMessage => 'Appointment cancelled.';
+
+  @override
+  String get appointmentBookingTitle => 'Book appointment';
+
+  @override
+  String get appointmentBookingHeading => 'Choose a date and time';
+
+  @override
+  String get appointmentBookingSubtitle =>
+      'Select when you would like to consult this doctor.';
+
+  @override
+  String get appointmentDateLabel => 'Date';
+
+  @override
+  String get appointmentDateHint => 'Select a date';
+
+  @override
+  String get appointmentDateRequired => 'Please select a date.';
+
+  @override
+  String get appointmentTimeLabel => 'Time';
+
+  @override
+  String get appointmentTimeHint => 'Select a time';
+
+  @override
+  String get appointmentTimeRequired => 'Please select a time.';
+
+  @override
+  String get appointmentDateTimeFuture =>
+      'Please choose a date and time in the future.';
+
+  @override
+  String get appointmentDatePickerHelp => 'Select appointment date';
+
+  @override
+  String get appointmentTimePickerHelp => 'Select appointment time';
+
+  @override
+  String get appointmentBookingSubmitAction => 'Book appointment';
+
+  @override
+  String get appointmentBookingSuccessTitle => 'Appointment booked';
+
+  @override
+  String get appointmentBookingSuccessMessage =>
+      'Your appointment has been booked.';
+
+  @override
+  String get appointmentBookingDoneAction => 'Done';
+
+  @override
+  String get appointmentErrorBackendNotConfigured =>
+      'The appointment service is not connected yet. Please try again later or contact the hospital.';
+
+  @override
+  String get appointmentErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get appointmentErrorValidation =>
+      'The hospital service could not accept the appointment request. Please check the details and try again.';
+
+  @override
+  String get appointmentErrorConflict =>
+      'The selected doctor or time is no longer available. Please choose again.';
+
+  @override
+  String get appointmentErrorCancelConflict =>
+      'Only booked appointments can be cancelled.';
+
+  @override
+  String get appointmentErrorForbidden =>
+      'You do not have access to this appointment.';
+
+  @override
+  String get appointmentErrorNotFoundList =>
+      'We couldn\'t find your patient profile. Please sign out and sign in again.';
+
+  @override
+  String get appointmentErrorNotFoundBooking =>
+      'The doctor or patient profile could not be found. Please go back and try again.';
+
+  @override
+  String get appointmentErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get appointmentErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get appointmentErrorUnknown =>
+      'Something went wrong while managing appointments. Please try again.';
 }

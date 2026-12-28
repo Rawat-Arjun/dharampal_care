@@ -1087,6 +1087,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get backAction;
+
+  /// Notice shown on an inactive doctor's detail screen instead of the booking button.
+  ///
+  /// In en, this message translates to:
+  /// **'This doctor is not currently available for booking.'**
+  String get doctorNotAvailableForBooking;
+
+  /// Heading above the signed-in patient's appointment list.
+  ///
+  /// In en, this message translates to:
+  /// **'My appointments'**
+  String get appointmentsHeading;
+
+  /// Supporting text above the appointment list.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booked and past appointments at Dharampal Hospital.'**
+  String get appointmentsSubtitle;
+
+  /// Message shown while the patient's appointments are being retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading appointments...'**
+  String get appointmentsLoadingMessage;
+
+  /// Title shown when the patient has no appointments.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments yet'**
+  String get appointmentsEmptyTitle;
+
+  /// Supporting message shown when the patient has no appointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments you book will appear here.'**
+  String get appointmentsEmptyMessage;
+
+  /// Heading shown when the appointment list cannot be retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load appointments'**
+  String get appointmentsErrorTitle;
+
+  /// Button label that reloads the appointment list.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get appointmentsRefreshAction;
+
+  /// App bar title on the appointment detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment details'**
+  String get appointmentDetailTitle;
+
+  /// Message shown while one appointment is being retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading appointment details...'**
+  String get appointmentDetailLoadingMessage;
+
+  /// Heading shown when one appointment cannot be retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load appointment details'**
+  String get appointmentDetailErrorTitle;
+
+  /// Title shown when the requested appointment does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment not found'**
+  String get appointmentNotFoundTitle;
+
+  /// Supporting message shown when the requested appointment does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment is no longer available. Go back to see your appointments.'**
+  String get appointmentNotFoundMessage;
+
+  /// Label for the doctor associated with an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get appointmentDoctorLabel;
+
+  /// Label for the appointment's scheduled date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get appointmentDateTimeLabel;
+
+  /// Label for the appointment's consultation duration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get appointmentDurationLabel;
+
+  /// Formatted appointment duration in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String appointmentDurationValue(int minutes);
+
+  /// Label for the appointment's backend status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get appointmentStatusLabel;
+
+  /// Display label for appointments whose backend status is booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get appointmentStatusBooked;
+
+  /// Display label for appointments whose backend status is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get appointmentStatusCancelled;
+
+  /// Display label for appointments whose backend status is completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get appointmentStatusCompleted;
+
+  /// Button label that starts cancelling a booked appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment'**
+  String get appointmentCancelAction;
+
+  /// Title of the confirmation dialog shown before cancelling an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this appointment?'**
+  String get appointmentCancelConfirmTitle;
+
+  /// Message of the confirmation dialog shown before cancelling an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'This will cancel your appointment. You can book a new appointment later.'**
+  String get appointmentCancelConfirmMessage;
+
+  /// Button label that dismisses the cancellation dialog without cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep appointment'**
+  String get appointmentCancelConfirmKeep;
+
+  /// Confirmation shown after the backend marks an appointment as cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment cancelled.'**
+  String get appointmentCancelSuccessMessage;
+
+  /// App bar title and main action label for booking an appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointment'**
+  String get appointmentBookingTitle;
+
+  /// Heading above the appointment booking date and time fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and time'**
+  String get appointmentBookingHeading;
+
+  /// Supporting text on the appointment booking screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Select when you would like to consult this doctor.'**
+  String get appointmentBookingSubtitle;
+
+  /// Label for the appointment booking date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get appointmentDateLabel;
+
+  /// Hint shown in the empty appointment booking date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date'**
+  String get appointmentDateHint;
+
+  /// Validation message shown when no booking date has been selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a date.'**
+  String get appointmentDateRequired;
+
+  /// Label for the appointment booking time field.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get appointmentTimeLabel;
+
+  /// Hint shown in the empty appointment booking time field.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a time'**
+  String get appointmentTimeHint;
+
+  /// Validation message shown when no booking time has been selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a time.'**
+  String get appointmentTimeRequired;
+
+  /// Validation message shown when the selected booking date and time is not in the future.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a date and time in the future.'**
+  String get appointmentDateTimeFuture;
+
+  /// Help text shown in the appointment date picker dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Select appointment date'**
+  String get appointmentDatePickerHelp;
+
+  /// Help text shown in the appointment time picker dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Select appointment time'**
+  String get appointmentTimePickerHelp;
+
+  /// Button label that submits the appointment booking request.
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointment'**
+  String get appointmentBookingSubmitAction;
+
+  /// Heading shown after an appointment is booked successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment booked'**
+  String get appointmentBookingSuccessTitle;
+
+  /// Supporting message shown after an appointment is booked successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment has been booked.'**
+  String get appointmentBookingSuccessMessage;
+
+  /// Button label that closes the booking confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get appointmentBookingDoneAction;
+
+  /// Appointment error explaining that no backend appointment service is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'The appointment service is not connected yet. Please try again later or contact the hospital.'**
+  String get appointmentErrorBackendNotConfigured;
+
+  /// Appointment error shown for network failures.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the hospital service. Check your internet connection and try again.'**
+  String get appointmentErrorNetwork;
+
+  /// Appointment error shown when the backend rejects an appointment request as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service could not accept the appointment request. Please check the details and try again.'**
+  String get appointmentErrorValidation;
+
+  /// Appointment error shown when booking conflicts with the doctor's availability or an existing booking.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected doctor or time is no longer available. Please choose again.'**
+  String get appointmentErrorConflict;
+
+  /// Appointment error shown when cancellation is rejected because the appointment is not booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only booked appointments can be cancelled.'**
+  String get appointmentErrorCancelConflict;
+
+  /// Appointment error shown when the signed-in patient cannot access the appointment.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to this appointment.'**
+  String get appointmentErrorForbidden;
+
+  /// Appointment list error shown when the patient profile is missing on the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your patient profile. Please sign out and sign in again.'**
+  String get appointmentErrorNotFoundList;
+
+  /// Booking error shown when the doctor or patient profile is missing on the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor or patient profile could not be found. Please go back and try again.'**
+  String get appointmentErrorNotFoundBooking;
+
+  /// Appointment error shown for backend server failures.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service is having trouble right now. Please try again in a moment.'**
+  String get appointmentErrorServer;
+
+  /// Appointment error shown when an appointment response cannot be validated.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service returned an unexpected response. Please try again or contact the hospital.'**
+  String get appointmentErrorInvalidResponse;
+
+  /// Generic appointment error shown for unexpected failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while managing appointments. Please try again.'**
+  String get appointmentErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

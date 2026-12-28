@@ -7,6 +7,8 @@ import 'package:dharampal_care/app/theme/app_spacing.dart';
 import 'package:dharampal_care/core/widgets/app_button.dart';
 import 'package:dharampal_care/core/widgets/app_status_view.dart';
 import 'package:dharampal_care/core/widgets/language_selector.dart';
+import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
+import 'package:dharampal_care/features/appointments/data/unconfigured_appointment_service.dart';
 import 'package:dharampal_care/features/doctors/application/doctor_list_controller.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/doctors/data/unconfigured_doctor_service.dart';
@@ -25,21 +27,28 @@ class HomeScreen extends StatefulWidget {
     super.key,
     required this.localeController,
     this.doctorRepository,
+    this.appointmentRepository,
   });
 
   final LocaleController localeController;
   final DoctorRepository? doctorRepository;
+  final AppointmentRepository? appointmentRepository;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  late final AppointmentRepository _fallbackAppointmentRepository =
+      AppointmentRepository(service: const UnconfiguredAppointmentService());
   late DoctorListController _controller;
 
   DoctorRepository get _repository =>
       widget.doctorRepository ??
       const DoctorRepository(service: UnconfiguredDoctorService());
+
+  AppointmentRepository get _appointmentRepository =>
+      widget.appointmentRepository ?? _fallbackAppointmentRepository;
 
   @override
   void initState() {
@@ -74,6 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (BuildContext context) => DoctorDetailScreen(
             doctorId: doctor.id,
             doctorRepository: _repository,
+            appointmentRepository: _appointmentRepository,
           ),
         ),
       ),

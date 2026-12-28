@@ -3,6 +3,8 @@ import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/core/config/app_config.dart';
 import 'package:dharampal_care/core/network/api_client.dart';
 import 'package:dharampal_care/core/network/auth_token_provider.dart';
+import 'package:dharampal_care/features/appointments/data/api_appointment_service.dart';
+import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/data/api_patient_profile_service.dart';
 import 'package:dharampal_care/features/auth/data/firebase_bootstrap.dart';
@@ -30,6 +32,9 @@ Future<void> main() async {
   final DoctorRepository doctorRepository = DoctorRepository(
     service: ApiDoctorService(apiClient),
   );
+  final AppointmentRepository appointmentRepository = AppointmentRepository(
+    service: ApiAppointmentService(apiClient),
+  );
 
   runApp(
     DharampalCareApp(
@@ -37,6 +42,7 @@ Future<void> main() async {
       authController: authController,
       apiClient: apiClient,
       doctorRepository: doctorRepository,
+      appointmentRepository: appointmentRepository,
     ),
   );
 }

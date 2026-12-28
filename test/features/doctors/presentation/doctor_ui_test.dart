@@ -319,8 +319,8 @@ void main() {
       expect(find.text('20 minutes'), findsOneWidget);
       expect(find.text('Availability'), findsOneWidget);
       expect(find.text('Active'), findsNWidgets(2));
-      expect(find.textContaining('Book'), findsNothing);
-      expect(find.textContaining('appointment'), findsNothing);
+      expect(find.byKey(const Key('bookAppointmentButton')), findsOneWidget);
+      expect(find.text('Book appointment'), findsOneWidget);
 
       await tapFinder(tester, find.byType(BackButton));
 
@@ -400,6 +400,40 @@ void main() {
       expect(find.byType(DoctorDetailScreen), findsNothing);
       expect(find.byKey(const Key('doctorsListView')), findsOneWidget);
       expect(service.listCallCount, 1);
+    });
+
+    testWidgets('inactive doctor shows notice instead of booking button', (
+      WidgetTester tester,
+    ) async {
+      final Doctor inactiveDoctor = _inactiveDoctor();
+      final FakeDoctorService service = FakeDoctorService(
+        doctors: <Doctor>[inactiveDoctor],
+        details: <String, Doctor>{_inactiveDoctorId: inactiveDoctor},
+      );
+      final LocaleController localeController = await loadController();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          locale: localeController.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: DoctorDetailScreen(
+            doctorId: _inactiveDoctorId,
+            doctorRepository: DoctorRepository(service: service),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('doctorDetailsCard')), findsOneWidget);
+      expect(find.text('Dr. Neha Verma'), findsOneWidget);
+      expect(find.byKey(const Key('bookAppointmentButton')), findsNothing);
+      expect(find.byKey(const Key('doctorUnavailableNotice')), findsOneWidget);
+      expect(
+        find.text('This doctor is not currently available for booking.'),
+        findsOneWidget,
+      );
+      expectNoException(tester);
     });
   });
 }

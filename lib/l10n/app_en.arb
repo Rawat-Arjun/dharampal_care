@@ -695,5 +695,223 @@
   "backAction": "Back",
   "@backAction": {
     "description": "Button label that returns to the previous screen."
+  },
+  "doctorNotAvailableForBooking": "This doctor is not currently available for booking.",
+  "@doctorNotAvailableForBooking": {
+    "description": "Notice shown on an inactive doctor's detail screen instead of the booking button."
+  },
+  "appointmentsHeading": "My appointments",
+  "@appointmentsHeading": {
+    "description": "Heading above the signed-in patient's appointment list."
+  },
+  "appointmentsSubtitle": "Your booked and past appointments at Dharampal Hospital.",
+  "@appointmentsSubtitle": {
+    "description": "Supporting text above the appointment list."
+  },
+  "appointmentsLoadingMessage": "Loading appointments...",
+  "@appointmentsLoadingMessage": {
+    "description": "Message shown while the patient's appointments are being retrieved."
+  },
+  "appointmentsEmptyTitle": "No appointments yet",
+  "@appointmentsEmptyTitle": {
+    "description": "Title shown when the patient has no appointments."
+  },
+  "appointmentsEmptyMessage": "Appointments you book will appear here.",
+  "@appointmentsEmptyMessage": {
+    "description": "Supporting message shown when the patient has no appointments."
+  },
+  "appointmentsErrorTitle": "We couldn't load appointments",
+  "@appointmentsErrorTitle": {
+    "description": "Heading shown when the appointment list cannot be retrieved."
+  },
+  "appointmentsRefreshAction": "Refresh",
+  "@appointmentsRefreshAction": {
+    "description": "Button label that reloads the appointment list."
+  },
+  "appointmentDetailTitle": "Appointment details",
+  "@appointmentDetailTitle": {
+    "description": "App bar title on the appointment detail screen."
+  },
+  "appointmentDetailLoadingMessage": "Loading appointment details...",
+  "@appointmentDetailLoadingMessage": {
+    "description": "Message shown while one appointment is being retrieved."
+  },
+  "appointmentDetailErrorTitle": "We couldn't load appointment details",
+  "@appointmentDetailErrorTitle": {
+    "description": "Heading shown when one appointment cannot be retrieved."
+  },
+  "appointmentNotFoundTitle": "Appointment not found",
+  "@appointmentNotFoundTitle": {
+    "description": "Title shown when the requested appointment does not exist."
+  },
+  "appointmentNotFoundMessage": "This appointment is no longer available. Go back to see your appointments.",
+  "@appointmentNotFoundMessage": {
+    "description": "Supporting message shown when the requested appointment does not exist."
+  },
+  "appointmentDoctorLabel": "Doctor",
+  "@appointmentDoctorLabel": {
+    "description": "Label for the doctor associated with an appointment."
+  },
+  "appointmentDateTimeLabel": "Date and time",
+  "@appointmentDateTimeLabel": {
+    "description": "Label for the appointment's scheduled date and time."
+  },
+  "appointmentDurationLabel": "Duration",
+  "@appointmentDurationLabel": {
+    "description": "Label for the appointment's consultation duration."
+  },
+  "appointmentDurationValue": "{minutes} minutes",
+  "@appointmentDurationValue": {
+    "description": "Formatted appointment duration in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "appointmentStatusLabel": "Status",
+  "@appointmentStatusLabel": {
+    "description": "Label for the appointment's backend status."
+  },
+  "appointmentStatusBooked": "Booked",
+  "@appointmentStatusBooked": {
+    "description": "Display label for appointments whose backend status is booked."
+  },
+  "appointmentStatusCancelled": "Cancelled",
+  "@appointmentStatusCancelled": {
+    "description": "Display label for appointments whose backend status is cancelled."
+  },
+  "appointmentStatusCompleted": "Completed",
+  "@appointmentStatusCompleted": {
+    "description": "Display label for appointments whose backend status is completed."
+  },
+  "appointmentCancelAction": "Cancel appointment",
+  "@appointmentCancelAction": {
+    "description": "Button label that starts cancelling a booked appointment."
+  },
+  "appointmentCancelConfirmTitle": "Cancel this appointment?",
+  "@appointmentCancelConfirmTitle": {
+    "description": "Title of the confirmation dialog shown before cancelling an appointment."
+  },
+  "appointmentCancelConfirmMessage": "This will cancel your appointment. You can book a new appointment later.",
+  "@appointmentCancelConfirmMessage": {
+    "description": "Message of the confirmation dialog shown before cancelling an appointment."
+  },
+  "appointmentCancelConfirmKeep": "Keep appointment",
+  "@appointmentCancelConfirmKeep": {
+    "description": "Button label that dismisses the cancellation dialog without cancelling."
+  },
+  "appointmentCancelSuccessMessage": "Appointment cancelled.",
+  "@appointmentCancelSuccessMessage": {
+    "description": "Confirmation shown after the backend marks an appointment as cancelled."
+  },
+  "appointmentBookingTitle": "Book appointment",
+  "@appointmentBookingTitle": {
+    "description": "App bar title and main action label for booking an appointment."
+  },
+  "appointmentBookingHeading": "Choose a date and time",
+  "@appointmentBookingHeading": {
+    "description": "Heading above the appointment booking date and time fields."
+  },
+  "appointmentBookingSubtitle": "Select when you would like to consult this doctor.",
+  "@appointmentBookingSubtitle": {
+    "description": "Supporting text on the appointment booking screen."
+  },
+  "appointmentDateLabel": "Date",
+  "@appointmentDateLabel": {
+    "description": "Label for the appointment booking date field."
+  },
+  "appointmentDateHint": "Select a date",
+  "@appointmentDateHint": {
+    "description": "Hint shown in the empty appointment booking date field."
+  },
+  "appointmentDateRequired": "Please select a date.",
+  "@appointmentDateRequired": {
+    "description": "Validation message shown when no booking date has been selected."
+  },
+  "appointmentTimeLabel": "Time",
+  "@appointmentTimeLabel": {
+    "description": "Label for the appointment booking time field."
+  },
+  "appointmentTimeHint": "Select a time",
+  "@appointmentTimeHint": {
+    "description": "Hint shown in the empty appointment booking time field."
+  },
+  "appointmentTimeRequired": "Please select a time.",
+  "@appointmentTimeRequired": {
+    "description": "Validation message shown when no booking time has been selected."
+  },
+  "appointmentDateTimeFuture": "Please choose a date and time in the future.",
+  "@appointmentDateTimeFuture": {
+    "description": "Validation message shown when the selected booking date and time is not in the future."
+  },
+  "appointmentDatePickerHelp": "Select appointment date",
+  "@appointmentDatePickerHelp": {
+    "description": "Help text shown in the appointment date picker dialog."
+  },
+  "appointmentTimePickerHelp": "Select appointment time",
+  "@appointmentTimePickerHelp": {
+    "description": "Help text shown in the appointment time picker dialog."
+  },
+  "appointmentBookingSubmitAction": "Book appointment",
+  "@appointmentBookingSubmitAction": {
+    "description": "Button label that submits the appointment booking request."
+  },
+  "appointmentBookingSuccessTitle": "Appointment booked",
+  "@appointmentBookingSuccessTitle": {
+    "description": "Heading shown after an appointment is booked successfully."
+  },
+  "appointmentBookingSuccessMessage": "Your appointment has been booked.",
+  "@appointmentBookingSuccessMessage": {
+    "description": "Supporting message shown after an appointment is booked successfully."
+  },
+  "appointmentBookingDoneAction": "Done",
+  "@appointmentBookingDoneAction": {
+    "description": "Button label that closes the booking confirmation."
+  },
+  "appointmentErrorBackendNotConfigured": "The appointment service is not connected yet. Please try again later or contact the hospital.",
+  "@appointmentErrorBackendNotConfigured": {
+    "description": "Appointment error explaining that no backend appointment service is configured."
+  },
+  "appointmentErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@appointmentErrorNetwork": {
+    "description": "Appointment error shown for network failures."
+  },
+  "appointmentErrorValidation": "The hospital service could not accept the appointment request. Please check the details and try again.",
+  "@appointmentErrorValidation": {
+    "description": "Appointment error shown when the backend rejects an appointment request as invalid."
+  },
+  "appointmentErrorConflict": "The selected doctor or time is no longer available. Please choose again.",
+  "@appointmentErrorConflict": {
+    "description": "Appointment error shown when booking conflicts with the doctor's availability or an existing booking."
+  },
+  "appointmentErrorCancelConflict": "Only booked appointments can be cancelled.",
+  "@appointmentErrorCancelConflict": {
+    "description": "Appointment error shown when cancellation is rejected because the appointment is not booked."
+  },
+  "appointmentErrorForbidden": "You do not have access to this appointment.",
+  "@appointmentErrorForbidden": {
+    "description": "Appointment error shown when the signed-in patient cannot access the appointment."
+  },
+  "appointmentErrorNotFoundList": "We couldn't find your patient profile. Please sign out and sign in again.",
+  "@appointmentErrorNotFoundList": {
+    "description": "Appointment list error shown when the patient profile is missing on the backend."
+  },
+  "appointmentErrorNotFoundBooking": "The doctor or patient profile could not be found. Please go back and try again.",
+  "@appointmentErrorNotFoundBooking": {
+    "description": "Booking error shown when the doctor or patient profile is missing on the backend."
+  },
+  "appointmentErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@appointmentErrorServer": {
+    "description": "Appointment error shown for backend server failures."
+  },
+  "appointmentErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@appointmentErrorInvalidResponse": {
+    "description": "Appointment error shown when an appointment response cannot be validated."
+  },
+  "appointmentErrorUnknown": "Something went wrong while managing appointments. Please try again.",
+  "@appointmentErrorUnknown": {
+    "description": "Generic appointment error shown for unexpected failures."
   }
 }

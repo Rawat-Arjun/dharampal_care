@@ -5,9 +5,11 @@ import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/core/widgets/app_status_view.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
+import 'package:dharampal_care/features/appointments/domain/appointment.dart';
+import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
-import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
 import 'package:dharampal_care/features/queue/presentation/screens/queue_screen.dart';
@@ -16,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/appointments/fakes.dart';
 import '../../features/auth/fakes.dart';
 import '../../features/doctors/fakes.dart';
 
@@ -60,6 +63,12 @@ DoctorRepository _doctorRepository() {
   return DoctorRepository(service: FakeDoctorService());
 }
 
+AppointmentRepository _appointmentRepository() {
+  return AppointmentRepository(
+    service: FakeAppointmentService(appointments: <Appointment>[]),
+  );
+}
+
 Finder _navLabel(String label) {
   return find.descendant(
     of: find.byType(NavigationBar),
@@ -89,11 +98,13 @@ class _ShellHarness extends StatelessWidget {
     required this.controller,
     required this.authController,
     this.doctorRepository,
+    this.appointmentRepository,
   });
 
   final LocaleController controller;
   final AuthController authController;
   final DoctorRepository? doctorRepository;
+  final AppointmentRepository? appointmentRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +120,7 @@ class _ShellHarness extends StatelessWidget {
             localeController: controller,
             authController: authController,
             doctorRepository: doctorRepository,
+            appointmentRepository: appointmentRepository,
           ),
         );
       },
@@ -181,6 +193,7 @@ void main() {
           controller: await _loadController(),
           authController: await _loadAuthController(),
           doctorRepository: _doctorRepository(),
+          appointmentRepository: _appointmentRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -234,7 +247,7 @@ void main() {
         2,
         'Appointments',
         'Appointments',
-        'Your appointments will appear here.',
+        'Appointments you book will appear here.',
         AppointmentsScreen,
       );
       await select(
@@ -299,6 +312,7 @@ void main() {
         _ShellHarness(
           controller: await _loadController(),
           authController: await _loadAuthController(),
+          appointmentRepository: _appointmentRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -381,7 +395,11 @@ void main() {
       final LocaleController controller = await _loadController();
       final AuthController authController = await _loadAuthController();
       await tester.pumpWidget(
-        _ShellHarness(controller: controller, authController: authController),
+        _ShellHarness(
+          controller: controller,
+          authController: authController,
+          appointmentRepository: _appointmentRepository(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -397,7 +415,10 @@ void main() {
       _expectSelected(tester, 2);
       expect(find.byType(AppointmentsScreen), findsOneWidget);
       expect(find.text('अपॉइंटमेंट'), findsWidgets);
-      expect(find.text('आपके अपॉइंटमेंट यहाँ दिखाई देंगे।'), findsOneWidget);
+      expect(
+        find.text('आपके द्वारा बुक किए गए अपॉइंटमेंट यहाँ दिखाई देंगे।'),
+        findsOneWidget,
+      );
       expect(_navLabel('होम'), findsOneWidget);
       expect(_navLabel('Appointments'), findsNothing);
 
@@ -406,7 +427,10 @@ void main() {
 
       _expectSelected(tester, 2);
       expect(find.byType(AppointmentsScreen), findsOneWidget);
-      expect(find.text('Your appointments will appear here.'), findsOneWidget);
+      expect(
+        find.text('Appointments you book will appear here.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows Hindi navigation labels and screens', (
@@ -421,6 +445,7 @@ void main() {
           controller: await _loadController(),
           authController: await _loadAuthController(),
           doctorRepository: _doctorRepository(),
+          appointmentRepository: _appointmentRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -450,7 +475,7 @@ void main() {
             (
               'अपॉइंटमेंट',
               'अपॉइंटमेंट',
-              'आपके अपॉइंटमेंट यहाँ दिखाई देंगे।',
+              'आपके द्वारा बुक किए गए अपॉइंटमेंट यहाँ दिखाई देंगे।',
               AppointmentsScreen,
             ),
             (

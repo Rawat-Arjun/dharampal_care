@@ -5,7 +5,11 @@ import 'package:dharampal_care/app/theme/app_colors.dart';
 import 'package:dharampal_care/app/theme/app_spacing.dart';
 import 'package:dharampal_care/core/widgets/app_button.dart';
 import 'package:dharampal_care/core/widgets/app_card.dart';
+import 'package:dharampal_care/core/widgets/app_notice.dart';
 import 'package:dharampal_care/core/widgets/app_status_view.dart';
+import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
+import 'package:dharampal_care/features/appointments/data/unconfigured_appointment_service.dart';
+import 'package:dharampal_care/features/appointments/presentation/screens/book_appointment_screen.dart';
 import 'package:dharampal_care/features/doctors/application/doctor_detail_controller.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/doctors/domain/doctor.dart';
@@ -20,17 +24,26 @@ class DoctorDetailScreen extends StatefulWidget {
     super.key,
     required this.doctorId,
     required this.doctorRepository,
+    this.appointmentRepository,
   });
 
   final String doctorId;
   final DoctorRepository doctorRepository;
+
+  /// Repository used when the patient books an appointment with this doctor.
+  final AppointmentRepository? appointmentRepository;
 
   @override
   State<DoctorDetailScreen> createState() => _DoctorDetailScreenState();
 }
 
 class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
+  late final AppointmentRepository _fallbackAppointmentRepository =
+      AppointmentRepository(service: const UnconfiguredAppointmentService());
   late DoctorDetailController _controller;
+
+  AppointmentRepository get _appointmentRepository =>
+      widget.appointmentRepository ?? _fallbackAppointmentRepository;
 
   @override
   void initState() {
@@ -60,6 +73,19 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _openBooking(Doctor doctor) {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (BuildContext context) => BookAppointmentScreen(
+            doctor: doctor,
+            appointmentRepository: _appointmentRepository,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -200,6 +226,20 @@ class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.xl),
+                  if (doctor.isActive)
+                    AppButton(
+                      key: const Key('bookAppointmentButton'),
+                      label: l10n.appointmentBookingTitle,
+                      onPressed: () => _openBooking(doctor),
+                      expand: true,
+                    )
+                  else
+                    AppNotice(
+                      key: const Key('doctorUnavailableNotice'),
+                      type: AppNoticeType.warning,
+                      message: l10n.doctorNotAvailableForBooking,
+                    ),
                 ],
               ),
             ),

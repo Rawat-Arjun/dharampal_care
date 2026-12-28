@@ -1,6 +1,7 @@
 import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/app_destination.dart';
+import 'package:dharampal_care/features/appointments/data/appointment_repository.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
@@ -25,11 +26,13 @@ class MainShell extends StatefulWidget {
     required this.localeController,
     required this.authController,
     this.doctorRepository,
+    this.appointmentRepository,
   });
 
   final LocaleController localeController;
   final AuthController authController;
   final DoctorRepository? doctorRepository;
+  final AppointmentRepository? appointmentRepository;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -57,9 +60,17 @@ class _MainShellState extends State<MainShell> {
   void didUpdateWidget(covariant MainShell oldWidget) {
     super.didUpdateWidget(oldWidget);
     if ((oldWidget.localeController != widget.localeController ||
-            oldWidget.doctorRepository != widget.doctorRepository) &&
+            oldWidget.doctorRepository != widget.doctorRepository ||
+            oldWidget.appointmentRepository != widget.appointmentRepository) &&
         _screens[AppDestination.home.index] != null) {
       _screens[AppDestination.home.index] = _createScreen(AppDestination.home);
+    }
+    if ((oldWidget.doctorRepository != widget.doctorRepository ||
+            oldWidget.appointmentRepository != widget.appointmentRepository) &&
+        _screens[AppDestination.appointments.index] != null) {
+      _screens[AppDestination.appointments.index] = _createScreen(
+        AppDestination.appointments,
+      );
     }
     if (oldWidget.authController != widget.authController &&
         _screens[AppDestination.profile.index] != null) {
@@ -74,9 +85,13 @@ class _MainShellState extends State<MainShell> {
       AppDestination.home => HomeScreen(
         localeController: widget.localeController,
         doctorRepository: widget.doctorRepository,
+        appointmentRepository: widget.appointmentRepository,
       ),
       AppDestination.queue => const QueueScreen(),
-      AppDestination.appointments => const AppointmentsScreen(),
+      AppDestination.appointments => AppointmentsScreen(
+        appointmentRepository: widget.appointmentRepository,
+        doctorRepository: widget.doctorRepository,
+      ),
       AppDestination.records => const RecordsScreen(),
       AppDestination.profile => ProfileScreen(
         authController: widget.authController,

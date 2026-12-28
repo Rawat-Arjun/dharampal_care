@@ -557,4 +557,186 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backAction => 'वापस जाएं';
+
+  @override
+  String get doctorNotAvailableForBooking =>
+      'यह डॉक्टर अभी बुकिंग के लिए उपलब्ध नहीं है।';
+
+  @override
+  String get appointmentsHeading => 'मेरे अपॉइंटमेंट';
+
+  @override
+  String get appointmentsSubtitle =>
+      'धरमपाल अस्पताल में आपके बुक किए गए और पुराने अपॉइंटमेंट।';
+
+  @override
+  String get appointmentsLoadingMessage => 'अपॉइंटमेंट लोड हो रहे हैं...';
+
+  @override
+  String get appointmentsEmptyTitle => 'अभी कोई अपॉइंटमेंट नहीं है';
+
+  @override
+  String get appointmentsEmptyMessage =>
+      'आपके द्वारा बुक किए गए अपॉइंटमेंट यहाँ दिखाई देंगे।';
+
+  @override
+  String get appointmentsErrorTitle => 'हम अपॉइंटमेंट लोड नहीं कर सके';
+
+  @override
+  String get appointmentsRefreshAction => 'रीफ़्रेश करें';
+
+  @override
+  String get appointmentDetailTitle => 'अपॉइंटमेंट की जानकारी';
+
+  @override
+  String get appointmentDetailLoadingMessage =>
+      'अपॉइंटमेंट की जानकारी लोड हो रही है...';
+
+  @override
+  String get appointmentDetailErrorTitle =>
+      'हम अपॉइंटमेंट की जानकारी लोड नहीं कर सके';
+
+  @override
+  String get appointmentNotFoundTitle => 'अपॉइंटमेंट नहीं मिला';
+
+  @override
+  String get appointmentNotFoundMessage =>
+      'यह अपॉइंटमेंट अब उपलब्ध नहीं है। अपने अपॉइंटमेंट देखने के लिए वापस जाएं।';
+
+  @override
+  String get appointmentDoctorLabel => 'डॉक्टर';
+
+  @override
+  String get appointmentDateTimeLabel => 'तारीख और समय';
+
+  @override
+  String get appointmentDurationLabel => 'अवधि';
+
+  @override
+  String appointmentDurationValue(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String get appointmentStatusLabel => 'स्थिति';
+
+  @override
+  String get appointmentStatusBooked => 'बुक किया गया';
+
+  @override
+  String get appointmentStatusCancelled => 'रद्द किया गया';
+
+  @override
+  String get appointmentStatusCompleted => 'पूरा हुआ';
+
+  @override
+  String get appointmentCancelAction => 'अपॉइंटमेंट रद्द करें';
+
+  @override
+  String get appointmentCancelConfirmTitle => 'क्या यह अपॉइंटमेंट रद्द करें?';
+
+  @override
+  String get appointmentCancelConfirmMessage =>
+      'इससे आपका अपॉइंटमेंट रद्द हो जाएगा। आप बाद में नया अपॉइंटमेंट बुक कर सकते हैं।';
+
+  @override
+  String get appointmentCancelConfirmKeep => 'अपॉइंटमेंट रखें';
+
+  @override
+  String get appointmentCancelSuccessMessage =>
+      'अपॉइंटमेंट रद्द कर दिया गया है।';
+
+  @override
+  String get appointmentBookingTitle => 'अपॉइंटमेंट बुक करें';
+
+  @override
+  String get appointmentBookingHeading => 'तारीख और समय चुनें';
+
+  @override
+  String get appointmentBookingSubtitle =>
+      'चुनें कि आप इस डॉक्टर से कब परामर्श लेना चाहते हैं।';
+
+  @override
+  String get appointmentDateLabel => 'तारीख';
+
+  @override
+  String get appointmentDateHint => 'तारीख चुनें';
+
+  @override
+  String get appointmentDateRequired => 'कृपया तारीख चुनें।';
+
+  @override
+  String get appointmentTimeLabel => 'समय';
+
+  @override
+  String get appointmentTimeHint => 'समय चुनें';
+
+  @override
+  String get appointmentTimeRequired => 'कृपया समय चुनें।';
+
+  @override
+  String get appointmentDateTimeFuture => 'कृपया भविष्य की तारीख और समय चुनें।';
+
+  @override
+  String get appointmentDatePickerHelp => 'अपॉइंटमेंट की तारीख चुनें';
+
+  @override
+  String get appointmentTimePickerHelp => 'अपॉइंटमेंट का समय चुनें';
+
+  @override
+  String get appointmentBookingSubmitAction => 'अपॉइंटमेंट बुक करें';
+
+  @override
+  String get appointmentBookingSuccessTitle => 'अपॉइंटमेंट बुक हो गया';
+
+  @override
+  String get appointmentBookingSuccessMessage =>
+      'आपका अपॉइंटमेंट बुक हो गया है।';
+
+  @override
+  String get appointmentBookingDoneAction => 'हो गया';
+
+  @override
+  String get appointmentErrorBackendNotConfigured =>
+      'अपॉइंटमेंट सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get appointmentErrorNetwork =>
+      'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get appointmentErrorValidation =>
+      'अस्पताल सेवा अपॉइंटमेंट अनुरोध स्वीकार नहीं कर सकी। कृपया विवरण जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get appointmentErrorConflict =>
+      'चुना गया डॉक्टर या समय अब उपलब्ध नहीं है। कृपया फिर से चुनें।';
+
+  @override
+  String get appointmentErrorCancelConflict =>
+      'केवल बुक किए गए अपॉइंटमेंट ही रद्द किए जा सकते हैं।';
+
+  @override
+  String get appointmentErrorForbidden =>
+      'आपको इस अपॉइंटमेंट का एक्सेस नहीं है।';
+
+  @override
+  String get appointmentErrorNotFoundList =>
+      'हमें आपकी मरीज़ प्रोफ़ाइल नहीं मिली। कृपया साइन आउट करके फिर से लॉगिन करें।';
+
+  @override
+  String get appointmentErrorNotFoundBooking =>
+      'डॉक्टर या मरीज़ प्रोफ़ाइल नहीं मिली। कृपया वापस जाकर फिर कोशिश करें।';
+
+  @override
+  String get appointmentErrorServer =>
+      'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get appointmentErrorInvalidResponse =>
+      'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get appointmentErrorUnknown =>
+      'अपॉइंटमेंट संभालते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।';
 }
