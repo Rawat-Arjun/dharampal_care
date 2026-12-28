@@ -69,7 +69,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profileTitle => 'प्रोफ़ाइल';
 
   @override
-  String get profilePlaceholder => 'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।';
+  String get profileDetailsHeading => 'मरीज़ की जानकारी';
+
+  @override
+  String get profileCreationTitle => 'अपनी प्रोफ़ाइल बनाएं';
+
+  @override
+  String get profileCreationSubtitle =>
+      'धरमपाल अस्पताल में अपनी मरीज़ प्रोफ़ाइल बनाने के लिए अपनी जानकारी जोड़ें।';
+
+  @override
+  String get profileFullNameInvalid => 'अपना पूरा नाम दर्ज करें (2–100 अक्षर)।';
+
+  @override
+  String get profileDateOfBirthLabel => 'जन्म तिथि';
+
+  @override
+  String get profileDateOfBirthHint => 'अपनी जन्म तिथि चुनें';
+
+  @override
+  String get profileDateOfBirthRequired => 'कृपया अपनी जन्म तिथि चुनें।';
+
+  @override
+  String get profileGenderLabel => 'लिंग';
+
+  @override
+  String get profileGenderMale => 'पुरुष';
+
+  @override
+  String get profileGenderFemale => 'महिला';
+
+  @override
+  String get profileGenderOther => 'अन्य';
+
+  @override
+  String get profileGenderRequired => 'कृपया अपना लिंग चुनें।';
+
+  @override
+  String get profileCreateAction => 'प्रोफ़ाइल बनाएं';
 
   @override
   String get welcomeTitle => 'धरमपाल केयर में आपका स्वागत है';

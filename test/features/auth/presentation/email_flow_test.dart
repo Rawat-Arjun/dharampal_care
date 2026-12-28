@@ -114,10 +114,7 @@ void main() {
           'anita@example.com',
           'anita@example.com',
         ]);
-        expect(harness.profileService.idTokens, <String>[
-          'fake-firebase-id-token',
-        ]);
-        expect(harness.authService.forceRefreshRequested, isTrue);
+        expect(harness.profileService.callCount, 1);
         expect(harness.authController.profile, isNotNull);
       },
     );
@@ -373,9 +370,7 @@ void main() {
           'anita@example.com',
           'anita@example.com',
         ]);
-        expect(harness.profileService.idTokens, <String>[
-          'fake-firebase-id-token',
-        ]);
+        expect(harness.profileService.callCount, 1);
       },
     );
   });

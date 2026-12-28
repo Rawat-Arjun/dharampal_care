@@ -4,6 +4,7 @@ import 'package:dharampal_care/app/navigation/app_destination.dart';
 import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/auth/domain/auth_user.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
@@ -28,7 +29,14 @@ Future<LocaleController> _loadController() async {
 }
 
 Future<AuthController> _loadAuthController() async {
-  final FakeAuthService auth = FakeAuthService();
+  final FakeAuthService auth = FakeAuthService(
+    currentUser: const AuthUser(
+      uid: 'patient-1',
+      email: 'anita@example.com',
+      displayName: 'Anita Sharma',
+      providerIds: <String>{'password'},
+    ),
+  );
   final AuthController controller = AuthController(
     authService: auth,
     patientProfileService: FakePatientProfileService(),
@@ -219,7 +227,7 @@ void main() {
         4,
         'Profile',
         'Profile',
-        'Your profile details will appear here.',
+        'Patient details',
         ProfileScreen,
       );
       await select(
@@ -340,7 +348,7 @@ void main() {
             (
               'प्रोफ़ाइल',
               'प्रोफ़ाइल',
-              'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।',
+              'मरीज़ की जानकारी',
               ProfileScreen,
             ),
           ];

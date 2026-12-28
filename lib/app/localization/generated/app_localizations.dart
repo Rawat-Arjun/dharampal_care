@@ -218,11 +218,83 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profileTitle;
 
-  /// Temporary message on the profile screen explaining that full patient details are not available yet.
+  /// Heading on the profile screen above the patient's backend profile fields.
   ///
   /// In en, this message translates to:
-  /// **'Your profile details will appear here.'**
-  String get profilePlaceholder;
+  /// **'Patient details'**
+  String get profileDetailsHeading;
+
+  /// Heading on the screen shown when the signed-in patient has no backend profile yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your profile'**
+  String get profileCreationTitle;
+
+  /// Supporting text on the patient profile creation screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your details to set up your patient profile at Dharampal Hospital.'**
+  String get profileCreationSubtitle;
+
+  /// Validation error when the patient profile full name is empty or outside 2 to 100 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name (2–100 characters).'**
+  String get profileFullNameInvalid;
+
+  /// Label for the patient date of birth field and profile detail row.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get profileDateOfBirthLabel;
+
+  /// Hint text on the patient date of birth field.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your date of birth'**
+  String get profileDateOfBirthHint;
+
+  /// Validation error when the patient has not selected a date of birth.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your date of birth.'**
+  String get profileDateOfBirthRequired;
+
+  /// Label for the patient gender field and profile detail row.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get profileGenderLabel;
+
+  /// Patient gender option and display label for male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get profileGenderMale;
+
+  /// Patient gender option and display label for female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get profileGenderFemale;
+
+  /// Patient gender option and display label for other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get profileGenderOther;
+
+  /// Validation error when the patient has not selected a gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your gender.'**
+  String get profileGenderRequired;
+
+  /// Primary button label that creates the patient profile on the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Create profile'**
+  String get profileCreateAction;
 
   /// Friendly welcome heading on the onboarding welcome screen.
   ///

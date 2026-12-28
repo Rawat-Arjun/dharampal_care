@@ -4,6 +4,7 @@ import 'package:dharampal_care/app/auth/auth_gate.dart';
 import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
+import 'package:dharampal_care/core/network/api_client.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:flutter/material.dart';
 
@@ -20,10 +21,14 @@ class DharampalCareApp extends StatefulWidget {
     super.key,
     required this.localeController,
     required this.authController,
+    this.apiClient,
   });
 
   final LocaleController localeController;
   final AuthController authController;
+
+  /// Shared authenticated API client reserved for upcoming feature milestones.
+  final ApiClient? apiClient;
 
   @override
   State<DharampalCareApp> createState() => _DharampalCareAppState();
@@ -70,11 +75,13 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
         (previous == AuthStatus.initializing ||
             previous == AuthStatus.unauthenticated) &&
         (status == AuthStatus.loadingProfile ||
+            status == AuthStatus.profileCreationRequired ||
             status == AuthStatus.profileError ||
             status == AuthStatus.authenticated);
 
     final bool sessionEnded =
         (previous == AuthStatus.loadingProfile ||
+            previous == AuthStatus.profileCreationRequired ||
             previous == AuthStatus.authenticated ||
             previous == AuthStatus.profileError) &&
         status == AuthStatus.unauthenticated;

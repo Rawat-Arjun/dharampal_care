@@ -4,6 +4,7 @@ import 'package:dharampal_care/features/auth/domain/patient_profile.dart';
 enum PatientProfileErrorCode {
   backendNotConfigured,
   unauthorized,
+  notFound,
   network,
   validation,
   server,
@@ -22,20 +23,19 @@ class PatientProfileException implements Exception {
   String toString() => 'PatientProfileException(${code.name})';
 }
 
-/// Backend boundary for creating or retrieving the authenticated patient's
-/// profile.
+/// Backend boundary for the authenticated patient's profile.
 ///
-/// The Dharampal Hospital backend API contract was not present in the
-/// workspace, so no HTTP endpoint is guessed or faked. A concrete
-/// implementation must:
-///
-/// 1. Send [idToken] in the backend's expected `Authorization: Bearer` header.
-/// 2. Let the backend verify the Firebase token and resolve the patient by the
-///    verified Firebase UID; never trust a client-supplied UID.
-/// 3. Create or retrieve exactly one patient profile for that UID, idempotently.
-/// 4. Return only the contract's validated profile fields, or throw
-///    [PatientProfileException] with the appropriate code for unauthorized,
-///    network, validation, server or malformed responses.
+/// The backend identifies the patient from the verified Firebase ID token;
+/// implementations must never send or trust a client-supplied Firebase UID,
+/// email or phone number. [getProfile] returns the existing profile or throws
+/// [PatientProfileErrorCode.notFound] when the patient has not created one yet.
+/// [createProfile] sends only the fields the patient is allowed to provide.
 abstract interface class PatientProfileService {
-  Future<PatientProfile> getOrCreateProfile({required String idToken});
+  Future<PatientProfile> getProfile();
+
+  Future<PatientProfile> createProfile({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required PatientGender gender,
+  });
 }

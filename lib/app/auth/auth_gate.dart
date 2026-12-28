@@ -4,6 +4,7 @@ import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_colors.dart';
 import 'package:dharampal_care/app/theme/app_spacing.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/auth/presentation/screens/profile_creation_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/profile_error_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
@@ -41,6 +42,9 @@ class AuthGate extends StatelessWidget {
           AuthStatus.loadingProfile => _StatusLoadingScreen(
             key: const Key('profileLoadingView'),
             message: l10n.profileLoadingMessage,
+          ),
+          AuthStatus.profileCreationRequired => ProfileCreationScreen(
+            authController: authController,
           ),
           AuthStatus.authenticated => MainShell(
             localeController: localeController,

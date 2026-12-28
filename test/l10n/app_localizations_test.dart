@@ -47,7 +47,16 @@ void main() {
       expect(en.recordsTitle, 'Records');
       expect(en.recordsPlaceholder, 'Your medical records will appear here.');
       expect(en.profileTitle, 'Profile');
-      expect(en.profilePlaceholder, 'Your profile details will appear here.');
+      expect(en.profileDetailsHeading, 'Patient details');
+      expect(en.profileCreationTitle, 'Create your profile');
+      expect(en.profileDateOfBirthLabel, 'Date of birth');
+      expect(en.profileGenderMale, 'Male');
+      expect(en.profileGenderFemale, 'Female');
+      expect(en.profileGenderOther, 'Other');
+      expect(en.profileFullNameInvalid, 'Enter your full name (2–100 characters).');
+      expect(en.profileDateOfBirthRequired, 'Please select your date of birth.');
+      expect(en.profileGenderRequired, 'Please select your gender.');
+      expect(en.profileCreateAction, 'Create profile');
       expect(en.welcomeTitle, 'Welcome to Dharampal Care');
       expect(
         en.welcomeDescription,
@@ -168,10 +177,11 @@ void main() {
       expect(hi.recordsTitle, 'रिकॉर्ड');
       expect(hi.recordsPlaceholder, 'आपके रिकॉर्ड यहाँ दिखाई देंगे।');
       expect(hi.profileTitle, 'प्रोफ़ाइल');
-      expect(
-        hi.profilePlaceholder,
-        'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।',
-      );
+      expect(hi.profileDetailsHeading, 'मरीज़ की जानकारी');
+      expect(hi.profileCreationTitle, 'अपनी प्रोफ़ाइल बनाएं');
+      expect(hi.profileDateOfBirthLabel, 'जन्म तिथि');
+      expect(hi.profileGenderFemale, 'महिला');
+      expect(hi.profileCreateAction, 'प्रोफ़ाइल बनाएं');
       expect(hi.welcomeTitle, 'धरमपाल केयर में आपका स्वागत है');
       expect(hi.loginAction, 'लॉगिन');
       expect(hi.createAccountAction, 'खाता बनाएं');

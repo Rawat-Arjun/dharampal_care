@@ -80,9 +80,57 @@
   "@profileTitle": {
     "description": "Title shown in the app bar and placeholder content for the profile screen."
   },
-  "profilePlaceholder": "Your profile details will appear here.",
-  "@profilePlaceholder": {
-    "description": "Temporary message on the profile screen explaining that full patient details are not available yet."
+  "profileDetailsHeading": "Patient details",
+  "@profileDetailsHeading": {
+    "description": "Heading on the profile screen above the patient's backend profile fields."
+  },
+  "profileCreationTitle": "Create your profile",
+  "@profileCreationTitle": {
+    "description": "Heading on the screen shown when the signed-in patient has no backend profile yet."
+  },
+  "profileCreationSubtitle": "Add your details to set up your patient profile at Dharampal Hospital.",
+  "@profileCreationSubtitle": {
+    "description": "Supporting text on the patient profile creation screen."
+  },
+  "profileFullNameInvalid": "Enter your full name (2–100 characters).",
+  "@profileFullNameInvalid": {
+    "description": "Validation error when the patient profile full name is empty or outside 2 to 100 characters."
+  },
+  "profileDateOfBirthLabel": "Date of birth",
+  "@profileDateOfBirthLabel": {
+    "description": "Label for the patient date of birth field and profile detail row."
+  },
+  "profileDateOfBirthHint": "Select your date of birth",
+  "@profileDateOfBirthHint": {
+    "description": "Hint text on the patient date of birth field."
+  },
+  "profileDateOfBirthRequired": "Please select your date of birth.",
+  "@profileDateOfBirthRequired": {
+    "description": "Validation error when the patient has not selected a date of birth."
+  },
+  "profileGenderLabel": "Gender",
+  "@profileGenderLabel": {
+    "description": "Label for the patient gender field and profile detail row."
+  },
+  "profileGenderMale": "Male",
+  "@profileGenderMale": {
+    "description": "Patient gender option and display label for male."
+  },
+  "profileGenderFemale": "Female",
+  "@profileGenderFemale": {
+    "description": "Patient gender option and display label for female."
+  },
+  "profileGenderOther": "Other",
+  "@profileGenderOther": {
+    "description": "Patient gender option and display label for other."
+  },
+  "profileGenderRequired": "Please select your gender.",
+  "@profileGenderRequired": {
+    "description": "Validation error when the patient has not selected a gender."
+  },
+  "profileCreateAction": "Create profile",
+  "@profileCreateAction": {
+    "description": "Primary button label that creates the patient profile on the backend."
   },
   "welcomeTitle": "Welcome to Dharampal Care",
   "@welcomeTitle": {

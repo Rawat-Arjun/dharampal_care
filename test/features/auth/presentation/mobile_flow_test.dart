@@ -200,9 +200,7 @@ void main() {
         expect(harness.authController.status, AuthStatus.authenticated);
         expect(harness.authController.user?.hasPhoneProvider, isTrue);
         expect(harness.authController.profile, isNotNull);
-        expect(harness.profileService.idTokens, <String>[
-          'fake-firebase-id-token',
-        ]);
+        expect(harness.profileService.callCount, 1);
       },
     );
 

@@ -71,7 +71,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Profile';
 
   @override
-  String get profilePlaceholder => 'Your profile details will appear here.';
+  String get profileDetailsHeading => 'Patient details';
+
+  @override
+  String get profileCreationTitle => 'Create your profile';
+
+  @override
+  String get profileCreationSubtitle =>
+      'Add your details to set up your patient profile at Dharampal Hospital.';
+
+  @override
+  String get profileFullNameInvalid =>
+      'Enter your full name (2–100 characters).';
+
+  @override
+  String get profileDateOfBirthLabel => 'Date of birth';
+
+  @override
+  String get profileDateOfBirthHint => 'Select your date of birth';
+
+  @override
+  String get profileDateOfBirthRequired => 'Please select your date of birth.';
+
+  @override
+  String get profileGenderLabel => 'Gender';
+
+  @override
+  String get profileGenderMale => 'Male';
+
+  @override
+  String get profileGenderFemale => 'Female';
+
+  @override
+  String get profileGenderOther => 'Other';
+
+  @override
+  String get profileGenderRequired => 'Please select your gender.';
+
+  @override
+  String get profileCreateAction => 'Create profile';
 
   @override
   String get welcomeTitle => 'Welcome to Dharampal Care';

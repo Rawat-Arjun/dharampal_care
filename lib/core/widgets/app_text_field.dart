@@ -34,6 +34,8 @@ class AppTextField extends StatefulWidget {
     this.helperText,
     this.obscureText = false,
     this.enabled = true,
+    this.readOnly = false,
+    this.onTap,
     this.keyboardType,
     this.textInputAction,
     this.textCapitalization = TextCapitalization.none,
@@ -75,6 +77,12 @@ class AppTextField extends StatefulWidget {
 
   /// Whether the field accepts input.
   final bool enabled;
+
+  /// When true, the field displays a value but cannot be typed into directly.
+  final bool readOnly;
+
+  /// Called when the field is tapped, for example to open a date picker.
+  final VoidCallback? onTap;
 
   /// Keyboard layout to show, for example [TextInputType.phone].
   final TextInputType? keyboardType;
@@ -161,6 +169,8 @@ class _AppTextFieldState extends State<AppTextField> {
     return TextFormField(
       controller: widget.controller,
       enabled: widget.enabled,
+      readOnly: widget.readOnly,
+      onTap: widget.onTap,
       obscureText: widget.obscureText && _isObscured,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
