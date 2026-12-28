@@ -480,4 +480,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get doctorsHeading => 'Doctors';
+
+  @override
+  String get doctorsSubtitle =>
+      'Active doctors available at Dharampal Hospital.';
+
+  @override
+  String get doctorsLoadingMessage => 'Loading doctors...';
+
+  @override
+  String get doctorsEmptyTitle => 'No doctors available';
+
+  @override
+  String get doctorsEmptyMessage =>
+      'Active doctors will appear here when available.';
+
+  @override
+  String get doctorsErrorTitle => 'We couldn\'t load doctors';
+
+  @override
+  String get doctorDetailTitle => 'Doctor details';
+
+  @override
+  String get doctorDetailLoadingMessage => 'Loading doctor details...';
+
+  @override
+  String get doctorDetailErrorTitle => 'We couldn\'t load doctor details';
+
+  @override
+  String get doctorNotFoundTitle => 'Doctor not found';
+
+  @override
+  String get doctorNotFoundMessage =>
+      'This doctor is no longer available. Go back to see the current list of doctors.';
+
+  @override
+  String get doctorSpecializationLabel => 'Specialization';
+
+  @override
+  String get doctorConsultationDurationLabel => 'Consultation duration';
+
+  @override
+  String doctorConsultationDurationValue(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get doctorAvailabilityLabel => 'Availability';
+
+  @override
+  String get doctorAvailabilityActive => 'Active';
+
+  @override
+  String get doctorAvailabilityInactive => 'Inactive';
+
+  @override
+  String get doctorErrorBackendNotConfigured =>
+      'The doctor directory is not connected yet. Please try again later or contact the hospital.';
+
+  @override
+  String get doctorErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get doctorErrorValidation =>
+      'The hospital service could not accept the doctor request. Please try again.';
+
+  @override
+  String get doctorErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get doctorErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get doctorErrorUnknown =>
+      'Something went wrong while loading doctors. Please try again.';
+
+  @override
+  String get backAction => 'Back';
 }

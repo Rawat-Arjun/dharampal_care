@@ -593,5 +593,107 @@
   "authErrorUnknown": "Something went wrong. Please try again.",
   "@authErrorUnknown": {
     "description": "Generic fallback message for unexpected authentication failures."
+  },
+  "doctorsHeading": "Doctors",
+  "@doctorsHeading": {
+    "description": "Heading above the list of active doctors on the Home destination."
+  },
+  "doctorsSubtitle": "Active doctors available at Dharampal Hospital.",
+  "@doctorsSubtitle": {
+    "description": "Supporting text above the doctor list explaining that it shows active doctors."
+  },
+  "doctorsLoadingMessage": "Loading doctors...",
+  "@doctorsLoadingMessage": {
+    "description": "Message shown while the active doctor list is being retrieved."
+  },
+  "doctorsEmptyTitle": "No doctors available",
+  "@doctorsEmptyTitle": {
+    "description": "Title shown when the backend returns no active doctors."
+  },
+  "doctorsEmptyMessage": "Active doctors will appear here when available.",
+  "@doctorsEmptyMessage": {
+    "description": "Supporting message shown when the backend returns no active doctors."
+  },
+  "doctorsErrorTitle": "We couldn't load doctors",
+  "@doctorsErrorTitle": {
+    "description": "Heading shown when the doctor list cannot be retrieved."
+  },
+  "doctorDetailTitle": "Doctor details",
+  "@doctorDetailTitle": {
+    "description": "App bar title on the doctor detail screen."
+  },
+  "doctorDetailLoadingMessage": "Loading doctor details...",
+  "@doctorDetailLoadingMessage": {
+    "description": "Message shown while a single doctor's details are being retrieved."
+  },
+  "doctorDetailErrorTitle": "We couldn't load doctor details",
+  "@doctorDetailErrorTitle": {
+    "description": "Heading shown when a single doctor's details cannot be retrieved."
+  },
+  "doctorNotFoundTitle": "Doctor not found",
+  "@doctorNotFoundTitle": {
+    "description": "Title shown when the requested doctor does not exist on the backend."
+  },
+  "doctorNotFoundMessage": "This doctor is no longer available. Go back to see the current list of doctors.",
+  "@doctorNotFoundMessage": {
+    "description": "Supporting message shown when the requested doctor does not exist."
+  },
+  "doctorSpecializationLabel": "Specialization",
+  "@doctorSpecializationLabel": {
+    "description": "Label for the doctor's specialization field."
+  },
+  "doctorConsultationDurationLabel": "Consultation duration",
+  "@doctorConsultationDurationLabel": {
+    "description": "Label for the doctor's consultation duration field."
+  },
+  "doctorConsultationDurationValue": "{minutes} minutes",
+  "@doctorConsultationDurationValue": {
+    "description": "Formatted consultation duration value in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "doctorAvailabilityLabel": "Availability",
+  "@doctorAvailabilityLabel": {
+    "description": "Label for the doctor's availability status field."
+  },
+  "doctorAvailabilityActive": "Active",
+  "@doctorAvailabilityActive": {
+    "description": "Display label for doctors whose backend availability status is active."
+  },
+  "doctorAvailabilityInactive": "Inactive",
+  "@doctorAvailabilityInactive": {
+    "description": "Display label for doctors whose backend availability status is inactive."
+  },
+  "doctorErrorBackendNotConfigured": "The doctor directory is not connected yet. Please try again later or contact the hospital.",
+  "@doctorErrorBackendNotConfigured": {
+    "description": "Doctor error explaining that no backend doctor service is configured."
+  },
+  "doctorErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@doctorErrorNetwork": {
+    "description": "Doctor error shown for network failures while retrieving doctors."
+  },
+  "doctorErrorValidation": "The hospital service could not accept the doctor request. Please try again.",
+  "@doctorErrorValidation": {
+    "description": "Doctor error shown when the backend rejects the doctor request as invalid."
+  },
+  "doctorErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@doctorErrorServer": {
+    "description": "Doctor error shown for backend server failures."
+  },
+  "doctorErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@doctorErrorInvalidResponse": {
+    "description": "Doctor error shown when the doctor response cannot be validated."
+  },
+  "doctorErrorUnknown": "Something went wrong while loading doctors. Please try again.",
+  "@doctorErrorUnknown": {
+    "description": "Generic doctor error shown for unexpected failures."
+  },
+  "backAction": "Back",
+  "@backAction": {
+    "description": "Button label that returns to the previous screen."
   }
 }

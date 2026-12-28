@@ -88,7 +88,11 @@ class AppEmptyState extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xl),
-        Text(title, style: textTheme.headlineSmall, textAlign: TextAlign.center),
+        Text(
+          title,
+          style: textTheme.headlineSmall,
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: AppSpacing.sm),
         Text(
           message,
@@ -106,15 +110,19 @@ class AppEmptyState extends StatelessWidget {
 
 /// Full-screen loading state with a progress indicator and status message.
 class AppLoadingView extends StatelessWidget {
-  const AppLoadingView({super.key, required this.message});
+  const AppLoadingView({super.key, required this.message, this.appBar});
 
   final String message;
+
+  /// Optional app bar for pushed routes that must keep a back action.
+  final PreferredSizeWidget? appBar;
 
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
+      appBar: appBar,
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -155,6 +163,7 @@ class AppErrorState extends StatelessWidget {
     this.messageKey,
     this.icon = Icons.error_outline,
     this.actions = const <Widget>[],
+    this.appBar,
   });
 
   final String title;
@@ -165,11 +174,15 @@ class AppErrorState extends StatelessWidget {
   final IconData icon;
   final List<Widget> actions;
 
+  /// Optional app bar for pushed routes that must keep a back action.
+  final PreferredSizeWidget? appBar;
+
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
+      appBar: appBar,
       body: _StatusPageLayout(
         children: <Widget>[
           Align(
@@ -181,7 +194,11 @@ class AppErrorState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          Text(title, style: textTheme.headlineSmall, textAlign: TextAlign.center),
+          Text(
+            title,
+            style: textTheme.headlineSmall,
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: AppSpacing.lg),
           AppNotice(
             key: messageKey,

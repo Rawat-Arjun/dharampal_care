@@ -475,4 +475,86 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get authErrorUnknown => 'कुछ गलत हुआ। कृपया फिर कोशिश करें।';
+
+  @override
+  String get doctorsHeading => 'डॉक्टर';
+
+  @override
+  String get doctorsSubtitle => 'धरमपाल अस्पताल में उपलब्ध सक्रिय डॉक्टर।';
+
+  @override
+  String get doctorsLoadingMessage => 'डॉक्टर लोड हो रहे हैं...';
+
+  @override
+  String get doctorsEmptyTitle => 'कोई डॉक्टर उपलब्ध नहीं है';
+
+  @override
+  String get doctorsEmptyMessage =>
+      'उपलब्ध होने पर सक्रिय डॉक्टर यहाँ दिखाई देंगे।';
+
+  @override
+  String get doctorsErrorTitle => 'हम डॉक्टर लोड नहीं कर सके';
+
+  @override
+  String get doctorDetailTitle => 'डॉक्टर की जानकारी';
+
+  @override
+  String get doctorDetailLoadingMessage => 'डॉक्टर की जानकारी लोड हो रही है...';
+
+  @override
+  String get doctorDetailErrorTitle => 'हम डॉक्टर की जानकारी लोड नहीं कर सके';
+
+  @override
+  String get doctorNotFoundTitle => 'डॉक्टर नहीं मिला';
+
+  @override
+  String get doctorNotFoundMessage =>
+      'यह डॉक्टर अब उपलब्ध नहीं है। डॉक्टरों की मौजूदा सूची देखने के लिए वापस जाएं।';
+
+  @override
+  String get doctorSpecializationLabel => 'विशेषज्ञता';
+
+  @override
+  String get doctorConsultationDurationLabel => 'परामर्श अवधि';
+
+  @override
+  String doctorConsultationDurationValue(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String get doctorAvailabilityLabel => 'उपलब्धता';
+
+  @override
+  String get doctorAvailabilityActive => 'सक्रिय';
+
+  @override
+  String get doctorAvailabilityInactive => 'निष्क्रिय';
+
+  @override
+  String get doctorErrorBackendNotConfigured =>
+      'डॉक्टर सूची सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get doctorErrorNetwork =>
+      'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get doctorErrorValidation =>
+      'अस्पताल सेवा डॉक्टर अनुरोध स्वीकार नहीं कर सकी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get doctorErrorServer =>
+      'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get doctorErrorInvalidResponse =>
+      'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या अस्पताल से संपर्क करें।';
+
+  @override
+  String get doctorErrorUnknown =>
+      'डॉक्टर लोड करते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।';
+
+  @override
+  String get backAction => 'वापस जाएं';
 }

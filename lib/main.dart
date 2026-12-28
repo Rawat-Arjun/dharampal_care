@@ -7,6 +7,8 @@ import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/data/api_patient_profile_service.dart';
 import 'package:dharampal_care/features/auth/data/firebase_bootstrap.dart';
 import 'package:dharampal_care/features/auth/domain/auth_service.dart';
+import 'package:dharampal_care/features/doctors/data/api_doctor_service.dart';
+import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:flutter/material.dart';
 
 Future<void> main() async {
@@ -25,12 +27,16 @@ Future<void> main() async {
     authService: authService,
     patientProfileService: ApiPatientProfileService(apiClient),
   );
+  final DoctorRepository doctorRepository = DoctorRepository(
+    service: ApiDoctorService(apiClient),
+  );
 
   runApp(
     DharampalCareApp(
       localeController: localeController,
       authController: authController,
       apiClient: apiClient,
+      doctorRepository: doctorRepository,
     ),
   );
 }

@@ -6,6 +6,9 @@ import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/core/network/api_client.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/doctors/data/api_doctor_service.dart';
+import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
+import 'package:dharampal_care/features/doctors/data/unconfigured_doctor_service.dart';
 import 'package:flutter/material.dart';
 
 /// Root widget of the Dharampal Care application.
@@ -22,13 +25,19 @@ class DharampalCareApp extends StatefulWidget {
     required this.localeController,
     required this.authController,
     this.apiClient,
+    this.doctorRepository,
   });
 
   final LocaleController localeController;
   final AuthController authController;
 
-  /// Shared authenticated API client reserved for upcoming feature milestones.
+  /// Shared authenticated API client used as the default source for features
+  /// that do not receive an explicit repository.
   final ApiClient? apiClient;
+
+  /// Repository for the doctor directory. When omitted, an API-backed
+  /// repository is created from [apiClient], or a fail-closed fallback is used.
+  final DoctorRepository? doctorRepository;
 
   @override
   State<DharampalCareApp> createState() => _DharampalCareAppState();
@@ -37,18 +46,36 @@ class DharampalCareApp extends StatefulWidget {
 class _DharampalCareAppState extends State<DharampalCareApp> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   late AuthStatus _lastStatus;
+  late DoctorRepository _doctorRepository;
 
   @override
   void initState() {
     super.initState();
+    _doctorRepository = _resolveDoctorRepository();
     _lastStatus = widget.authController.status;
     widget.authController.addListener(_onAuthStateChanged);
     unawaited(widget.authController.initialize());
   }
 
+  DoctorRepository _resolveDoctorRepository() {
+    final DoctorRepository? explicit = widget.doctorRepository;
+    if (explicit != null) {
+      return explicit;
+    }
+    final ApiClient? apiClient = widget.apiClient;
+    if (apiClient != null) {
+      return DoctorRepository(service: ApiDoctorService(apiClient));
+    }
+    return const DoctorRepository(service: UnconfiguredDoctorService());
+  }
+
   @override
   void didUpdateWidget(covariant DharampalCareApp oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.apiClient != widget.apiClient ||
+        oldWidget.doctorRepository != widget.doctorRepository) {
+      _doctorRepository = _resolveDoctorRepository();
+    }
     if (oldWidget.authController != widget.authController) {
       oldWidget.authController.removeListener(_onAuthStateChanged);
       _lastStatus = widget.authController.status;
@@ -118,6 +145,7 @@ class _DharampalCareAppState extends State<DharampalCareApp> {
           home: AuthGate(
             localeController: widget.localeController,
             authController: widget.authController,
+            doctorRepository: _doctorRepository,
           ),
         );
       },

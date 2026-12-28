@@ -3,6 +3,7 @@ import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/app/navigation/app_destination.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
 import 'package:dharampal_care/features/queue/presentation/screens/queue_screen.dart';
@@ -23,10 +24,12 @@ class MainShell extends StatefulWidget {
     super.key,
     required this.localeController,
     required this.authController,
+    this.doctorRepository,
   });
 
   final LocaleController localeController;
   final AuthController authController;
+  final DoctorRepository? doctorRepository;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -53,7 +56,8 @@ class _MainShellState extends State<MainShell> {
   @override
   void didUpdateWidget(covariant MainShell oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.localeController != widget.localeController &&
+    if ((oldWidget.localeController != widget.localeController ||
+            oldWidget.doctorRepository != widget.doctorRepository) &&
         _screens[AppDestination.home.index] != null) {
       _screens[AppDestination.home.index] = _createScreen(AppDestination.home);
     }
@@ -69,6 +73,7 @@ class _MainShellState extends State<MainShell> {
     return switch (destination) {
       AppDestination.home => HomeScreen(
         localeController: widget.localeController,
+        doctorRepository: widget.doctorRepository,
       ),
       AppDestination.queue => const QueueScreen(),
       AppDestination.appointments => const AppointmentsScreen(),

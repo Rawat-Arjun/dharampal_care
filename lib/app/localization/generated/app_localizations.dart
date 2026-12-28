@@ -943,6 +943,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get authErrorUnknown;
+
+  /// Heading above the list of active doctors on the Home destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get doctorsHeading;
+
+  /// Supporting text above the doctor list explaining that it shows active doctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Active doctors available at Dharampal Hospital.'**
+  String get doctorsSubtitle;
+
+  /// Message shown while the active doctor list is being retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading doctors...'**
+  String get doctorsLoadingMessage;
+
+  /// Title shown when the backend returns no active doctors.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors available'**
+  String get doctorsEmptyTitle;
+
+  /// Supporting message shown when the backend returns no active doctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Active doctors will appear here when available.'**
+  String get doctorsEmptyMessage;
+
+  /// Heading shown when the doctor list cannot be retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load doctors'**
+  String get doctorsErrorTitle;
+
+  /// App bar title on the doctor detail screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor details'**
+  String get doctorDetailTitle;
+
+  /// Message shown while a single doctor's details are being retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading doctor details...'**
+  String get doctorDetailLoadingMessage;
+
+  /// Heading shown when a single doctor's details cannot be retrieved.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load doctor details'**
+  String get doctorDetailErrorTitle;
+
+  /// Title shown when the requested doctor does not exist on the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor not found'**
+  String get doctorNotFoundTitle;
+
+  /// Supporting message shown when the requested doctor does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'This doctor is no longer available. Go back to see the current list of doctors.'**
+  String get doctorNotFoundMessage;
+
+  /// Label for the doctor's specialization field.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialization'**
+  String get doctorSpecializationLabel;
+
+  /// Label for the doctor's consultation duration field.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation duration'**
+  String get doctorConsultationDurationLabel;
+
+  /// Formatted consultation duration value in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String doctorConsultationDurationValue(int minutes);
+
+  /// Label for the doctor's availability status field.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get doctorAvailabilityLabel;
+
+  /// Display label for doctors whose backend availability status is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get doctorAvailabilityActive;
+
+  /// Display label for doctors whose backend availability status is inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get doctorAvailabilityInactive;
+
+  /// Doctor error explaining that no backend doctor service is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor directory is not connected yet. Please try again later or contact the hospital.'**
+  String get doctorErrorBackendNotConfigured;
+
+  /// Doctor error shown for network failures while retrieving doctors.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the hospital service. Check your internet connection and try again.'**
+  String get doctorErrorNetwork;
+
+  /// Doctor error shown when the backend rejects the doctor request as invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service could not accept the doctor request. Please try again.'**
+  String get doctorErrorValidation;
+
+  /// Doctor error shown for backend server failures.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service is having trouble right now. Please try again in a moment.'**
+  String get doctorErrorServer;
+
+  /// Doctor error shown when the doctor response cannot be validated.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital service returned an unexpected response. Please try again or contact the hospital.'**
+  String get doctorErrorInvalidResponse;
+
+  /// Generic doctor error shown for unexpected failures.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while loading doctors. Please try again.'**
+  String get doctorErrorUnknown;
+
+  /// Button label that returns to the previous screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backAction;
 }
 
 class _AppLocalizationsDelegate

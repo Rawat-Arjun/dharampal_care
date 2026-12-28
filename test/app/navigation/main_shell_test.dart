@@ -6,6 +6,7 @@ import 'package:dharampal_care/app/theme/app_theme.dart';
 import 'package:dharampal_care/core/widgets/app_status_view.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
+import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:dharampal_care/features/appointments/presentation/screens/appointments_screen.dart';
 import 'package:dharampal_care/features/home/presentation/screens/home_screen.dart';
 import 'package:dharampal_care/features/profile/presentation/screens/profile_screen.dart';
@@ -16,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/fakes.dart';
+import '../../features/doctors/fakes.dart';
 
 void _useViewport(WidgetTester tester, Size logicalSize) {
   tester.view.physicalSize = logicalSize * 3;
@@ -54,6 +56,10 @@ Future<AuthController> _loadAuthController({
   return controller;
 }
 
+DoctorRepository _doctorRepository() {
+  return DoctorRepository(service: FakeDoctorService());
+}
+
 Finder _navLabel(String label) {
   return find.descendant(
     of: find.byType(NavigationBar),
@@ -79,10 +85,15 @@ void _expectSelected(WidgetTester tester, int index) {
 /// Hosts [MainShell] exactly like the real app does, but without the welcome
 /// screen that now sits in front of it until authentication is connected.
 class _ShellHarness extends StatelessWidget {
-  const _ShellHarness({required this.controller, required this.authController});
+  const _ShellHarness({
+    required this.controller,
+    required this.authController,
+    this.doctorRepository,
+  });
 
   final LocaleController controller;
   final AuthController authController;
+  final DoctorRepository? doctorRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +108,7 @@ class _ShellHarness extends StatelessWidget {
           home: MainShell(
             localeController: controller,
             authController: authController,
+            doctorRepository: doctorRepository,
           ),
         );
       },
@@ -168,6 +180,7 @@ void main() {
         _ShellHarness(
           controller: await _loadController(),
           authController: await _loadAuthController(),
+          doctorRepository: _doctorRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -231,20 +244,8 @@ void main() {
         'Your medical records will appear here.',
         RecordsScreen,
       );
-      await select(
-        4,
-        'Profile',
-        'Profile',
-        'Patient details',
-        ProfileScreen,
-      );
-      await select(
-        0,
-        'Home',
-        'Dharampal Care',
-        'Patient services are coming soon.',
-        HomeScreen,
-      );
+      await select(4, 'Profile', 'Profile', 'Patient details', ProfileScreen);
+      await select(0, 'Home', 'Dharampal Care', 'Doctors', HomeScreen);
     });
 
     testWidgets('lazily builds destinations and keeps visited screens alive', (
@@ -268,9 +269,7 @@ void main() {
       _expectSelected(tester, 1);
       expect(find.byType(QueueScreen), findsOneWidget);
       expect(find.byType(AppEmptyState), findsOneWidget);
-      final Element queueElement = tester.element(
-        find.byType(QueueScreen),
-      );
+      final Element queueElement = tester.element(find.byType(QueueScreen));
 
       await tester.tap(_navLabel('Records'));
       await tester.pumpAndSettle();
@@ -321,36 +320,37 @@ void main() {
       );
     });
 
-    testWidgets('updates the open profile destination when controllers change', (
-      WidgetTester tester,
-    ) async {
-      _useViewport(tester, const Size(390, 844));
-      final LocaleController controller = await _loadController();
-      final AuthController first = await _loadAuthController(
-        profileFullName: 'Anita Sharma',
-      );
-      await tester.pumpWidget(
-        _ShellHarness(controller: controller, authController: first),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'updates the open profile destination when controllers change',
+      (WidgetTester tester) async {
+        _useViewport(tester, const Size(390, 844));
+        final LocaleController controller = await _loadController();
+        final AuthController first = await _loadAuthController(
+          profileFullName: 'Anita Sharma',
+        );
+        await tester.pumpWidget(
+          _ShellHarness(controller: controller, authController: first),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.tap(_navLabel('Profile'));
-      await tester.pumpAndSettle();
-      _expectSelected(tester, 4);
-      expect(find.text('Anita Sharma'), findsOneWidget);
+        await tester.tap(_navLabel('Profile'));
+        await tester.pumpAndSettle();
+        _expectSelected(tester, 4);
+        expect(find.text('Anita Sharma'), findsOneWidget);
 
-      final AuthController second = await _loadAuthController(
-        profileFullName: 'Ravi Kumar',
-      );
-      await tester.pumpWidget(
-        _ShellHarness(controller: controller, authController: second),
-      );
-      await tester.pumpAndSettle();
+        final AuthController second = await _loadAuthController(
+          profileFullName: 'Ravi Kumar',
+        );
+        await tester.pumpWidget(
+          _ShellHarness(controller: controller, authController: second),
+        );
+        await tester.pumpAndSettle();
 
-      _expectSelected(tester, 4);
-      expect(find.text('Ravi Kumar'), findsOneWidget);
-      expect(find.text('Anita Sharma'), findsNothing);
-    });
+        _expectSelected(tester, 4);
+        expect(find.text('Ravi Kumar'), findsOneWidget);
+        expect(find.text('Anita Sharma'), findsNothing);
+      },
+    );
 
     testWidgets('tapping the already selected destination keeps it selected', (
       WidgetTester tester,
@@ -420,6 +420,7 @@ void main() {
         _ShellHarness(
           controller: await _loadController(),
           authController: await _loadAuthController(),
+          doctorRepository: _doctorRepository(),
         ),
       );
       await tester.pumpAndSettle();
@@ -458,12 +459,7 @@ void main() {
               'आपके रिकॉर्ड यहाँ दिखाई देंगे।',
               RecordsScreen,
             ),
-            (
-              'प्रोफ़ाइल',
-              'प्रोफ़ाइल',
-              'मरीज़ की जानकारी',
-              ProfileScreen,
-            ),
+            ('प्रोफ़ाइल', 'प्रोफ़ाइल', 'मरीज़ की जानकारी', ProfileScreen),
           ];
 
       int index = 1;
@@ -488,7 +484,8 @@ void main() {
       await tester.pumpAndSettle();
       _expectSelected(tester, 0);
       expect(find.byType(HomeScreen), findsOneWidget);
-      expect(find.text('आपका अस्पताल, हमेशा आपके साथ।'), findsOneWidget);
+      expect(find.text('डॉक्टर'), findsOneWidget);
+      expect(find.text('Dr. Ramesh Kumar'), findsOneWidget);
     });
 
     testWidgets(

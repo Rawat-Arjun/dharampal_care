@@ -53,8 +53,14 @@ void main() {
       expect(en.profileGenderMale, 'Male');
       expect(en.profileGenderFemale, 'Female');
       expect(en.profileGenderOther, 'Other');
-      expect(en.profileFullNameInvalid, 'Enter your full name (2–100 characters).');
-      expect(en.profileDateOfBirthRequired, 'Please select your date of birth.');
+      expect(
+        en.profileFullNameInvalid,
+        'Enter your full name (2–100 characters).',
+      );
+      expect(
+        en.profileDateOfBirthRequired,
+        'Please select your date of birth.',
+      );
       expect(en.profileGenderRequired, 'Please select your gender.');
       expect(en.profileCreateAction, 'Create profile');
       expect(en.welcomeTitle, 'Welcome to Dharampal Care');
@@ -146,6 +152,63 @@ void main() {
         'Firebase authentication is not configured in this build yet. Add the '
         'Firebase project configuration to enable login.',
       );
+      expect(en.doctorsHeading, 'Doctors');
+      expect(
+        en.doctorsSubtitle,
+        'Active doctors available at Dharampal Hospital.',
+      );
+      expect(en.doctorsLoadingMessage, 'Loading doctors...');
+      expect(en.doctorsEmptyTitle, 'No doctors available');
+      expect(
+        en.doctorsEmptyMessage,
+        'Active doctors will appear here when available.',
+      );
+      expect(en.doctorsErrorTitle, "We couldn't load doctors");
+      expect(en.doctorDetailTitle, 'Doctor details');
+      expect(en.doctorDetailLoadingMessage, 'Loading doctor details...');
+      expect(en.doctorDetailErrorTitle, "We couldn't load doctor details");
+      expect(en.doctorNotFoundTitle, 'Doctor not found');
+      expect(
+        en.doctorNotFoundMessage,
+        'This doctor is no longer available. Go back to see the current list '
+        'of doctors.',
+      );
+      expect(en.doctorSpecializationLabel, 'Specialization');
+      expect(en.doctorConsultationDurationLabel, 'Consultation duration');
+      expect(en.doctorConsultationDurationValue(20), '20 minutes');
+      expect(en.doctorAvailabilityLabel, 'Availability');
+      expect(en.doctorAvailabilityActive, 'Active');
+      expect(en.doctorAvailabilityInactive, 'Inactive');
+      expect(
+        en.doctorErrorBackendNotConfigured,
+        'The doctor directory is not connected yet. Please try again later or '
+        'contact the hospital.',
+      );
+      expect(
+        en.doctorErrorNetwork,
+        "We couldn't reach the hospital service. Check your internet "
+        'connection and try again.',
+      );
+      expect(
+        en.doctorErrorValidation,
+        'The hospital service could not accept the doctor request. Please try '
+        'again.',
+      );
+      expect(
+        en.doctorErrorServer,
+        'The hospital service is having trouble right now. Please try again '
+        'in a moment.',
+      );
+      expect(
+        en.doctorErrorInvalidResponse,
+        'The hospital service returned an unexpected response. Please try '
+        'again or contact the hospital.',
+      );
+      expect(
+        en.doctorErrorUnknown,
+        'Something went wrong while loading doctors. Please try again.',
+      );
+      expect(en.backAction, 'Back');
     });
 
     test('Hindi translations load correctly', () async {
@@ -234,6 +297,48 @@ void main() {
         'आपकी सुरक्षा के लिए खाते अपने आप नहीं जोड़े जाते। उस खाते में अलग से '
         'लॉगिन करें।',
       );
+      expect(hi.doctorsHeading, 'डॉक्टर');
+      expect(hi.doctorsSubtitle, 'धरमपाल अस्पताल में उपलब्ध सक्रिय डॉक्टर।');
+      expect(hi.doctorsLoadingMessage, 'डॉक्टर लोड हो रहे हैं...');
+      expect(hi.doctorsEmptyTitle, 'कोई डॉक्टर उपलब्ध नहीं है');
+      expect(
+        hi.doctorsEmptyMessage,
+        'उपलब्ध होने पर सक्रिय डॉक्टर यहाँ दिखाई देंगे।',
+      );
+      expect(hi.doctorsErrorTitle, 'हम डॉक्टर लोड नहीं कर सके');
+      expect(hi.doctorDetailTitle, 'डॉक्टर की जानकारी');
+      expect(
+        hi.doctorDetailLoadingMessage,
+        'डॉक्टर की जानकारी लोड हो रही है...',
+      );
+      expect(hi.doctorDetailErrorTitle, 'हम डॉक्टर की जानकारी लोड नहीं कर सके');
+      expect(hi.doctorNotFoundTitle, 'डॉक्टर नहीं मिला');
+      expect(
+        hi.doctorNotFoundMessage,
+        'यह डॉक्टर अब उपलब्ध नहीं है। डॉक्टरों की मौजूदा सूची देखने के लिए '
+        'वापस जाएं।',
+      );
+      expect(hi.doctorSpecializationLabel, 'विशेषज्ञता');
+      expect(hi.doctorConsultationDurationLabel, 'परामर्श अवधि');
+      expect(hi.doctorConsultationDurationValue(20), '20 मिनट');
+      expect(hi.doctorAvailabilityLabel, 'उपलब्धता');
+      expect(hi.doctorAvailabilityActive, 'सक्रिय');
+      expect(hi.doctorAvailabilityInactive, 'निष्क्रिय');
+      expect(
+        hi.doctorErrorBackendNotConfigured,
+        'डॉक्टर सूची सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या '
+        'अस्पताल से संपर्क करें।',
+      );
+      expect(
+        hi.doctorErrorNetwork,
+        'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर '
+        'कोशिश करें।',
+      );
+      expect(
+        hi.doctorErrorServer,
+        'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+      );
+      expect(hi.backAction, 'वापस जाएं');
     });
 
     test('delegate supports only English and Hindi', () {

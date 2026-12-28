@@ -1,6 +1,7 @@
 import 'package:dharampal_care/app/app.dart';
 import 'package:dharampal_care/app/localization/locale_controller.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,12 +27,14 @@ class TestAppHarness {
     required this.authController,
     required this.authService,
     required this.profileService,
+    required this.doctorRepository,
   });
 
   final LocaleController localeController;
   final AuthController authController;
   final FakeAuthService authService;
   final FakePatientProfileService profileService;
+  final DoctorRepository? doctorRepository;
 }
 
 /// Pumps the real app wired to in-memory auth and profile services.
@@ -44,6 +47,7 @@ Future<TestAppHarness> pumpTestApp(
   FakeAuthService? authService,
   FakePatientProfileService? profileService,
   AuthController? authController,
+  DoctorRepository? doctorRepository,
 }) async {
   useViewport(tester, size);
   if (hindi) {
@@ -66,6 +70,7 @@ Future<TestAppHarness> pumpTestApp(
     DharampalCareApp(
       localeController: localeController,
       authController: controller,
+      doctorRepository: doctorRepository,
     ),
   );
   await tester.pumpAndSettle();
@@ -74,6 +79,7 @@ Future<TestAppHarness> pumpTestApp(
     authController: controller,
     authService: service,
     profileService: profiles,
+    doctorRepository: doctorRepository,
   );
 }
 

@@ -6,6 +6,7 @@ import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/profile_creation_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/profile_error_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/welcome_screen.dart';
+import 'package:dharampal_care/features/doctors/data/doctor_repository.dart';
 import 'package:flutter/material.dart';
 
 /// Chooses the top-level screen from the authentication/session state.
@@ -18,10 +19,12 @@ class AuthGate extends StatelessWidget {
     super.key,
     required this.localeController,
     required this.authController,
+    this.doctorRepository,
   });
 
   final LocaleController localeController;
   final AuthController authController;
+  final DoctorRepository? doctorRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +51,7 @@ class AuthGate extends StatelessWidget {
           AuthStatus.authenticated => MainShell(
             localeController: localeController,
             authController: authController,
+            doctorRepository: doctorRepository,
           ),
           AuthStatus.profileError => ProfileErrorScreen(
             authController: authController,
