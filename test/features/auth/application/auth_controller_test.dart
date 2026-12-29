@@ -4,6 +4,7 @@ import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/data/unconfigured_patient_profile_service.dart';
 import 'package:dharampal_care/features/auth/domain/auth_error.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
+import 'package:dharampal_care/features/auth/domain/patient_profile.dart';
 import 'package:dharampal_care/features/auth/domain/patient_profile_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -67,22 +68,18 @@ void main() {
       },
     );
 
-    test(
-      'existing Firebase session loads token then backend profile',
-      () async {
-        final _Harness harness = _createHarness(currentUser: _emailUser);
+    test('existing Firebase session loads backend profile', () async {
+      final _Harness harness = _createHarness(currentUser: _emailUser);
 
-        await harness.controller.initialize();
+      await harness.controller.initialize();
 
-        expect(harness.controller.status, AuthStatus.authenticated);
-        expect(harness.controller.isAuthenticated, isTrue);
-        expect(harness.controller.user?.uid, _emailUser.uid);
-        expect(harness.controller.profile, isNotNull);
-        expect(harness.profiles.idTokens, <String>['fake-firebase-id-token']);
-        expect(harness.auth.forceRefreshRequested, isTrue);
-        expect(harness.auth.getIdTokenCalls, 1);
-      },
-    );
+      expect(harness.controller.status, AuthStatus.authenticated);
+      expect(harness.controller.isAuthenticated, isTrue);
+      expect(harness.controller.user?.uid, _emailUser.uid);
+      expect(harness.controller.profile, isNotNull);
+      expect(harness.controller.profile?.fullName, 'Anita Sharma');
+      expect(harness.profiles.callCount, 1);
+    });
 
     test('profile failure keeps patient out of authenticated state', () async {
       final _Harness harness = _createHarness(currentUser: _emailUser);
@@ -166,19 +163,174 @@ void main() {
       expect(harness.controller.sessionNotice, isNull);
     });
 
-    test('expired Firebase token during profile load signs out', () async {
+    test('missing backend profile requires profile creation', () async {
       final _Harness harness = _createHarness(currentUser: _emailUser);
-      harness.auth.idTokenError = const AuthException(
-        AuthErrorCode.sessionExpired,
+      harness.profiles.error = const PatientProfileException(
+        PatientProfileErrorCode.notFound,
       );
 
       await harness.controller.initialize();
 
+      expect(harness.controller.status, AuthStatus.profileCreationRequired);
+      expect(harness.controller.profileError, isNull);
+      expect(harness.controller.profile, isNull);
+      expect(harness.controller.user?.uid, _emailUser.uid);
+      expect(harness.controller.isAuthenticated, isFalse);
+    });
+  });
+
+  group('Profile creation', () {
+    test(
+      'missing profile moves to creation and successful create authenticates',
+      () async {
+        final _Harness harness = _createHarness(currentUser: _emailUser);
+        harness.profiles.error = const PatientProfileException(
+          PatientProfileErrorCode.notFound,
+        );
+        await harness.controller.initialize();
+        expect(harness.controller.status, AuthStatus.profileCreationRequired);
+
+        await harness.controller.createProfile(
+          fullName: '  Anita   Sharma ',
+          dateOfBirth: DateTime.utc(1990, 1, 15),
+          gender: PatientGender.female,
+        );
+
+        expect(harness.profiles.createCallCount, 1);
+        expect(
+          harness.profiles.createCalls.single.fullName,
+          '  Anita   Sharma ',
+        );
+        expect(
+          harness.profiles.createCalls.single.dateOfBirth,
+          DateTime.utc(1990, 1, 15),
+        );
+        expect(
+          harness.profiles.createCalls.single.gender,
+          PatientGender.female,
+        );
+        expect(harness.controller.status, AuthStatus.authenticated);
+        expect(harness.controller.isAuthenticated, isTrue);
+        expect(harness.controller.profile?.fullName, 'Anita Sharma');
+        expect(harness.controller.profileError, isNull);
+      },
+    );
+
+    test(
+      'recoverable create failure keeps creation state and rethrows',
+      () async {
+        final _Harness harness = _createHarness(currentUser: _emailUser);
+        harness.profiles.error = const PatientProfileException(
+          PatientProfileErrorCode.notFound,
+        );
+        await harness.controller.initialize();
+        harness.profiles.createError = const PatientProfileException(
+          PatientProfileErrorCode.network,
+        );
+
+        await expectLater(
+          harness.controller.createProfile(
+            fullName: 'Anita Sharma',
+            dateOfBirth: DateTime.utc(1990, 1, 15),
+            gender: PatientGender.female,
+          ),
+          throwsA(
+            isA<PatientProfileException>().having(
+              (PatientProfileException error) => error.code,
+              'code',
+              PatientProfileErrorCode.network,
+            ),
+          ),
+        );
+
+        expect(harness.controller.status, AuthStatus.profileCreationRequired);
+        expect(harness.controller.profile, isNull);
+        expect(harness.controller.profileError, isNull);
+        expect(harness.controller.user?.uid, _emailUser.uid);
+        expect(harness.controller.isAuthenticated, isFalse);
+      },
+    );
+
+    test('unauthorized create failure expires the session', () async {
+      final _Harness harness = _createHarness(currentUser: _emailUser);
+      harness.profiles.error = const PatientProfileException(
+        PatientProfileErrorCode.notFound,
+      );
+      await harness.controller.initialize();
+      harness.profiles.createError = const PatientProfileException(
+        PatientProfileErrorCode.unauthorized,
+      );
+
+      await harness.controller.createProfile(
+        fullName: 'Anita Sharma',
+        dateOfBirth: DateTime.utc(1990, 1, 15),
+        gender: PatientGender.female,
+      );
+
       expect(harness.controller.status, AuthStatus.unauthenticated);
       expect(harness.controller.user, isNull);
+      expect(harness.controller.profile, isNull);
       expect(harness.controller.sessionNotice, SessionNotice.sessionExpired);
+      expect(harness.auth.currentUser, isNull);
       expect(harness.auth.calls, contains('signOut'));
-      expect(harness.profiles.callCount, 0);
+    });
+
+    test('duplicate create submission is rejected while in progress', () async {
+      final _Harness harness = _createHarness(currentUser: _emailUser);
+      harness.profiles.error = const PatientProfileException(
+        PatientProfileErrorCode.notFound,
+      );
+      await harness.controller.initialize();
+      final Completer<void> gate = Completer<void>();
+      harness.profiles.createGate = gate;
+
+      final Future<void> first = harness.controller.createProfile(
+        fullName: 'Anita Sharma',
+        dateOfBirth: DateTime.utc(1990, 1, 15),
+        gender: PatientGender.female,
+      );
+      await pumpEventQueue();
+
+      await expectLater(
+        harness.controller.createProfile(
+          fullName: 'Anita Sharma',
+          dateOfBirth: DateTime.utc(1990, 1, 15),
+          gender: PatientGender.female,
+        ),
+        throwsA(
+          isA<AuthException>().having(
+            (AuthException error) => error.code,
+            'code',
+            AuthErrorCode.operationInProgress,
+          ),
+        ),
+      );
+
+      gate.complete();
+      await first;
+      expect(harness.controller.status, AuthStatus.authenticated);
+      expect(harness.profiles.createCallCount, 1);
+    });
+
+    test('createProfile requires profile creation state', () async {
+      final _Harness harness = _createHarness();
+      await harness.controller.initialize();
+
+      await expectLater(
+        harness.controller.createProfile(
+          fullName: 'Anita Sharma',
+          dateOfBirth: DateTime.utc(1990, 1, 15),
+          gender: PatientGender.female,
+        ),
+        throwsA(
+          isA<AuthException>().having(
+            (AuthException error) => error.code,
+            'code',
+            AuthErrorCode.notAuthenticated,
+          ),
+        ),
+      );
+      expect(harness.profiles.createCallCount, 0);
     });
   });
 
@@ -196,7 +348,7 @@ void main() {
       expect(harness.controller.status, AuthStatus.authenticated);
       expect(harness.controller.user?.displayName, 'Anita Sharma');
       expect(harness.controller.user?.hasEmailProvider, isTrue);
-      expect(harness.profiles.idTokens, <String>['fake-firebase-id-token']);
+      expect(harness.profiles.callCount, 1);
     });
 
     test('login passes trimmed email and loads profile', () async {
@@ -342,7 +494,7 @@ void main() {
       expect(harness.controller.status, AuthStatus.authenticated);
       expect(harness.controller.user?.hasPhoneProvider, isTrue);
       expect(harness.controller.user?.phoneNumber, '+919876543210');
-      expect(harness.profiles.idTokens, <String>['fake-firebase-id-token']);
+      expect(harness.profiles.callCount, 1);
     });
 
     test('wrong OTP propagates safely and allows a later attempt', () async {

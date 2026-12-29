@@ -29,6 +29,18 @@ void main() {
         'This service will be available soon.',
       );
       expect(en.homeContinueButton, 'Continue');
+      expect(en.homeGreeting('Anita Sharma'), 'Hello, Anita Sharma');
+      expect(en.homeGreetingFallback, 'Welcome');
+      expect(en.homeGreetingSubtitle, 'Welcome back to Dharampal Care.');
+      expect(en.homeQuickActionsHeading, 'Quick actions');
+      expect(en.homeUpcomingAppointmentHeading, 'Upcoming appointment');
+      expect(en.homeNoUpcomingAppointmentTitle, 'No upcoming appointment');
+      expect(
+        en.homeNoUpcomingAppointmentMessage,
+        'When you book an appointment, your next visit will appear here.',
+      );
+      expect(en.homeViewAllAppointmentsAction, 'View all appointments');
+      expect(en.homeSeeAllDoctorsAction, 'View all doctors');
       expect(en.languageSelectorLabel, 'Choose language');
       expect(en.languageEnglish, 'English');
       expect(en.languageHindi, 'हिंदी');
@@ -42,12 +54,113 @@ void main() {
         en.queuePlaceholder,
         'Your queue number and status will appear here.',
       );
+      expect(en.queueHeading, 'Your live queue');
+      expect(
+        en.queueSubtitle,
+        'Track your token, position and estimated wait.',
+      );
+      expect(en.queueLoadingMessage, 'Loading your queue status...');
+      expect(en.queueEmptyTitle, 'No active queue');
+      expect(
+        en.queueEmptyMessage,
+        'You do not have an active queue token right now. When hospital staff '
+        'add you to a queue, your token will appear here.',
+      );
+      expect(en.queueRefreshAction, 'Refresh queue');
+      expect(en.queueErrorTitle, "We couldn't load your queue");
+      expect(
+        en.queueErrorBackendNotConfigured,
+        'The queue service is not connected yet. Please try again later or '
+        'contact the hospital.',
+      );
+      expect(
+        en.queueErrorNetwork,
+        "We couldn't reach the hospital service. Check your internet "
+        'connection and try again.',
+      );
+      expect(
+        en.queueErrorValidation,
+        'The hospital service could not complete the queue request. Please try '
+        'again.',
+      );
+      expect(
+        en.queueErrorForbidden,
+        'You do not have access to this queue entry.',
+      );
+      expect(
+        en.queueErrorProfileNotFound,
+        "We couldn't find your patient profile. Please sign out and sign in "
+        'again.',
+      );
+      expect(
+        en.queueErrorNotFound,
+        'This queue entry could not be found. Refresh to see your latest queue '
+        'status.',
+      );
+      expect(
+        en.queueErrorServer,
+        'The hospital service is having trouble right now. Please try again in '
+        'a moment.',
+      );
+      expect(
+        en.queueErrorInvalidResponse,
+        'The hospital service returned an unexpected response. Please try '
+        'again or contact the hospital.',
+      );
+      expect(
+        en.queueErrorUnknown,
+        'Something went wrong while loading your queue. Please try again.',
+      );
+      expect(en.queueTokenValue(5), 'Token 5');
+      expect(en.queuePositionLabel, 'Queue position');
+      expect(en.queuePositionValue(3), 'Position 3');
+      expect(en.queuePositionUnavailable, 'Position not available right now.');
+      expect(en.queueEstimatedWaitLabel, 'Estimated waiting time');
+      expect(en.queueEstimatedWaitValue(20), '20 min');
+      expect(en.queuePriorityLabel, 'Priority');
+      expect(en.queuePriorityNormal, 'Normal');
+      expect(en.queuePriorityEmergency, 'Emergency');
+      expect(en.queueDateLabel, 'Queue date');
+      expect(en.queueStatusWaiting, 'Waiting');
+      expect(en.queueStatusCalled, 'Called');
+      expect(en.queueStatusServing, 'Now serving');
+      expect(en.queueStatusCompleted, 'Completed');
+      expect(en.queueStatusSkipped, 'Skipped');
+      expect(en.queueStatusCancelled, 'Cancelled');
+      expect(en.queueRecentStatusHeading, 'Recent queue status');
+      expect(
+        en.queueTerminalCompletedMessage,
+        'Your visit for this token is complete.',
+      );
+      expect(
+        en.queueTerminalSkippedMessage,
+        'This token was skipped in the queue.',
+      );
+      expect(
+        en.queueTerminalCancelledMessage,
+        'This queue token was cancelled.',
+      );
       expect(en.appointmentsTitle, 'Appointments');
       expect(en.appointmentsPlaceholder, 'Your appointments will appear here.');
       expect(en.recordsTitle, 'Records');
       expect(en.recordsPlaceholder, 'Your medical records will appear here.');
       expect(en.profileTitle, 'Profile');
-      expect(en.profilePlaceholder, 'Your profile details will appear here.');
+      expect(en.profileDetailsHeading, 'Patient details');
+      expect(en.profileCreationTitle, 'Create your profile');
+      expect(en.profileDateOfBirthLabel, 'Date of birth');
+      expect(en.profileGenderMale, 'Male');
+      expect(en.profileGenderFemale, 'Female');
+      expect(en.profileGenderOther, 'Other');
+      expect(
+        en.profileFullNameInvalid,
+        'Enter your full name (2–100 characters).',
+      );
+      expect(
+        en.profileDateOfBirthRequired,
+        'Please select your date of birth.',
+      );
+      expect(en.profileGenderRequired, 'Please select your gender.');
+      expect(en.profileCreateAction, 'Create profile');
       expect(en.welcomeTitle, 'Welcome to Dharampal Care');
       expect(
         en.welcomeDescription,
@@ -137,6 +250,63 @@ void main() {
         'Firebase authentication is not configured in this build yet. Add the '
         'Firebase project configuration to enable login.',
       );
+      expect(en.doctorsHeading, 'Doctors');
+      expect(
+        en.doctorsSubtitle,
+        'Active doctors available at Dharampal Hospital.',
+      );
+      expect(en.doctorsLoadingMessage, 'Loading doctors...');
+      expect(en.doctorsEmptyTitle, 'No doctors available');
+      expect(
+        en.doctorsEmptyMessage,
+        'Active doctors will appear here when available.',
+      );
+      expect(en.doctorsErrorTitle, "We couldn't load doctors");
+      expect(en.doctorDetailTitle, 'Doctor details');
+      expect(en.doctorDetailLoadingMessage, 'Loading doctor details...');
+      expect(en.doctorDetailErrorTitle, "We couldn't load doctor details");
+      expect(en.doctorNotFoundTitle, 'Doctor not found');
+      expect(
+        en.doctorNotFoundMessage,
+        'This doctor is no longer available. Go back to see the current list '
+        'of doctors.',
+      );
+      expect(en.doctorSpecializationLabel, 'Specialization');
+      expect(en.doctorConsultationDurationLabel, 'Consultation duration');
+      expect(en.doctorConsultationDurationValue(20), '20 minutes');
+      expect(en.doctorAvailabilityLabel, 'Availability');
+      expect(en.doctorAvailabilityActive, 'Active');
+      expect(en.doctorAvailabilityInactive, 'Inactive');
+      expect(
+        en.doctorErrorBackendNotConfigured,
+        'The doctor directory is not connected yet. Please try again later or '
+        'contact the hospital.',
+      );
+      expect(
+        en.doctorErrorNetwork,
+        "We couldn't reach the hospital service. Check your internet "
+        'connection and try again.',
+      );
+      expect(
+        en.doctorErrorValidation,
+        'The hospital service could not accept the doctor request. Please try '
+        'again.',
+      );
+      expect(
+        en.doctorErrorServer,
+        'The hospital service is having trouble right now. Please try again '
+        'in a moment.',
+      );
+      expect(
+        en.doctorErrorInvalidResponse,
+        'The hospital service returned an unexpected response. Please try '
+        'again or contact the hospital.',
+      );
+      expect(
+        en.doctorErrorUnknown,
+        'Something went wrong while loading doctors. Please try again.',
+      );
+      expect(en.backAction, 'Back');
     });
 
     test('Hindi translations load correctly', () async {
@@ -153,6 +323,18 @@ void main() {
       );
       expect(hi.homeServiceUnavailableMessage, 'यह सेवा जल्द उपलब्ध होगी।');
       expect(hi.homeContinueButton, 'आगे बढ़ें');
+      expect(hi.homeGreeting('Anita Sharma'), 'नमस्ते, Anita Sharma');
+      expect(hi.homeGreetingFallback, 'स्वागत है');
+      expect(hi.homeGreetingSubtitle, 'धरमपाल केयर में आपका फिर से स्वागत है।');
+      expect(hi.homeQuickActionsHeading, 'त्वरित कार्य');
+      expect(hi.homeUpcomingAppointmentHeading, 'आगामी अपॉइंटमेंट');
+      expect(hi.homeNoUpcomingAppointmentTitle, 'कोई आगामी अपॉइंटमेंट नहीं');
+      expect(
+        hi.homeNoUpcomingAppointmentMessage,
+        'जब आप अपॉइंटमेंट बुक करेंगे, तो आपकी अगली विज़िट यहाँ दिखाई देगी।',
+      );
+      expect(hi.homeViewAllAppointmentsAction, 'सभी अपॉइंटमेंट देखें');
+      expect(hi.homeSeeAllDoctorsAction, 'सभी डॉक्टर देखें');
       expect(hi.languageSelectorLabel, 'भाषा चुनें');
       expect(hi.languageEnglish, 'English');
       expect(hi.languageHindi, 'हिंदी');
@@ -163,15 +345,97 @@ void main() {
       expect(hi.navProfile, 'प्रोफ़ाइल');
       expect(hi.queueTitle, 'मेरी कतार');
       expect(hi.queuePlaceholder, 'आपकी कतार की जानकारी यहाँ दिखाई देगी।');
+      expect(hi.queueHeading, 'आपकी लाइव कतार');
+      expect(
+        hi.queueSubtitle,
+        'अपना टोकन, कतार में स्थान और अनुमानित प्रतीक्षा समय देखें।',
+      );
+      expect(hi.queueLoadingMessage, 'आपकी कतार की स्थिति लोड हो रही है...');
+      expect(hi.queueEmptyTitle, 'कोई सक्रिय कतार नहीं');
+      expect(
+        hi.queueEmptyMessage,
+        'अभी आपका कोई सक्रिय क्यू टोकन नहीं है। जब अस्पताल का स्टाफ आपको '
+        'कतार में जोड़ेगा, तो आपका टोकन यहाँ दिखाई देगा।',
+      );
+      expect(hi.queueRefreshAction, 'कतार रीफ़्रेश करें');
+      expect(hi.queueErrorTitle, 'हम आपकी कतार लोड नहीं कर सके');
+      expect(
+        hi.queueErrorBackendNotConfigured,
+        'कतार सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या अस्पताल '
+        'से संपर्क करें।',
+      );
+      expect(
+        hi.queueErrorNetwork,
+        'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और '
+        'फिर कोशिश करें।',
+      );
+      expect(
+        hi.queueErrorValidation,
+        'अस्पताल सेवा कतार अनुरोध पूरा नहीं कर सकी। कृपया फिर कोशिश करें।',
+      );
+      expect(
+        hi.queueErrorForbidden,
+        'आपको इस कतार प्रविष्टि का एक्सेस नहीं है।',
+      );
+      expect(
+        hi.queueErrorProfileNotFound,
+        'हमें आपकी मरीज़ प्रोफ़ाइल नहीं मिली। कृपया साइन आउट करके फिर से '
+        'लॉगिन करें।',
+      );
+      expect(
+        hi.queueErrorNotFound,
+        'यह कतार प्रविष्टि नहीं मिली। अपनी नवीनतम कतार स्थिति देखने के लिए '
+        'रीफ़्रेश करें।',
+      );
+      expect(
+        hi.queueErrorServer,
+        'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+      );
+      expect(
+        hi.queueErrorInvalidResponse,
+        'अस्पताल सेवा से अनपेक्षित जवाब मिला। कृपया फिर कोशिश करें या '
+        'अस्पताल से संपर्क करें।',
+      );
+      expect(
+        hi.queueErrorUnknown,
+        'कतार लोड करते समय कुछ गलत हुआ। कृपया फिर कोशिश करें।',
+      );
+      expect(hi.queueTokenValue(5), 'टोकन 5');
+      expect(hi.queuePositionLabel, 'कतार में स्थान');
+      expect(hi.queuePositionValue(3), 'स्थान 3');
+      expect(hi.queuePositionUnavailable, 'स्थान अभी उपलब्ध नहीं है।');
+      expect(hi.queueEstimatedWaitLabel, 'अनुमानित प्रतीक्षा समय');
+      expect(hi.queueEstimatedWaitValue(20), '20 मिनट');
+      expect(hi.queuePriorityLabel, 'प्राथमिकता');
+      expect(hi.queuePriorityNormal, 'सामान्य');
+      expect(hi.queuePriorityEmergency, 'आपातकाल');
+      expect(hi.queueDateLabel, 'कतार की तारीख');
+      expect(hi.queueStatusWaiting, 'प्रतीक्षा में');
+      expect(hi.queueStatusCalled, 'बुलाया गया');
+      expect(hi.queueStatusServing, 'अभी सेवा में');
+      expect(hi.queueStatusCompleted, 'पूरा हुआ');
+      expect(hi.queueStatusSkipped, 'छोड़ दिया गया');
+      expect(hi.queueStatusCancelled, 'रद्द किया गया');
+      expect(hi.queueRecentStatusHeading, 'हाल की कतार स्थिति');
+      expect(
+        hi.queueTerminalCompletedMessage,
+        'इस टोकन के लिए आपकी विज़िट पूरी हो गई है।',
+      );
+      expect(hi.queueTerminalSkippedMessage, 'कतार में यह टोकन छोड़ दिया गया।');
+      expect(
+        hi.queueTerminalCancelledMessage,
+        'यह कतार टोकन रद्द कर दिया गया।',
+      );
       expect(hi.appointmentsTitle, 'अपॉइंटमेंट');
       expect(hi.appointmentsPlaceholder, 'आपके अपॉइंटमेंट यहाँ दिखाई देंगे।');
       expect(hi.recordsTitle, 'रिकॉर्ड');
       expect(hi.recordsPlaceholder, 'आपके रिकॉर्ड यहाँ दिखाई देंगे।');
       expect(hi.profileTitle, 'प्रोफ़ाइल');
-      expect(
-        hi.profilePlaceholder,
-        'आपकी प्रोफ़ाइल की जानकारी यहाँ दिखाई देगी।',
-      );
+      expect(hi.profileDetailsHeading, 'मरीज़ की जानकारी');
+      expect(hi.profileCreationTitle, 'अपनी प्रोफ़ाइल बनाएं');
+      expect(hi.profileDateOfBirthLabel, 'जन्म तिथि');
+      expect(hi.profileGenderFemale, 'महिला');
+      expect(hi.profileCreateAction, 'प्रोफ़ाइल बनाएं');
       expect(hi.welcomeTitle, 'धरमपाल केयर में आपका स्वागत है');
       expect(hi.loginAction, 'लॉगिन');
       expect(hi.createAccountAction, 'खाता बनाएं');
@@ -224,6 +488,48 @@ void main() {
         'आपकी सुरक्षा के लिए खाते अपने आप नहीं जोड़े जाते। उस खाते में अलग से '
         'लॉगिन करें।',
       );
+      expect(hi.doctorsHeading, 'डॉक्टर');
+      expect(hi.doctorsSubtitle, 'धरमपाल अस्पताल में उपलब्ध सक्रिय डॉक्टर।');
+      expect(hi.doctorsLoadingMessage, 'डॉक्टर लोड हो रहे हैं...');
+      expect(hi.doctorsEmptyTitle, 'कोई डॉक्टर उपलब्ध नहीं है');
+      expect(
+        hi.doctorsEmptyMessage,
+        'उपलब्ध होने पर सक्रिय डॉक्टर यहाँ दिखाई देंगे।',
+      );
+      expect(hi.doctorsErrorTitle, 'हम डॉक्टर लोड नहीं कर सके');
+      expect(hi.doctorDetailTitle, 'डॉक्टर की जानकारी');
+      expect(
+        hi.doctorDetailLoadingMessage,
+        'डॉक्टर की जानकारी लोड हो रही है...',
+      );
+      expect(hi.doctorDetailErrorTitle, 'हम डॉक्टर की जानकारी लोड नहीं कर सके');
+      expect(hi.doctorNotFoundTitle, 'डॉक्टर नहीं मिला');
+      expect(
+        hi.doctorNotFoundMessage,
+        'यह डॉक्टर अब उपलब्ध नहीं है। डॉक्टरों की मौजूदा सूची देखने के लिए '
+        'वापस जाएं।',
+      );
+      expect(hi.doctorSpecializationLabel, 'विशेषज्ञता');
+      expect(hi.doctorConsultationDurationLabel, 'परामर्श अवधि');
+      expect(hi.doctorConsultationDurationValue(20), '20 मिनट');
+      expect(hi.doctorAvailabilityLabel, 'उपलब्धता');
+      expect(hi.doctorAvailabilityActive, 'सक्रिय');
+      expect(hi.doctorAvailabilityInactive, 'निष्क्रिय');
+      expect(
+        hi.doctorErrorBackendNotConfigured,
+        'डॉक्टर सूची सेवा अभी जुड़ी नहीं है। कृपया बाद में फिर कोशिश करें या '
+        'अस्पताल से संपर्क करें।',
+      );
+      expect(
+        hi.doctorErrorNetwork,
+        'अस्पताल सेवा से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर '
+        'कोशिश करें।',
+      );
+      expect(
+        hi.doctorErrorServer,
+        'अस्पताल सेवा में अभी समस्या है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+      );
+      expect(hi.backAction, 'वापस जाएं');
     });
 
     test('delegate supports only English and Hindi', () {

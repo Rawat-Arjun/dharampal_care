@@ -25,6 +25,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeContinueButton => 'Continue';
 
   @override
+  String homeGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get homeGreetingFallback => 'Welcome';
+
+  @override
+  String get homeGreetingSubtitle => 'Welcome back to Dharampal Care.';
+
+  @override
+  String get homeQuickActionsHeading => 'Quick actions';
+
+  @override
+  String get homeUpcomingAppointmentHeading => 'Upcoming appointment';
+
+  @override
+  String get homeNoUpcomingAppointmentTitle => 'No upcoming appointment';
+
+  @override
+  String get homeNoUpcomingAppointmentMessage =>
+      'When you book an appointment, your next visit will appear here.';
+
+  @override
+  String get homeViewAllAppointmentsAction => 'View all appointments';
+
+  @override
+  String get homeSeeAllDoctorsAction => 'View all doctors';
+
+  @override
   String get languageSelectorLabel => 'Choose language';
 
   @override
@@ -56,6 +86,132 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your queue number and status will appear here.';
 
   @override
+  String get queueHeading => 'Your live queue';
+
+  @override
+  String get queueSubtitle => 'Track your token, position and estimated wait.';
+
+  @override
+  String get queueLoadingMessage => 'Loading your queue status...';
+
+  @override
+  String get queueEmptyTitle => 'No active queue';
+
+  @override
+  String get queueEmptyMessage =>
+      'You do not have an active queue token right now. When hospital staff add you to a queue, your token will appear here.';
+
+  @override
+  String get queueRefreshAction => 'Refresh queue';
+
+  @override
+  String get queueErrorTitle => 'We couldn\'t load your queue';
+
+  @override
+  String get queueErrorBackendNotConfigured =>
+      'The queue service is not connected yet. Please try again later or contact the hospital.';
+
+  @override
+  String get queueErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get queueErrorValidation =>
+      'The hospital service could not complete the queue request. Please try again.';
+
+  @override
+  String get queueErrorForbidden =>
+      'You do not have access to this queue entry.';
+
+  @override
+  String get queueErrorProfileNotFound =>
+      'We couldn\'t find your patient profile. Please sign out and sign in again.';
+
+  @override
+  String get queueErrorNotFound =>
+      'This queue entry could not be found. Refresh to see your latest queue status.';
+
+  @override
+  String get queueErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get queueErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get queueErrorUnknown =>
+      'Something went wrong while loading your queue. Please try again.';
+
+  @override
+  String queueTokenValue(int number) {
+    return 'Token $number';
+  }
+
+  @override
+  String get queuePositionLabel => 'Queue position';
+
+  @override
+  String queuePositionValue(int position) {
+    return 'Position $position';
+  }
+
+  @override
+  String get queuePositionUnavailable => 'Position not available right now.';
+
+  @override
+  String get queueEstimatedWaitLabel => 'Estimated waiting time';
+
+  @override
+  String queueEstimatedWaitValue(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get queuePriorityLabel => 'Priority';
+
+  @override
+  String get queuePriorityNormal => 'Normal';
+
+  @override
+  String get queuePriorityEmergency => 'Emergency';
+
+  @override
+  String get queueDateLabel => 'Queue date';
+
+  @override
+  String get queueStatusWaiting => 'Waiting';
+
+  @override
+  String get queueStatusCalled => 'Called';
+
+  @override
+  String get queueStatusServing => 'Now serving';
+
+  @override
+  String get queueStatusCompleted => 'Completed';
+
+  @override
+  String get queueStatusSkipped => 'Skipped';
+
+  @override
+  String get queueStatusCancelled => 'Cancelled';
+
+  @override
+  String get queueRecentStatusHeading => 'Recent queue status';
+
+  @override
+  String get queueTerminalCompletedMessage =>
+      'Your visit for this token is complete.';
+
+  @override
+  String get queueTerminalSkippedMessage =>
+      'This token was skipped in the queue.';
+
+  @override
+  String get queueTerminalCancelledMessage => 'This queue token was cancelled.';
+
+  @override
   String get appointmentsTitle => 'Appointments';
 
   @override
@@ -71,7 +227,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Profile';
 
   @override
-  String get profilePlaceholder => 'Your profile details will appear here.';
+  String get profileDetailsHeading => 'Patient details';
+
+  @override
+  String get profileCreationTitle => 'Create your profile';
+
+  @override
+  String get profileCreationSubtitle =>
+      'Add your details to set up your patient profile at Dharampal Hospital.';
+
+  @override
+  String get profileFullNameInvalid =>
+      'Enter your full name (2–100 characters).';
+
+  @override
+  String get profileDateOfBirthLabel => 'Date of birth';
+
+  @override
+  String get profileDateOfBirthHint => 'Select your date of birth';
+
+  @override
+  String get profileDateOfBirthRequired => 'Please select your date of birth.';
+
+  @override
+  String get profileGenderLabel => 'Gender';
+
+  @override
+  String get profileGenderMale => 'Male';
+
+  @override
+  String get profileGenderFemale => 'Female';
+
+  @override
+  String get profileGenderOther => 'Other';
+
+  @override
+  String get profileGenderRequired => 'Please select your gender.';
+
+  @override
+  String get profileCreateAction => 'Create profile';
 
   @override
   String get welcomeTitle => 'Welcome to Dharampal Care';
@@ -442,4 +636,269 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get doctorsHeading => 'Doctors';
+
+  @override
+  String get doctorsSubtitle =>
+      'Active doctors available at Dharampal Hospital.';
+
+  @override
+  String get doctorsLoadingMessage => 'Loading doctors...';
+
+  @override
+  String get doctorsEmptyTitle => 'No doctors available';
+
+  @override
+  String get doctorsEmptyMessage =>
+      'Active doctors will appear here when available.';
+
+  @override
+  String get doctorsErrorTitle => 'We couldn\'t load doctors';
+
+  @override
+  String get doctorDetailTitle => 'Doctor details';
+
+  @override
+  String get doctorDetailLoadingMessage => 'Loading doctor details...';
+
+  @override
+  String get doctorDetailErrorTitle => 'We couldn\'t load doctor details';
+
+  @override
+  String get doctorNotFoundTitle => 'Doctor not found';
+
+  @override
+  String get doctorNotFoundMessage =>
+      'This doctor is no longer available. Go back to see the current list of doctors.';
+
+  @override
+  String get doctorSpecializationLabel => 'Specialization';
+
+  @override
+  String get doctorConsultationDurationLabel => 'Consultation duration';
+
+  @override
+  String doctorConsultationDurationValue(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get doctorAvailabilityLabel => 'Availability';
+
+  @override
+  String get doctorAvailabilityActive => 'Active';
+
+  @override
+  String get doctorAvailabilityInactive => 'Inactive';
+
+  @override
+  String get doctorErrorBackendNotConfigured =>
+      'The doctor directory is not connected yet. Please try again later or contact the hospital.';
+
+  @override
+  String get doctorErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get doctorErrorValidation =>
+      'The hospital service could not accept the doctor request. Please try again.';
+
+  @override
+  String get doctorErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get doctorErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get doctorErrorUnknown =>
+      'Something went wrong while loading doctors. Please try again.';
+
+  @override
+  String get backAction => 'Back';
+
+  @override
+  String get doctorNotAvailableForBooking =>
+      'This doctor is not currently available for booking.';
+
+  @override
+  String get appointmentsHeading => 'My appointments';
+
+  @override
+  String get appointmentsSubtitle =>
+      'Your booked and past appointments at Dharampal Hospital.';
+
+  @override
+  String get appointmentsLoadingMessage => 'Loading appointments...';
+
+  @override
+  String get appointmentsEmptyTitle => 'No appointments yet';
+
+  @override
+  String get appointmentsEmptyMessage =>
+      'Appointments you book will appear here.';
+
+  @override
+  String get appointmentsErrorTitle => 'We couldn\'t load appointments';
+
+  @override
+  String get appointmentsRefreshAction => 'Refresh';
+
+  @override
+  String get appointmentDetailTitle => 'Appointment details';
+
+  @override
+  String get appointmentDetailLoadingMessage =>
+      'Loading appointment details...';
+
+  @override
+  String get appointmentDetailErrorTitle =>
+      'We couldn\'t load appointment details';
+
+  @override
+  String get appointmentNotFoundTitle => 'Appointment not found';
+
+  @override
+  String get appointmentNotFoundMessage =>
+      'This appointment is no longer available. Go back to see your appointments.';
+
+  @override
+  String get appointmentDoctorLabel => 'Doctor';
+
+  @override
+  String get appointmentDateTimeLabel => 'Date and time';
+
+  @override
+  String get appointmentDurationLabel => 'Duration';
+
+  @override
+  String appointmentDurationValue(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get appointmentStatusLabel => 'Status';
+
+  @override
+  String get appointmentStatusBooked => 'Booked';
+
+  @override
+  String get appointmentStatusCancelled => 'Cancelled';
+
+  @override
+  String get appointmentStatusCompleted => 'Completed';
+
+  @override
+  String get appointmentCancelAction => 'Cancel appointment';
+
+  @override
+  String get appointmentCancelConfirmTitle => 'Cancel this appointment?';
+
+  @override
+  String get appointmentCancelConfirmMessage =>
+      'This will cancel your appointment. You can book a new appointment later.';
+
+  @override
+  String get appointmentCancelConfirmKeep => 'Keep appointment';
+
+  @override
+  String get appointmentCancelSuccessMessage => 'Appointment cancelled.';
+
+  @override
+  String get appointmentBookingTitle => 'Book appointment';
+
+  @override
+  String get appointmentBookingHeading => 'Choose a date and time';
+
+  @override
+  String get appointmentBookingSubtitle =>
+      'Select when you would like to consult this doctor.';
+
+  @override
+  String get appointmentDateLabel => 'Date';
+
+  @override
+  String get appointmentDateHint => 'Select a date';
+
+  @override
+  String get appointmentDateRequired => 'Please select a date.';
+
+  @override
+  String get appointmentTimeLabel => 'Time';
+
+  @override
+  String get appointmentTimeHint => 'Select a time';
+
+  @override
+  String get appointmentTimeRequired => 'Please select a time.';
+
+  @override
+  String get appointmentDateTimeFuture =>
+      'Please choose a date and time in the future.';
+
+  @override
+  String get appointmentDatePickerHelp => 'Select appointment date';
+
+  @override
+  String get appointmentTimePickerHelp => 'Select appointment time';
+
+  @override
+  String get appointmentBookingSubmitAction => 'Book appointment';
+
+  @override
+  String get appointmentBookingSuccessTitle => 'Appointment booked';
+
+  @override
+  String get appointmentBookingSuccessMessage =>
+      'Your appointment has been booked.';
+
+  @override
+  String get appointmentBookingDoneAction => 'Done';
+
+  @override
+  String get appointmentErrorBackendNotConfigured =>
+      'The appointment service is not connected yet. Please try again later or contact the hospital.';
+
+  @override
+  String get appointmentErrorNetwork =>
+      'We couldn\'t reach the hospital service. Check your internet connection and try again.';
+
+  @override
+  String get appointmentErrorValidation =>
+      'The hospital service could not accept the appointment request. Please check the details and try again.';
+
+  @override
+  String get appointmentErrorConflict =>
+      'The selected doctor or time is no longer available. Please choose again.';
+
+  @override
+  String get appointmentErrorCancelConflict =>
+      'Only booked appointments can be cancelled.';
+
+  @override
+  String get appointmentErrorForbidden =>
+      'You do not have access to this appointment.';
+
+  @override
+  String get appointmentErrorNotFoundList =>
+      'We couldn\'t find your patient profile. Please sign out and sign in again.';
+
+  @override
+  String get appointmentErrorNotFoundBooking =>
+      'The doctor or patient profile could not be found. Please go back and try again.';
+
+  @override
+  String get appointmentErrorServer =>
+      'The hospital service is having trouble right now. Please try again in a moment.';
+
+  @override
+  String get appointmentErrorInvalidResponse =>
+      'The hospital service returned an unexpected response. Please try again or contact the hospital.';
+
+  @override
+  String get appointmentErrorUnknown =>
+      'Something went wrong while managing appointments. Please try again.';
 }

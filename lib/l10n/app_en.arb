@@ -20,6 +20,48 @@
   "@homeContinueButton": {
     "description": "Label of the temporary continue button on the placeholder home screen."
   },
+  "homeGreeting": "Hello, {name}",
+  "@homeGreeting": {
+    "description": "Greeting on the patient home dashboard that includes the patient's full name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Anita Sharma"
+      }
+    }
+  },
+  "homeGreetingFallback": "Welcome",
+  "@homeGreetingFallback": {
+    "description": "Greeting on the patient home dashboard when no profile name is available."
+  },
+  "homeGreetingSubtitle": "Welcome back to Dharampal Care.",
+  "@homeGreetingSubtitle": {
+    "description": "Supporting welcome text shown below the patient greeting on the home dashboard."
+  },
+  "homeQuickActionsHeading": "Quick actions",
+  "@homeQuickActionsHeading": {
+    "description": "Heading above the quick navigation actions on the patient home dashboard."
+  },
+  "homeUpcomingAppointmentHeading": "Upcoming appointment",
+  "@homeUpcomingAppointmentHeading": {
+    "description": "Heading above the next upcoming appointment summary on the home dashboard."
+  },
+  "homeNoUpcomingAppointmentTitle": "No upcoming appointment",
+  "@homeNoUpcomingAppointmentTitle": {
+    "description": "Title shown in the home dashboard when the patient has no future booked appointment."
+  },
+  "homeNoUpcomingAppointmentMessage": "When you book an appointment, your next visit will appear here.",
+  "@homeNoUpcomingAppointmentMessage": {
+    "description": "Supporting text shown in the home dashboard when the patient has no future booked appointment."
+  },
+  "homeViewAllAppointmentsAction": "View all appointments",
+  "@homeViewAllAppointmentsAction": {
+    "description": "Button label that opens the Appointments tab from the home dashboard."
+  },
+  "homeSeeAllDoctorsAction": "View all doctors",
+  "@homeSeeAllDoctorsAction": {
+    "description": "Button label that opens the full doctor directory from the home dashboard preview."
+  },
   "languageSelectorLabel": "Choose language",
   "@languageSelectorLabel": {
     "description": "Label above the English and Hindi language selector."
@@ -60,6 +102,168 @@
   "@queuePlaceholder": {
     "description": "Temporary message on the queue screen explaining what will appear there."
   },
+  "queueHeading": "Your live queue",
+  "@queueHeading": {
+    "description": "Heading at the top of the live queue screen above the patient's active tokens."
+  },
+  "queueSubtitle": "Track your token, position and estimated wait.",
+  "@queueSubtitle": {
+    "description": "Supporting text under the live queue heading explaining what the screen shows."
+  },
+  "queueLoadingMessage": "Loading your queue status...",
+  "@queueLoadingMessage": {
+    "description": "Loading message shown while the patient's active queue and status are fetched."
+  },
+  "queueEmptyTitle": "No active queue",
+  "@queueEmptyTitle": {
+    "description": "Title shown when the patient has no active queue token."
+  },
+  "queueEmptyMessage": "You do not have an active queue token right now. When hospital staff add you to a queue, your token will appear here.",
+  "@queueEmptyMessage": {
+    "description": "Supporting text shown when the patient has no active queue token."
+  },
+  "queueRefreshAction": "Refresh queue",
+  "@queueRefreshAction": {
+    "description": "Button label that manually refreshes the patient's live queue status."
+  },
+  "queueErrorTitle": "We couldn't load your queue",
+  "@queueErrorTitle": {
+    "description": "Title shown when the patient's queue could not be loaded."
+  },
+  "queueErrorBackendNotConfigured": "The queue service is not connected yet. Please try again later or contact the hospital.",
+  "@queueErrorBackendNotConfigured": {
+    "description": "Queue error explaining that no backend queue service is configured."
+  },
+  "queueErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@queueErrorNetwork": {
+    "description": "Queue error shown for network failures."
+  },
+  "queueErrorValidation": "The hospital service could not complete the queue request. Please try again.",
+  "@queueErrorValidation": {
+    "description": "Queue error shown when the backend rejects a queue request as invalid."
+  },
+  "queueErrorForbidden": "You do not have access to this queue entry.",
+  "@queueErrorForbidden": {
+    "description": "Queue error shown when the signed-in patient cannot access the queue entry."
+  },
+  "queueErrorProfileNotFound": "We couldn't find your patient profile. Please sign out and sign in again.",
+  "@queueErrorProfileNotFound": {
+    "description": "Queue list error shown when the patient profile is missing on the backend."
+  },
+  "queueErrorNotFound": "This queue entry could not be found. Refresh to see your latest queue status.",
+  "@queueErrorNotFound": {
+    "description": "Queue status error shown when the queue entry is missing on the backend."
+  },
+  "queueErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@queueErrorServer": {
+    "description": "Queue error shown for backend server failures."
+  },
+  "queueErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@queueErrorInvalidResponse": {
+    "description": "Queue error shown when a queue response cannot be validated."
+  },
+  "queueErrorUnknown": "Something went wrong while loading your queue. Please try again.",
+  "@queueErrorUnknown": {
+    "description": "Generic queue error shown for unexpected failures."
+  },
+  "queueTokenValue": "Token {number}",
+  "@queueTokenValue": {
+    "description": "Patient's queue token number shown prominently on a queue card.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "queuePositionLabel": "Queue position",
+  "@queuePositionLabel": {
+    "description": "Label for the patient's current 1-based position in the active queue."
+  },
+  "queuePositionValue": "Position {position}",
+  "@queuePositionValue": {
+    "description": "Patient's current position in the active queue returned by the backend.",
+    "placeholders": {
+      "position": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "queuePositionUnavailable": "Position not available right now.",
+  "@queuePositionUnavailable": {
+    "description": "Message shown for an active queue entry when the backend returns a null position."
+  },
+  "queueEstimatedWaitLabel": "Estimated waiting time",
+  "@queueEstimatedWaitLabel": {
+    "description": "Label for the backend-estimated waiting time in minutes."
+  },
+  "queueEstimatedWaitValue": "{minutes} min",
+  "@queueEstimatedWaitValue": {
+    "description": "Estimated waiting time value formatted in minutes as returned by the backend.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "queuePriorityLabel": "Priority",
+  "@queuePriorityLabel": {
+    "description": "Label for the queue entry priority returned by the backend."
+  },
+  "queuePriorityNormal": "Normal",
+  "@queuePriorityNormal": {
+    "description": "Display label for the normal queue priority."
+  },
+  "queuePriorityEmergency": "Emergency",
+  "@queuePriorityEmergency": {
+    "description": "Display label for the emergency queue priority."
+  },
+  "queueDateLabel": "Queue date",
+  "@queueDateLabel": {
+    "description": "Label for the queue date returned by the backend."
+  },
+  "queueStatusWaiting": "Waiting",
+  "@queueStatusWaiting": {
+    "description": "Display label for the waiting queue status."
+  },
+  "queueStatusCalled": "Called",
+  "@queueStatusCalled": {
+    "description": "Display label for the called queue status."
+  },
+  "queueStatusServing": "Now serving",
+  "@queueStatusServing": {
+    "description": "Display label for the serving queue status."
+  },
+  "queueStatusCompleted": "Completed",
+  "@queueStatusCompleted": {
+    "description": "Display label for the completed queue status."
+  },
+  "queueStatusSkipped": "Skipped",
+  "@queueStatusSkipped": {
+    "description": "Display label for the skipped queue status."
+  },
+  "queueStatusCancelled": "Cancelled",
+  "@queueStatusCancelled": {
+    "description": "Display label for the cancelled queue status."
+  },
+  "queueRecentStatusHeading": "Recent queue status",
+  "@queueRecentStatusHeading": {
+    "description": "Heading above a finished queue entry that the backend reports as completed, skipped or cancelled after a refresh."
+  },
+  "queueTerminalCompletedMessage": "Your visit for this token is complete.",
+  "@queueTerminalCompletedMessage": {
+    "description": "Patient-facing explanation shown when a queue entry is completed."
+  },
+  "queueTerminalSkippedMessage": "This token was skipped in the queue.",
+  "@queueTerminalSkippedMessage": {
+    "description": "Patient-facing explanation shown when a queue entry is skipped."
+  },
+  "queueTerminalCancelledMessage": "This queue token was cancelled.",
+  "@queueTerminalCancelledMessage": {
+    "description": "Patient-facing explanation shown when a queue entry is cancelled."
+  },
   "appointmentsTitle": "Appointments",
   "@appointmentsTitle": {
     "description": "Title shown in the app bar and placeholder content for the appointments screen."
@@ -80,9 +284,57 @@
   "@profileTitle": {
     "description": "Title shown in the app bar and placeholder content for the profile screen."
   },
-  "profilePlaceholder": "Your profile details will appear here.",
-  "@profilePlaceholder": {
-    "description": "Temporary message on the profile screen explaining that full patient details are not available yet."
+  "profileDetailsHeading": "Patient details",
+  "@profileDetailsHeading": {
+    "description": "Heading on the profile screen above the patient's backend profile fields."
+  },
+  "profileCreationTitle": "Create your profile",
+  "@profileCreationTitle": {
+    "description": "Heading on the screen shown when the signed-in patient has no backend profile yet."
+  },
+  "profileCreationSubtitle": "Add your details to set up your patient profile at Dharampal Hospital.",
+  "@profileCreationSubtitle": {
+    "description": "Supporting text on the patient profile creation screen."
+  },
+  "profileFullNameInvalid": "Enter your full name (2–100 characters).",
+  "@profileFullNameInvalid": {
+    "description": "Validation error when the patient profile full name is empty or outside 2 to 100 characters."
+  },
+  "profileDateOfBirthLabel": "Date of birth",
+  "@profileDateOfBirthLabel": {
+    "description": "Label for the patient date of birth field and profile detail row."
+  },
+  "profileDateOfBirthHint": "Select your date of birth",
+  "@profileDateOfBirthHint": {
+    "description": "Hint text on the patient date of birth field."
+  },
+  "profileDateOfBirthRequired": "Please select your date of birth.",
+  "@profileDateOfBirthRequired": {
+    "description": "Validation error when the patient has not selected a date of birth."
+  },
+  "profileGenderLabel": "Gender",
+  "@profileGenderLabel": {
+    "description": "Label for the patient gender field and profile detail row."
+  },
+  "profileGenderMale": "Male",
+  "@profileGenderMale": {
+    "description": "Patient gender option and display label for male."
+  },
+  "profileGenderFemale": "Female",
+  "@profileGenderFemale": {
+    "description": "Patient gender option and display label for female."
+  },
+  "profileGenderOther": "Other",
+  "@profileGenderOther": {
+    "description": "Patient gender option and display label for other."
+  },
+  "profileGenderRequired": "Please select your gender.",
+  "@profileGenderRequired": {
+    "description": "Validation error when the patient has not selected a gender."
+  },
+  "profileCreateAction": "Create profile",
+  "@profileCreateAction": {
+    "description": "Primary button label that creates the patient profile on the backend."
   },
   "welcomeTitle": "Welcome to Dharampal Care",
   "@welcomeTitle": {
@@ -545,5 +797,325 @@
   "authErrorUnknown": "Something went wrong. Please try again.",
   "@authErrorUnknown": {
     "description": "Generic fallback message for unexpected authentication failures."
+  },
+  "doctorsHeading": "Doctors",
+  "@doctorsHeading": {
+    "description": "Heading above the list of active doctors on the Home destination."
+  },
+  "doctorsSubtitle": "Active doctors available at Dharampal Hospital.",
+  "@doctorsSubtitle": {
+    "description": "Supporting text above the doctor list explaining that it shows active doctors."
+  },
+  "doctorsLoadingMessage": "Loading doctors...",
+  "@doctorsLoadingMessage": {
+    "description": "Message shown while the active doctor list is being retrieved."
+  },
+  "doctorsEmptyTitle": "No doctors available",
+  "@doctorsEmptyTitle": {
+    "description": "Title shown when the backend returns no active doctors."
+  },
+  "doctorsEmptyMessage": "Active doctors will appear here when available.",
+  "@doctorsEmptyMessage": {
+    "description": "Supporting message shown when the backend returns no active doctors."
+  },
+  "doctorsErrorTitle": "We couldn't load doctors",
+  "@doctorsErrorTitle": {
+    "description": "Heading shown when the doctor list cannot be retrieved."
+  },
+  "doctorDetailTitle": "Doctor details",
+  "@doctorDetailTitle": {
+    "description": "App bar title on the doctor detail screen."
+  },
+  "doctorDetailLoadingMessage": "Loading doctor details...",
+  "@doctorDetailLoadingMessage": {
+    "description": "Message shown while a single doctor's details are being retrieved."
+  },
+  "doctorDetailErrorTitle": "We couldn't load doctor details",
+  "@doctorDetailErrorTitle": {
+    "description": "Heading shown when a single doctor's details cannot be retrieved."
+  },
+  "doctorNotFoundTitle": "Doctor not found",
+  "@doctorNotFoundTitle": {
+    "description": "Title shown when the requested doctor does not exist on the backend."
+  },
+  "doctorNotFoundMessage": "This doctor is no longer available. Go back to see the current list of doctors.",
+  "@doctorNotFoundMessage": {
+    "description": "Supporting message shown when the requested doctor does not exist."
+  },
+  "doctorSpecializationLabel": "Specialization",
+  "@doctorSpecializationLabel": {
+    "description": "Label for the doctor's specialization field."
+  },
+  "doctorConsultationDurationLabel": "Consultation duration",
+  "@doctorConsultationDurationLabel": {
+    "description": "Label for the doctor's consultation duration field."
+  },
+  "doctorConsultationDurationValue": "{minutes} minutes",
+  "@doctorConsultationDurationValue": {
+    "description": "Formatted consultation duration value in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "doctorAvailabilityLabel": "Availability",
+  "@doctorAvailabilityLabel": {
+    "description": "Label for the doctor's availability status field."
+  },
+  "doctorAvailabilityActive": "Active",
+  "@doctorAvailabilityActive": {
+    "description": "Display label for doctors whose backend availability status is active."
+  },
+  "doctorAvailabilityInactive": "Inactive",
+  "@doctorAvailabilityInactive": {
+    "description": "Display label for doctors whose backend availability status is inactive."
+  },
+  "doctorErrorBackendNotConfigured": "The doctor directory is not connected yet. Please try again later or contact the hospital.",
+  "@doctorErrorBackendNotConfigured": {
+    "description": "Doctor error explaining that no backend doctor service is configured."
+  },
+  "doctorErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@doctorErrorNetwork": {
+    "description": "Doctor error shown for network failures while retrieving doctors."
+  },
+  "doctorErrorValidation": "The hospital service could not accept the doctor request. Please try again.",
+  "@doctorErrorValidation": {
+    "description": "Doctor error shown when the backend rejects the doctor request as invalid."
+  },
+  "doctorErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@doctorErrorServer": {
+    "description": "Doctor error shown for backend server failures."
+  },
+  "doctorErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@doctorErrorInvalidResponse": {
+    "description": "Doctor error shown when the doctor response cannot be validated."
+  },
+  "doctorErrorUnknown": "Something went wrong while loading doctors. Please try again.",
+  "@doctorErrorUnknown": {
+    "description": "Generic doctor error shown for unexpected failures."
+  },
+  "backAction": "Back",
+  "@backAction": {
+    "description": "Button label that returns to the previous screen."
+  },
+  "doctorNotAvailableForBooking": "This doctor is not currently available for booking.",
+  "@doctorNotAvailableForBooking": {
+    "description": "Notice shown on an inactive doctor's detail screen instead of the booking button."
+  },
+  "appointmentsHeading": "My appointments",
+  "@appointmentsHeading": {
+    "description": "Heading above the signed-in patient's appointment list."
+  },
+  "appointmentsSubtitle": "Your booked and past appointments at Dharampal Hospital.",
+  "@appointmentsSubtitle": {
+    "description": "Supporting text above the appointment list."
+  },
+  "appointmentsLoadingMessage": "Loading appointments...",
+  "@appointmentsLoadingMessage": {
+    "description": "Message shown while the patient's appointments are being retrieved."
+  },
+  "appointmentsEmptyTitle": "No appointments yet",
+  "@appointmentsEmptyTitle": {
+    "description": "Title shown when the patient has no appointments."
+  },
+  "appointmentsEmptyMessage": "Appointments you book will appear here.",
+  "@appointmentsEmptyMessage": {
+    "description": "Supporting message shown when the patient has no appointments."
+  },
+  "appointmentsErrorTitle": "We couldn't load appointments",
+  "@appointmentsErrorTitle": {
+    "description": "Heading shown when the appointment list cannot be retrieved."
+  },
+  "appointmentsRefreshAction": "Refresh",
+  "@appointmentsRefreshAction": {
+    "description": "Button label that reloads the appointment list."
+  },
+  "appointmentDetailTitle": "Appointment details",
+  "@appointmentDetailTitle": {
+    "description": "App bar title on the appointment detail screen."
+  },
+  "appointmentDetailLoadingMessage": "Loading appointment details...",
+  "@appointmentDetailLoadingMessage": {
+    "description": "Message shown while one appointment is being retrieved."
+  },
+  "appointmentDetailErrorTitle": "We couldn't load appointment details",
+  "@appointmentDetailErrorTitle": {
+    "description": "Heading shown when one appointment cannot be retrieved."
+  },
+  "appointmentNotFoundTitle": "Appointment not found",
+  "@appointmentNotFoundTitle": {
+    "description": "Title shown when the requested appointment does not exist."
+  },
+  "appointmentNotFoundMessage": "This appointment is no longer available. Go back to see your appointments.",
+  "@appointmentNotFoundMessage": {
+    "description": "Supporting message shown when the requested appointment does not exist."
+  },
+  "appointmentDoctorLabel": "Doctor",
+  "@appointmentDoctorLabel": {
+    "description": "Label for the doctor associated with an appointment."
+  },
+  "appointmentDateTimeLabel": "Date and time",
+  "@appointmentDateTimeLabel": {
+    "description": "Label for the appointment's scheduled date and time."
+  },
+  "appointmentDurationLabel": "Duration",
+  "@appointmentDurationLabel": {
+    "description": "Label for the appointment's consultation duration."
+  },
+  "appointmentDurationValue": "{minutes} minutes",
+  "@appointmentDurationValue": {
+    "description": "Formatted appointment duration in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "appointmentStatusLabel": "Status",
+  "@appointmentStatusLabel": {
+    "description": "Label for the appointment's backend status."
+  },
+  "appointmentStatusBooked": "Booked",
+  "@appointmentStatusBooked": {
+    "description": "Display label for appointments whose backend status is booked."
+  },
+  "appointmentStatusCancelled": "Cancelled",
+  "@appointmentStatusCancelled": {
+    "description": "Display label for appointments whose backend status is cancelled."
+  },
+  "appointmentStatusCompleted": "Completed",
+  "@appointmentStatusCompleted": {
+    "description": "Display label for appointments whose backend status is completed."
+  },
+  "appointmentCancelAction": "Cancel appointment",
+  "@appointmentCancelAction": {
+    "description": "Button label that starts cancelling a booked appointment."
+  },
+  "appointmentCancelConfirmTitle": "Cancel this appointment?",
+  "@appointmentCancelConfirmTitle": {
+    "description": "Title of the confirmation dialog shown before cancelling an appointment."
+  },
+  "appointmentCancelConfirmMessage": "This will cancel your appointment. You can book a new appointment later.",
+  "@appointmentCancelConfirmMessage": {
+    "description": "Message of the confirmation dialog shown before cancelling an appointment."
+  },
+  "appointmentCancelConfirmKeep": "Keep appointment",
+  "@appointmentCancelConfirmKeep": {
+    "description": "Button label that dismisses the cancellation dialog without cancelling."
+  },
+  "appointmentCancelSuccessMessage": "Appointment cancelled.",
+  "@appointmentCancelSuccessMessage": {
+    "description": "Confirmation shown after the backend marks an appointment as cancelled."
+  },
+  "appointmentBookingTitle": "Book appointment",
+  "@appointmentBookingTitle": {
+    "description": "App bar title and main action label for booking an appointment."
+  },
+  "appointmentBookingHeading": "Choose a date and time",
+  "@appointmentBookingHeading": {
+    "description": "Heading above the appointment booking date and time fields."
+  },
+  "appointmentBookingSubtitle": "Select when you would like to consult this doctor.",
+  "@appointmentBookingSubtitle": {
+    "description": "Supporting text on the appointment booking screen."
+  },
+  "appointmentDateLabel": "Date",
+  "@appointmentDateLabel": {
+    "description": "Label for the appointment booking date field."
+  },
+  "appointmentDateHint": "Select a date",
+  "@appointmentDateHint": {
+    "description": "Hint shown in the empty appointment booking date field."
+  },
+  "appointmentDateRequired": "Please select a date.",
+  "@appointmentDateRequired": {
+    "description": "Validation message shown when no booking date has been selected."
+  },
+  "appointmentTimeLabel": "Time",
+  "@appointmentTimeLabel": {
+    "description": "Label for the appointment booking time field."
+  },
+  "appointmentTimeHint": "Select a time",
+  "@appointmentTimeHint": {
+    "description": "Hint shown in the empty appointment booking time field."
+  },
+  "appointmentTimeRequired": "Please select a time.",
+  "@appointmentTimeRequired": {
+    "description": "Validation message shown when no booking time has been selected."
+  },
+  "appointmentDateTimeFuture": "Please choose a date and time in the future.",
+  "@appointmentDateTimeFuture": {
+    "description": "Validation message shown when the selected booking date and time is not in the future."
+  },
+  "appointmentDatePickerHelp": "Select appointment date",
+  "@appointmentDatePickerHelp": {
+    "description": "Help text shown in the appointment date picker dialog."
+  },
+  "appointmentTimePickerHelp": "Select appointment time",
+  "@appointmentTimePickerHelp": {
+    "description": "Help text shown in the appointment time picker dialog."
+  },
+  "appointmentBookingSubmitAction": "Book appointment",
+  "@appointmentBookingSubmitAction": {
+    "description": "Button label that submits the appointment booking request."
+  },
+  "appointmentBookingSuccessTitle": "Appointment booked",
+  "@appointmentBookingSuccessTitle": {
+    "description": "Heading shown after an appointment is booked successfully."
+  },
+  "appointmentBookingSuccessMessage": "Your appointment has been booked.",
+  "@appointmentBookingSuccessMessage": {
+    "description": "Supporting message shown after an appointment is booked successfully."
+  },
+  "appointmentBookingDoneAction": "Done",
+  "@appointmentBookingDoneAction": {
+    "description": "Button label that closes the booking confirmation."
+  },
+  "appointmentErrorBackendNotConfigured": "The appointment service is not connected yet. Please try again later or contact the hospital.",
+  "@appointmentErrorBackendNotConfigured": {
+    "description": "Appointment error explaining that no backend appointment service is configured."
+  },
+  "appointmentErrorNetwork": "We couldn't reach the hospital service. Check your internet connection and try again.",
+  "@appointmentErrorNetwork": {
+    "description": "Appointment error shown for network failures."
+  },
+  "appointmentErrorValidation": "The hospital service could not accept the appointment request. Please check the details and try again.",
+  "@appointmentErrorValidation": {
+    "description": "Appointment error shown when the backend rejects an appointment request as invalid."
+  },
+  "appointmentErrorConflict": "The selected doctor or time is no longer available. Please choose again.",
+  "@appointmentErrorConflict": {
+    "description": "Appointment error shown when booking conflicts with the doctor's availability or an existing booking."
+  },
+  "appointmentErrorCancelConflict": "Only booked appointments can be cancelled.",
+  "@appointmentErrorCancelConflict": {
+    "description": "Appointment error shown when cancellation is rejected because the appointment is not booked."
+  },
+  "appointmentErrorForbidden": "You do not have access to this appointment.",
+  "@appointmentErrorForbidden": {
+    "description": "Appointment error shown when the signed-in patient cannot access the appointment."
+  },
+  "appointmentErrorNotFoundList": "We couldn't find your patient profile. Please sign out and sign in again.",
+  "@appointmentErrorNotFoundList": {
+    "description": "Appointment list error shown when the patient profile is missing on the backend."
+  },
+  "appointmentErrorNotFoundBooking": "The doctor or patient profile could not be found. Please go back and try again.",
+  "@appointmentErrorNotFoundBooking": {
+    "description": "Booking error shown when the doctor or patient profile is missing on the backend."
+  },
+  "appointmentErrorServer": "The hospital service is having trouble right now. Please try again in a moment.",
+  "@appointmentErrorServer": {
+    "description": "Appointment error shown for backend server failures."
+  },
+  "appointmentErrorInvalidResponse": "The hospital service returned an unexpected response. Please try again or contact the hospital.",
+  "@appointmentErrorInvalidResponse": {
+    "description": "Appointment error shown when an appointment response cannot be validated."
+  },
+  "appointmentErrorUnknown": "Something went wrong while managing appointments. Please try again.",
+  "@appointmentErrorUnknown": {
+    "description": "Generic appointment error shown for unexpected failures."
   }
 }

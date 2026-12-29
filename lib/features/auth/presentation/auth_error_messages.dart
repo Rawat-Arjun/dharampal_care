@@ -74,7 +74,7 @@ String authErrorMessageFor(
   return l10n.authErrorUnknown;
 }
 
-/// Localized text for a patient profile retrieval failure.
+/// Localized text for a patient profile retrieval or creation failure.
 String profileErrorMessage(
   PatientProfileErrorCode? code,
   AppLocalizations l10n,
@@ -87,7 +87,17 @@ String profileErrorMessage(
     PatientProfileErrorCode.server => l10n.profileErrorServer,
     PatientProfileErrorCode.invalidResponse => l10n.profileErrorInvalidResponse,
     PatientProfileErrorCode.unauthorized ||
+    PatientProfileErrorCode.notFound ||
     PatientProfileErrorCode.unknown ||
     null => l10n.profileErrorUnknown,
   };
+}
+
+/// Converts an error thrown while creating a patient profile into a localized
+/// message that is safe to show to the patient.
+String profileErrorMessageFor(Object error, AppLocalizations l10n) {
+  if (error is PatientProfileException) {
+    return profileErrorMessage(error.code, l10n);
+  }
+  return authErrorMessageFor(error, l10n);
 }

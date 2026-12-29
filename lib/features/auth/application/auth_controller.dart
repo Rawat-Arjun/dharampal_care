@@ -22,6 +22,10 @@ enum AuthStatus {
   /// Firebase sign-in succeeded and the patient profile is being loaded.
   loadingProfile,
 
+  /// Firebase sign-in succeeded, but the patient has no backend profile yet
+  /// and must complete the profile creation form.
+  profileCreationRequired,
+
   /// Both Firebase authentication and the backend patient profile are valid.
   authenticated,
 
@@ -144,13 +148,7 @@ class AuthController extends ChangeNotifier {
     _notify();
 
     try {
-      final String idToken = await _authService.getIdToken(forceRefresh: true);
-      if (!_isActiveProfileLoad(token)) {
-        return;
-      }
-
-      final PatientProfile profile = await _patientProfileService
-          .getOrCreateProfile(idToken: idToken);
+      final PatientProfile profile = await _patientProfileService.getProfile();
       if (!_isActiveProfileLoad(token)) {
         return;
       }
@@ -159,24 +157,26 @@ class AuthController extends ChangeNotifier {
       _profileError = null;
       _status = AuthStatus.authenticated;
       _notify();
-    } on AuthException catch (error) {
-      if (!_isActiveProfileLoad(token)) {
-        return;
-      }
-      if (_isInvalidSessionError(error.code)) {
-        await _expireSession(token);
-        return;
-      }
-      _setProfileError(_profileErrorForAuthError(error.code), token);
     } on PatientProfileException catch (error) {
       if (!_isActiveProfileLoad(token)) {
         return;
       }
-      if (error.code == PatientProfileErrorCode.unauthorized) {
-        await _expireSession(token);
-        return;
+      switch (error.code) {
+        case PatientProfileErrorCode.unauthorized:
+          await _expireSession(token);
+          return;
+        case PatientProfileErrorCode.notFound:
+          _setProfileCreationRequired(token);
+          return;
+        case PatientProfileErrorCode.backendNotConfigured:
+        case PatientProfileErrorCode.network:
+        case PatientProfileErrorCode.validation:
+        case PatientProfileErrorCode.server:
+        case PatientProfileErrorCode.invalidResponse:
+        case PatientProfileErrorCode.unknown:
+          _setProfileError(error.code, token);
+          return;
       }
-      _setProfileError(error.code, token);
     } catch (error) {
       if (!_isActiveProfileLoad(token)) {
         return;
@@ -191,19 +191,27 @@ class AuthController extends ChangeNotifier {
         _status == AuthStatus.loadingProfile;
   }
 
+  bool _isActiveProfileCreation(int token) {
+    return !_disposed &&
+        token == _profileLoadToken &&
+        _status == AuthStatus.profileCreationRequired;
+  }
+
+  void _setProfileCreationRequired(int token) {
+    if (!_isActiveProfileLoad(token)) {
+      return;
+    }
+    _profile = null;
+    _profileError = null;
+    _status = AuthStatus.profileCreationRequired;
+    _notify();
+  }
+
   bool _isInvalidSessionError(AuthErrorCode code) {
     return code == AuthErrorCode.sessionExpired ||
         code == AuthErrorCode.userDisabled ||
         code == AuthErrorCode.notAuthenticated ||
         code == AuthErrorCode.userNotFound;
-  }
-
-  PatientProfileErrorCode _profileErrorForAuthError(AuthErrorCode code) {
-    return switch (code) {
-      AuthErrorCode.network => PatientProfileErrorCode.network,
-      AuthErrorCode.tooManyRequests => PatientProfileErrorCode.server,
-      _ => PatientProfileErrorCode.unknown,
-    };
   }
 
   void _setProfileError(PatientProfileErrorCode code, int token) {
@@ -218,6 +226,22 @@ class AuthController extends ChangeNotifier {
 
   Future<void> _expireSession(int token) async {
     if (_disposed || token != _profileLoadToken) {
+      return;
+    }
+    await expireSession();
+  }
+
+  /// Safely expires the current patient session after the API layer determines
+  /// that the Firebase ID token is no longer accepted.
+  ///
+  /// Clears all in-memory session data, shows the session-expired notice on
+  /// onboarding and signs out from Firebase. Calls while already signed out or
+  /// while the app is still initializing are ignored, and concurrent calls are
+  /// idempotent so only one sign-out is performed.
+  Future<void> expireSession() async {
+    if (_disposed ||
+        _status == AuthStatus.unauthenticated ||
+        _status == AuthStatus.initializing) {
       return;
     }
 
@@ -253,6 +277,64 @@ class AuthController extends ChangeNotifier {
       return;
     }
     await _loadProfile(user);
+  }
+
+  /// Creates the missing backend patient profile for the signed-in Firebase
+  /// user and opens the patient shell on success.
+  ///
+  /// Recoverable failures are rethrown as [PatientProfileException] so the
+  /// profile creation screen can show a localized error and let the patient
+  /// retry without losing the entered form details. Invalid sessions clear the
+  /// session and return to onboarding.
+  Future<void> createProfile({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required PatientGender gender,
+  }) async {
+    if (_status != AuthStatus.profileCreationRequired) {
+      throw const AuthException(AuthErrorCode.notAuthenticated);
+    }
+    if (_mutationInProgress) {
+      throw const AuthException(AuthErrorCode.operationInProgress);
+    }
+
+    final int token = _profileLoadToken;
+    final bool previousMutationState = _mutationInProgress;
+    _mutationInProgress = true;
+    try {
+      final PatientProfile profile = await _patientProfileService.createProfile(
+        fullName: fullName,
+        dateOfBirth: dateOfBirth,
+        gender: gender,
+      );
+      if (!_isActiveProfileCreation(token)) {
+        return;
+      }
+      _profile = profile;
+      _profileError = null;
+      _status = AuthStatus.authenticated;
+      _notify();
+    } on PatientProfileException catch (error) {
+      if (!_isActiveProfileCreation(token)) {
+        return;
+      }
+      if (error.code == PatientProfileErrorCode.unauthorized) {
+        await expireSession();
+        return;
+      }
+      rethrow;
+    } on AuthException catch (error) {
+      if (!_isActiveProfileCreation(token)) {
+        return;
+      }
+      if (_isInvalidSessionError(error.code)) {
+        await expireSession();
+        return;
+      }
+      rethrow;
+    } finally {
+      _mutationInProgress = previousMutationState;
+    }
   }
 
   /// Signs out from Firebase and clears all in-memory patient session data.

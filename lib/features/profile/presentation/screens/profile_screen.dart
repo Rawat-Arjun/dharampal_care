@@ -2,9 +2,11 @@ import 'package:dharampal_care/app/localization/generated/app_localizations.dart
 import 'package:dharampal_care/app/theme/app_colors.dart';
 import 'package:dharampal_care/app/theme/app_spacing.dart';
 import 'package:dharampal_care/core/widgets/app_button.dart';
+import 'package:dharampal_care/core/widgets/app_card.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
-import 'package:dharampal_care/features/auth/domain/auth_validators.dart';
+import 'package:dharampal_care/features/auth/domain/patient_profile.dart';
+import 'package:dharampal_care/features/auth/presentation/patient_profile_display.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/link_email_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/screens/link_mobile_screen.dart';
 import 'package:dharampal_care/features/auth/presentation/widgets/auth_method_option.dart';
@@ -13,9 +15,9 @@ import 'package:flutter/material.dart';
 
 /// Patient profile destination.
 ///
-/// Backend patient profile fields are not available yet, so the existing
-/// placeholder stays. This screen also shows the Firebase login methods linked
-/// to the account, lets the patient link the missing method, and signs out.
+/// Shows the backend patient profile for the signed-in account alongside the
+/// Firebase login methods linked to the account, lets the patient link a
+/// missing method, and signs out.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.authController});
 
@@ -86,11 +88,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (phoneNumber == null || phoneNumber.isEmpty) {
       return '';
     }
-    final String digits = phoneNumber.replaceAll(RegExp(r'\D'), '');
-    final String local = digits.length == 12 && digits.startsWith('91')
-        ? digits.substring(2)
-        : digits;
-    return AuthValidators.formatIndianMobile(local);
+    return formatPatientPhoneNumber(phoneNumber);
   }
 
   @override
@@ -102,6 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       listenable: widget.authController,
       builder: (BuildContext context, Widget? child) {
         final AuthUser? user = widget.authController.user;
+        final PatientProfile? profile = widget.authController.profile;
         final bool hasEmail = user?.hasEmailProvider ?? false;
         final bool hasPhone = user?.hasPhoneProvider ?? false;
 
@@ -136,14 +135,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       style: textTheme.headlineSmall,
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      l10n.profilePlaceholder,
-                      style: textTheme.bodyLarge?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
+                    if (profile != null) ...<Widget>[
+                      const SizedBox(height: AppSpacing.xl),
+                      _ProfileDetailsCard(profile: profile),
+                    ],
                     if (user != null) ...<Widget>[
                       const SizedBox(height: AppSpacing.xl),
                       Text(
@@ -220,6 +215,78 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
+/// Card showing the patient profile fields returned by the backend.
+class _ProfileDetailsCard extends StatelessWidget {
+  const _ProfileDetailsCard({required this.profile});
+
+  final PatientProfile profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    final String? email = profile.email;
+    final String? phoneNumber = profile.phoneNumber;
+
+    return AppCard(
+      key: const Key('profileDetailsCard'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(l10n.profileDetailsHeading, style: textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.md),
+          _ProfileDetailRow(label: l10n.fullNameLabel, value: profile.fullName),
+          const Divider(height: AppSpacing.xl),
+          _ProfileDetailRow(
+            label: l10n.profileDateOfBirthLabel,
+            value: formatPatientDate(profile.dateOfBirth),
+          ),
+          const Divider(height: AppSpacing.xl),
+          _ProfileDetailRow(
+            label: l10n.profileGenderLabel,
+            value: patientGenderLabel(profile.gender, l10n),
+          ),
+          if (email != null && email.isNotEmpty) ...<Widget>[
+            const Divider(height: AppSpacing.xl),
+            _ProfileDetailRow(label: l10n.emailLabel, value: email),
+          ],
+          if (phoneNumber != null && phoneNumber.isNotEmpty) ...<Widget>[
+            const Divider(height: AppSpacing.xl),
+            _ProfileDetailRow(
+              label: l10n.mobileNumberLabel,
+              value: formatPatientPhoneNumber(phoneNumber),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileDetailRow extends StatelessWidget {
+  const _ProfileDetailRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          label,
+          style: textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(value, style: textTheme.bodyLarge),
+      ],
+    );
+  }
+}
+
 /// Card showing a login method already linked to the patient account.
 class _LinkedMethodCard extends StatelessWidget {
   const _LinkedMethodCard({
@@ -237,13 +304,7 @@ class _LinkedMethodCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: AppRadius.lgAll,
-        border: Border.all(color: AppColors.border),
-      ),
+    return AppCard(
       child: Row(
         children: <Widget>[
           Container(

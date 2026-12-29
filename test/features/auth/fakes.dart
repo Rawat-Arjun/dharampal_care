@@ -46,6 +46,8 @@ class FakeAuthService implements AuthService {
       >[];
 
   String idToken = 'fake-firebase-id-token';
+  String? forceRefreshedIdToken;
+  final List<bool> idTokenForceRefreshCalls = <bool>[];
   int getIdTokenCalls = 0;
   bool forceRefreshRequested = false;
 
@@ -164,13 +166,14 @@ class FakeAuthService implements AuthService {
     calls.add('getIdToken');
     getIdTokenCalls++;
     forceRefreshRequested = forceRefresh;
+    idTokenForceRefreshCalls.add(forceRefresh);
     if (idTokenError != null) {
       throw idTokenError!;
     }
     if (_currentUser == null) {
       throw const AuthException(AuthErrorCode.notAuthenticated);
     }
-    return idToken;
+    return forceRefresh ? (forceRefreshedIdToken ?? idToken) : idToken;
   }
 
   @override
@@ -301,27 +304,94 @@ class FakeAuthService implements AuthService {
   }
 }
 
+/// Builds a valid [PatientProfile] matching the backend contract for tests.
+PatientProfile samplePatientProfile({
+  String id = 'patient-profile-1',
+  String firebaseUid = 'patient-1',
+  String fullName = 'Anita Sharma',
+  DateTime? dateOfBirth,
+  PatientGender gender = PatientGender.female,
+  String? email = 'anita@example.com',
+  String? phoneNumber = '+919876543210',
+  DateTime? createdAt,
+  DateTime? updatedAt,
+}) {
+  final DateTime created = createdAt ?? DateTime.utc(2024, 1, 1);
+  return PatientProfile(
+    id: id,
+    firebaseUid: firebaseUid,
+    fullName: fullName,
+    dateOfBirth: dateOfBirth ?? DateTime.utc(1990, 1, 15),
+    gender: gender,
+    email: email,
+    phoneNumber: phoneNumber,
+    createdAt: created,
+    updatedAt: updatedAt ?? created,
+  );
+}
+
 /// In-memory [PatientProfileService] for tests.
 class FakePatientProfileService implements PatientProfileService {
   FakePatientProfileService({PatientProfile? profile})
-    : profile = profile ?? const PatientProfile();
+    : profile = profile ?? samplePatientProfile();
 
-  final List<String> idTokens = <String>[];
   PatientProfile profile;
   Object? error;
+  Object? createError;
   Completer<void>? gate;
+  Completer<void>? createGate;
+  int _getProfileCalls = 0;
+  final List<({String fullName, DateTime dateOfBirth, PatientGender gender})>
+  createCalls =
+      <({String fullName, DateTime dateOfBirth, PatientGender gender})>[];
 
-  int get callCount => idTokens.length;
+  int get callCount => _getProfileCalls;
+  int get createCallCount => createCalls.length;
 
   @override
-  Future<PatientProfile> getOrCreateProfile({required String idToken}) async {
-    idTokens.add(idToken);
+  Future<PatientProfile> getProfile() async {
+    _getProfileCalls++;
     if (gate != null) {
       await gate!.future;
     }
     if (error != null) {
       throw error!;
     }
+    return profile;
+  }
+
+  @override
+  Future<PatientProfile> createProfile({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required PatientGender gender,
+  }) async {
+    createCalls.add((
+      fullName: fullName,
+      dateOfBirth: dateOfBirth,
+      gender: gender,
+    ));
+    if (createGate != null) {
+      await createGate!.future;
+    }
+    if (createError != null) {
+      throw createError!;
+    }
+    profile = PatientProfile(
+      id: profile.id,
+      firebaseUid: profile.firebaseUid,
+      fullName: fullName.trim().replaceAll(RegExp(r'\s+'), ' '),
+      dateOfBirth: DateTime.utc(
+        dateOfBirth.year,
+        dateOfBirth.month,
+        dateOfBirth.day,
+      ),
+      gender: gender,
+      email: profile.email,
+      phoneNumber: profile.phoneNumber,
+      createdAt: profile.createdAt,
+      updatedAt: profile.updatedAt,
+    );
     return profile;
   }
 }

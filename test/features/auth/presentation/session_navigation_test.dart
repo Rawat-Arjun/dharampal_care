@@ -4,7 +4,11 @@ import 'package:dharampal_care/app/auth/auth_gate.dart';
 import 'package:dharampal_care/app/localization/generated/app_localizations.dart';
 import 'package:dharampal_care/app/navigation/main_shell.dart';
 import 'package:dharampal_care/app/theme/app_theme.dart';
+import 'package:dharampal_care/core/config/app_config.dart';
+import 'package:dharampal_care/core/network/api_client.dart';
+import 'package:dharampal_care/core/network/auth_token_provider.dart';
 import 'package:dharampal_care/features/auth/application/auth_controller.dart';
+import 'package:dharampal_care/features/auth/data/api_patient_profile_service.dart';
 import 'package:dharampal_care/features/auth/data/unconfigured_patient_profile_service.dart';
 import 'package:dharampal_care/features/auth/domain/auth_error.dart';
 import 'package:dharampal_care/features/auth/domain/auth_user.dart';
@@ -16,6 +20,7 @@ import 'package:dharampal_care/features/auth/presentation/screens/profile_error_
 import 'package:dharampal_care/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fakes.dart';
@@ -70,10 +75,7 @@ void main() {
         authService: auth,
       );
 
-      expect(harness.profileService.idTokens, <String>[
-        'fake-firebase-id-token',
-      ]);
-      expect(harness.authService.forceRefreshRequested, isTrue);
+      expect(harness.profileService.callCount, 1);
       expect(harness.authController.status, AuthStatus.authenticated);
       expect(find.byType(MainShell), findsOneWidget);
       expect(find.byType(WelcomeScreen), findsNothing);
@@ -341,14 +343,26 @@ void main() {
     testWidgets('expired Firebase token on startup signs out with notice', (
       WidgetTester tester,
     ) async {
-      final FakeAuthService auth = FakeAuthService(currentUser: _emailUser);
-      auth.idTokenError = const AuthException(AuthErrorCode.sessionExpired);
-      final FakePatientProfileService profiles = FakePatientProfileService();
+      final FakeAuthService auth = FakeAuthService(currentUser: _emailUser)
+        ..idTokenError = const AuthException(AuthErrorCode.sessionExpired);
+      late final AuthController controller;
+      final ApiClient apiClient = ApiClient(
+        config: AppConfig(apiBaseUrl: 'https://api.example.com'),
+        tokenProvider: AuthTokenProvider(auth),
+        onSessionExpired: () => controller.expireSession(),
+        httpClient: MockClient((request) async {
+          fail('No HTTP request should be sent without a valid Firebase token');
+        }),
+      );
+      controller = AuthController(
+        authService: auth,
+        patientProfileService: ApiPatientProfileService(apiClient),
+      );
 
       final TestAppHarness harness = await pumpTestApp(
         tester,
         authService: auth,
-        profileService: profiles,
+        authController: controller,
       );
 
       expect(find.byType(WelcomeScreen), findsOneWidget);
@@ -359,7 +373,8 @@ void main() {
         harness.authController.sessionNotice,
         SessionNotice.sessionExpired,
       );
-      expect(profiles.callCount, 0);
+      expect(harness.authService.currentUser, isNull);
+      expect(harness.authService.calls, contains('signOut'));
     });
   });
 }
